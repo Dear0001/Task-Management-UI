@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+   /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+  }
+  .active {
+  border-bottom: 4px solid #3D7EDF; /* Example styling */
+  font-weight: bold;
+  border-radius: 4px;
+}
+.actives {
+  position: relative;
+  border-radius: 3px;
+}
+
+/* .actives::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: #3D7EDF;
+  transition: width 0.3s ease-in-out;
+  border-radius: 4px;
+}
+
+.actives:hover::after {
+  width: 100%;
+} */
+}
+
+
+
+::-webkit-scrollbar{
+    display: none;
+}
+
+/* In your global CSS file (e.g., styles/globals.css) */
+.gradient-text {
+    background: linear-gradient(90deg, #7681fb, #374eff); /* Define your gradient colors here */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .truncate-1{
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }

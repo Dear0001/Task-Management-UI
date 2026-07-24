@@ -1,0 +1,489 @@
+[33mcommit 3a40ace2f5600dff43389b189bd3cc55c6d92917[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mreaksa[m[33m, [m[1;31morigin/reaksa[m[33m)[m
+Author: KJELDAK <sasaloveyou1112@gmail.com>
+Date:   Fri Jun 7 09:08:57 2024 +0700
+
+    report details with popup
+
+[33mcommit 5b165cd1be749a26e943ec6e65dbe942cdf3eade[m[33m ([m[1;31morigin/dalen[m[33m)[m
+Author: Dear0001 <dalenphea@gmail.com>
+Date:   Fri Jun 7 00:45:50 2024 +0700
+
+    oneSiganl, detail task, and modifies attachment component
+
+[33mcommit b127b6d6ceb81083b4b3816f70824d9cfe181bd1[m[33m ([m[1;31morigin/veasna[m[33m)[m
+Author: Sonic <virakveasnayim@gmail.com>
+Date:   Thu Jun 6 16:56:23 2024 +0700
+
+    application detail,reportdata,applicationdata,taskdata
+
+[33mcommit 9c5e2a924d7e326b4d618701c996038888fdb267[m
+Author: Sonic <virakveasnayim@gmail.com>
+Date:   Thu Jun 6 16:28:48 2024 +0700
+
+    task table map data complete
+
+[33mcommit 0bec463dd3eb43698016eeb786804a7fa1b1f4ff[m
+Author: Sonic <virakveasnayim@gmail.com>
+Date:   Thu Jun 6 15:24:36 2024 +0700
+
+    application table route and map complete
+
+[33mcommit e87aae8ce5ccd11875ac0fc70abf6aded318215d[m
+Author: Sonic <virakveasnayim@gmail.com>
+Date:   Thu Jun 6 15:03:56 2024 +0700
+
+    pre map table applicatioon
+
+[33mcommit 06d0ecbbd665981b31fb369f1aa2ea0f0b05e24b[m
+Author: KJELDAK <sasaloveyou1112@gmail.com>
+Date:   Thu Jun 6 14:29:17 2024 +0700
+
+    report details no popup
+
+[33mcommit e905cd8a3d54a044a3a3404ade9419aa76c5c2b7[m
+Author: Sonic <virakveasnayim@gmail.com>
+Date:   Thu Jun 6 13:40:36 2024 +0700
+
+    Application detailed final
+
+[33mcommit d48b78b8df9e44c9a5c15efbf97f17c22c57dada[m
+Author: Sonic <virakveasnayim@gmail.com>
+Date:   Thu Jun 6 11:54:57 2024 +0700
+
+    aplication detail complete
+
+[33mcommit 8ce599a9e6833104fadc26d709210de4e6e87af4[m
+Author: Sonic <virakveasnayim@gmail.com>
+Date:   Thu Jun 6 10:58:27 2024 +0700
+
+    application detail
+
+[33mcommit 070851f19db9fd14b143fc94db30f0c187335531[m[33m ([m[1;31morigin/Developer[m[33m)[m
+Merge: 901d58b 2ac7621
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Wed Jun 5 15:11:02 2024 +0700
+
+    Merge branch 'leangchheng' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into Developer
+
+[33mcommit 901d58b4dcda8e4d94f1220679d9f3a3356d82aa[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Wed Jun 5 15:10:38 2024 +0700
+
+    config screen by oudom
+
+[33mcommit 2ac762178606b7b292feb83fd63a1c68b6f7ce4c[m[33m ([m[1;31morigin/leangchheng[m[33m)[m
+Author: chhengle <leangc1405@gmail.com>
+Date:   Wed Jun 5 14:47:17 2024 +0700
+
+    company Profile by leangchheng
+
+[33mcommit efd2f46f1a9e53bb439b4aef3b3d901e9aaa540b[m
+Merge: 305a84b 73003bf
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Wed Jun 5 13:40:31 2024 +0700
+
+    Merge branch 'veasna' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into Developer
+
+[33mcommit 3175b60a3a05b4338e875491566d07a5769f8dc0[m
+Merge: 73003bf 305a84b
+Author: Sonic <virakveasnayim@gmail.com>
+Date:   Wed Jun 5 13:37:19 2024 +0700
+
+    Merge branch 'Developer' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into veasna
+
+[33mcommit 86b1c16172201532819983e845da9d87c8d237bd[m
+Merge: dd09366 305a84b
+Author: Dear0001 <dalenphea@gmail.com>
+Date:   Wed Jun 5 13:32:38 2024 +0700
+
+    new
+
+[33mcommit dd093667991463f7838139aa9e307432fe7aa92a[m
+Author: Dear0001 <dalenphea@gmail.com>
+Date:   Wed Jun 5 13:18:39 2024 +0700
+
+    h
+
+[33mcommit 305a84bb9e35a7397356029c9d4c5db05f059072[m[33m ([m[1;32mDeveloper[m[33m)[m
+Merge: 0c4e377 513597d
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Wed Jun 5 08:27:01 2024 +0700
+
+    merge code from panha
+
+[33mcommit 513597d9b1076409e3f3ddf1199ea28caeb558ac[m[33m ([m[1;31morigin/panha[m[33m)[m
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Wed Jun 5 08:21:27 2024 +0700
+
+    history and company
+
+[33mcommit 0c4e3770bac3596e94031fd7485fbd7eafdc2f8d[m
+Merge: c413a56 801ba3c
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Wed Jun 5 08:17:01 2024 +0700
+
+    merge code from oudom
+
+[33mcommit 801ba3cd7e3945556da9e8fb1fac080f4dc1287b[m[33m ([m[1;31morigin/oudom[m[33m)[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Wed Jun 5 08:15:10 2024 +0700
+
+    veryfy page and notification by oudom)
+
+[33mcommit f49163c21ecf9da8d7d842b8a7295a8eda1a1746[m
+Merge: 0d25b6f c413a56
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Tue Jun 4 22:19:11 2024 +0700
+
+    panha pull from developer
+
+[33mcommit 0d25b6f62bd855ebacd10307e08fd467ad423474[m
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Tue Jun 4 21:43:45 2024 +0700
+
+    panha
+
+[33mcommit c413a560044810062bf3ca0551341f9152e65ae1[m
+Merge: 23ecbfb f6a584d
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Tue Jun 4 21:35:56 2024 +0700
+
+    Merge branch 'oudom' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into Developer
+
+[33mcommit f6a584d130e47c0667995be4fb98fafd674fb69f[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Tue Jun 4 21:35:22 2024 +0700
+
+    second update some component by oudom
+
+[33mcommit 23ecbfba7a2b5df21bb40edff8ebd41b55804265[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Tue Jun 4 18:33:33 2024 +0700
+
+    modify sidebar by oudom
+
+[33mcommit ad8920629f53f1315444f76996f8a0e00f04385a[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Tue Jun 4 17:16:44 2024 +0700
+
+    modify navbar by oudom
+
+[33mcommit bae0e80aa611116b5dabfc94a9b54121cdc21002[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Tue Jun 4 17:14:23 2024 +0700
+
+    update newfeed by oudom
+
+[33mcommit dae8e17115003d17d8986cff4b6e6710e43f5a19[m
+Merge: ebaed29 f25792a
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Tue Jun 4 17:10:00 2024 +0700
+
+    Merge branch 'panha' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into Developer
+
+[33mcommit f25792ab101429ea530569e47d27136d6671d7c9[m
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Tue Jun 4 17:07:25 2024 +0700
+
+    company detail
+
+[33mcommit ebaed296dd10d2e090d46e7215e5f0fa243ece27[m
+Merge: 40a98c3 7c849b3
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Tue Jun 4 17:01:25 2024 +0700
+
+    Merge branch 'leangchheng' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into Developer
+
+[33mcommit 7c849b3acf8fe212abe6bbc7666b7d795b7dac10[m
+Author: chhengle <leangc1405@gmail.com>
+Date:   Tue Jun 4 17:00:13 2024 +0700
+
+    user profile by leangchheng
+
+[33mcommit 40a98c3b4555b00e546fee7e19840aa1275ebe4e[m
+Merge: 0834340 ef56097
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Tue Jun 4 16:52:17 2024 +0700
+
+    Merge branch 'oudom', remote-tracking branch 'orig
+
+[33mcommit ef56097479821c63ffaadb44e79e61980ba7acab[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Tue Jun 4 16:50:20 2024 +0700
+
+    first commit dashboard and newfeed (oudom)
+
+[33mcommit 73003bf95393b309b3237b31214734b33efe4142[m
+Author: Sonic <virakveasnayim@gmail.com>
+Date:   Mon Jun 3 16:29:56 2024 +0700
+
+    first password
+
+[33mcommit 7ee5619206d07d5f46a88201df1b1f0162ff213a[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Mon Jun 3 15:32:40 2024 +0700
+
+    first auth 70%
+
+[33mcommit 28ace65967e4663838dea9927b4e05687f7c6136[m
+Merge: b505f37 279340a
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Fri May 31 16:26:33 2024 +0700
+
+    Merge branch 'Developer' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into panha
+
+[33mcommit b505f3701a13ed0908dfe6d277a08fbcbcf625b4[m
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Fri May 31 16:25:21 2024 +0700
+
+    update
+
+[33mcommit 279340a4befca85218db82d0dec0ff7650e6646b[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Fri May 31 15:02:07 2024 +0700
+
+    third modify form
+
+[33mcommit 77b1ce46d4e585cfe96df3a00a9b11e14bb71106[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Fri May 31 15:01:02 2024 +0700
+
+    third modify form
+
+[33mcommit c43e2add4dc4c1021f8a95052bf41510aaf3198e[m
+Merge: 3b0bd80 fcdf8b4
+Author: chhengle <leangc1405@gmail.com>
+Date:   Fri May 31 13:35:34 2024 +0700
+
+    Merge branch 'Developer' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into Developer
+
+[33mcommit 3b0bd804521d3a902ba9329e1a7ab9f97e3c9bea[m
+Author: chhengle <leangc1405@gmail.com>
+Date:   Fri May 31 12:08:29 2024 +0700
+
+    secondly modify form
+
+[33mcommit fcdf8b49d1e976672f36bd9ebeeaa2ad6fa9c8d5[m
+Merge: aee922d d1a037a
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Fri May 31 12:04:38 2024 +0700
+
+    Merge branch 'panha' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into Developer
+
+[33mcommit aee922da25191860a28df82694d7bed120a34f62[m
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Fri May 31 11:56:31 2024 +0700
+
+    secondly modify form
+
+[33mcommit d1a037a84d1bc7bd65e2b176653c2b191bc21b0a[m
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Fri May 31 11:54:12 2024 +0700
+
+    secondly modify form
+
+[33mcommit 85eed65ed5255379eac75d00186fd82cd5fa63aa[m
+Merge: a44450c 682c855
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Thu May 30 09:25:54 2024 +0700
+
+    Merge branch 'Developer' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into panha
+
+[33mcommit a44450cff5ccd2e60272181c3583bb9cbb1d5457[m
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Thu May 30 09:19:10 2024 +0700
+
+    card company
+
+[33mcommit 0834340f40280a5f98b140bd8203e70001884caf[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Merge: ae5a584 682c855
+Author: zonixess <134309702+zonixess@users.noreply.github.com>
+Date:   Thu May 30 08:49:57 2024 +0700
+
+    Merge pull request #1 from ksga-12th-generation-basic-course/Developer
+    
+    merge to master
+
+[33mcommit 682c8553478ea0d09154bd7cc84a73bc935ff40a[m
+Merge: 1c63e48 ae5a584
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Thu May 30 08:45:11 2024 +0700
+
+    Merge branch 'master' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into oudom
+
+[33mcommit 1c63e48537dfdaa687a86f1f64b8a38d6ed9b921[m
+Merge: 0dd0f3b 64235d7
+Author: chhengle <leangc1405@gmail.com>
+Date:   Thu May 30 08:39:48 2024 +0700
+
+    Merge branch 'Developer' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into leangchheng
+
+[33mcommit 0dd0f3b9aa2041d29380f6b5738fe0f93fc546ff[m
+Author: chhengle <leangc1405@gmail.com>
+Date:   Thu May 30 08:36:51 2024 +0700
+
+    second modify form
+
+[33mcommit 64235d7cc012239637ace044be595cc5ee5624a2[m
+Merge: 2018e52 df30419
+Author: zonixess <theaoudom2525@gmail.com>
+Date:   Thu May 30 08:19:32 2024 +0700
+
+    Merge branch 'leangchheng' of https://github.com/ksga-12th-generation-basic-course/bug-zapper-ui into Developer
+
+[33mcommit ae5a5849609fde1a47116a9ef4c3bf92d99eb28d[m[33m ([m[1;31morigin/Seyha[m[33m)[m
+Author: Chan Seyha <user.email>
+Date:   Thu May 30 08:14:40 2024 +0700
+
+    modified on project structure
+
+[33mcommit 2018e52361eb51f5d4765ed849cc975b67c5f96a[m
+Merge: 93ca197 032f96a
+Author: unknown <oudomgentlemanl19@gmail.com>
+Date:   Thu May 30 08:12:47 2024 +0700
+
+    Merge branch 'panha' into Developer
+
+[33mcommit 93ca197cfef44c17529005ebf893efd89465f50f[m
+Author: unknown <oudomgentlemanl19@gmail.com>
+Date:   Thu May 30 06:51:28 2024 +0700
+
+    modify form
+
+[33mcommit df30419d74e4e54e8f2ec5f40796965cce74b3f7[m
+Author: chhengle <leangc1405@gmail.com>
+Date:   Wed May 29 22:57:10 2024 +0700
+
+    first
+
+[33mcommit 032f96a557f853a7a394aa449dc5a2a225a6efb6[m
+Author: LengPanha7100 <160731555+LengPanha7100@users.noreply.github.com>
+Date:   Wed May 29 22:36:21 2024 +0700
+
+    first commit  pop up form
+
+[33mcommit d6713502477792510bab6f9cdc9738b8d95e22a3[m
+Author: unknown <oudomgentlemanl19@gmail.com>
+Date:   Wed May 29 22:31:36 2024 +0700
+
+    first commit
+
+[33mcommit 112fa34748b5440a24fce95f66746721df022d7d[m
+Author: chhengle <leangc1405@gmail.com>
+Date:   Wed May 29 00:43:55 2024 +0700
+
+    Updated readme for GitHub Branches
+
+[33mcommit 42b25668226715caa0067d64e7e56616e412447b[m
+Author: Chan Seyha <user.email>
+Date:   Sun May 26 16:56:13 2024 +0700
+
+    config on color and image
+
+[33mcommit 14424bd818a2eeb2c0a6b9f51cf01d1a7f7893dc[m
+Author: Chan Seyha <user.email>
+Date:   Sun May 26 15:09:56 2024 +0700
+
+    config on image
+
+[33mcommit d4e532a14d3f10f7bf397e5c9e1671c99d1e8f02[m
+Author: Chan Seyha <user.email>
+Date:   Sun May 26 15:03:20 2024 +0700
+
+    modified on image sidebar
+
+[33mcommit e67a2e7da403e6c410a06845d5ef38af4c8f9b56[m
+Author: Chan Seyha <user.email>
+Date:   Fri May 24 18:43:24 2024 +0700
+
+    Modified on sidebar
+
+[33mcommit 10004f7bf3b503359b0c3cda5e7a7d0b685c438a[m
+Author: Chan Seyha <user.email>
+Date:   Fri May 24 16:29:18 2024 +0700
+
+    modified on sidebar
+
+[33mcommit 15ced28961fb4ccd9b23932070836b70814c5f5e[m
+Author: Chan Seyha <user.email>
+Date:   Fri May 24 11:51:52 2024 +0700
+
+    modified on sidebar
+
+[33mcommit 42eed494dc4dba756a8d5958577e961e9caadbb1[m
+Author: Chan Seyha <user.email>
+Date:   Wed May 22 23:09:04 2024 +0700
+
+    Implement on DahsboardCalendarComponent
+
+[33mcommit b94144257d9e74f2a3f8f2eeb6be5e45c45ac341[m
+Author: Chan Seyha <user.email>
+Date:   Wed May 22 17:20:00 2024 +0700
+
+    Modified on sidebar
+
+[33mcommit 8ac6aaf70b3ae19d6a7fa557f5a96e87dc5b947a[m
+Author: Chan Seyha <user.email>
+Date:   Wed May 22 16:58:35 2024 +0700
+
+    PaginatedTable component
+
+[33mcommit 64168ff3228cdef3cef3509638c8a2b09e27ead1[m
+Author: Chan Seyha <user.email>
+Date:   Wed May 22 14:41:54 2024 +0700
+
+    Modifed on sidebar, navbar and components
+
+[33mcommit ca9d63eeed52d40c90bf033e641b32df71f0641a[m
+Author: Chan Seyha <user.email>
+Date:   Tue May 21 19:24:16 2024 +0700
+
+    modified on NotificationSmall,Topcompany,TopRecruitment card
+
+[33mcommit 0b0b40ab1017f674ebbab07282ce66d88df06d2f[m
+Author: Chan Seyha <user.email>
+Date:   Tue May 21 16:10:26 2024 +0700
+
+    modified on Calendar component
+
+[33mcommit 0e0f738c1b77c979da759cd94ca539761a124d06[m
+Author: Chan Seyha <user.email>
+Date:   Tue May 21 11:04:56 2024 +0700
+
+    Modified on acttachment card
+
+[33mcommit 6603383361772357dcbeaa7931040ccff5d55ed1[m
+Author: Chan Seyha <user.email>
+Date:   Tue May 21 00:09:48 2024 +0700
+
+    modified on card components
+
+[33mcommit 0c6ca05b386604744dbfda9de07b77d9060de1cf[m
+Author: Chan Seyha <user.email>
+Date:   Mon May 20 14:52:02 2024 +0700
+
+    modified on sidebar responsive
+
+[33mcommit ee8c87979237afdfeb017c525946792404117f8f[m
+Author: Chan Seyha <user.email>
+Date:   Mon May 20 11:29:47 2024 +0700
+
+    modified on sidebar
+
+[33mcommit 10a00e453132829cc69c0e26a652c18daba488df[m
+Author: Chan Seyha <user.email>
+Date:   Mon May 20 11:00:47 2024 +0700
+
+    modified on sidebar and project structure by seyha
+
+[33mcommit f7b53389381970e20e73d5cb6128b8ec0c99a96a[m
+Author: Chan Seyha <user.email>
+Date:   Sat May 18 14:05:52 2024 +0700
+
+    Modify on sidebar and navabr
+
+[33mcommit 293af6af2ce2e3e0e84fc18311549ae08eb3a17d[m
+Author: Chan Seyha <user.email>
+Date:   Tue May 14 22:19:58 2024 +0700
+
+    Initial commit from Create Next App
