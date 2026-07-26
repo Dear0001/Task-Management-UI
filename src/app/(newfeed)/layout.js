@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
         <div className="fixed z-40 top-0 right-0 w-full h-fit">
           <Navbar />
         </div>
-        <div className="w-full pl-0 xl:pl-[256px] sm:pl-0 pt-[64px]">{children}</div>
+        <div className="w-full pl-20 lg:pl-64 pt-16">{children}</div>
       </div>
     </div>
     </div>

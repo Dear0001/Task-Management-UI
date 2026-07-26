@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Sidebar from "@/components/Sidebar";
 import { ToastContainer } from "react-toastify";
 import Provider from "@/app/api/auth/ClientProvider";
+import StoreProvider from "@/store/StoreProvider";
 import SessionWatcher from "@/components/SessionWatcher";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
@@ -26,8 +27,10 @@ export default async function RootLayout({ children }) {
     <html lang="en">
       <body className={poppins.className}>
         <Provider session={session}>
-          <SessionWatcher />
-          {children}
+          <StoreProvider>
+            <SessionWatcher />
+            {children}
+          </StoreProvider>
         </Provider>
         <ToastContainer position="top-center" autoClose={3000} />
       </body>

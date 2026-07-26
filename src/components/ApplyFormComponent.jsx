@@ -114,19 +114,18 @@ const ApplyForm = ({ postId }) => {
     
         try {
             const postRecruited = await applyPostForm(formData);
-            if (postRecruited?.status === 404) {
-                if (!errorMessage) {
-                    toast.error(postRecruited?.detail);
-                }
-            } else {
+            if (postRecruited?.code === 201) {
+                setErrorMessage("");
                 setFormValues({
                     postRecruitmentId: postId?.postRecruitmentId || null,
                     applyData: postId?.postData?.map(field => ({ ...field, answer: field.type === 'checkbox' ? [] : '' })) || [{}],
                 });
-                if (!errorMessage) {
-                    toast.success(postRecruited?.message);
-                }
                 document.getElementById(`recruitment${postId?.postRecruitmentId}`).close();
+                toast.success(postRecruited?.message || "Application submitted successfully!");
+            } else {
+                const message = postRecruited?.detail || "Failed to submit application. Please try again.";
+                setErrorMessage(message);
+                toast.error(message);
             }
         } catch (error) {
             console.error("Error submitting form:", error);

@@ -107,7 +107,7 @@ const ClientCompany = ({ projectData, members, companyData, paramsCompany, isCom
                         <div
                             className=" lg:w-[229px] 2xl:w-[278px] absolute 2xl:h-[252px]  lg:h-[250px] no-scrollbar rounded-radius overflow-y-auto overflow-x-hidden ">
                             {visibleMembers.map((row) => (
-                                <div className='my-1'>
+                                <div key={row.userId} className='my-1'>
                                     <div className="2xl:mx-[235px] left-10 flex items-center px-4 absolute lg:mx-96 text-gray_slate">
                                         {isCompanyAdmin && currentUserId != null && row.userId !== currentUserId ? (
                                             <Removemember companyId={companyId} userId={row.userId} />

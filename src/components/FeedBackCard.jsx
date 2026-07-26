@@ -1,4 +1,5 @@
 import { mediaUrl } from "@/utils/mediaUrl";
+import { resolveAvatarSrc } from "@/utils/defaultAvatar";
 import React, { useState, useEffect } from 'react';
 import Image from "next/image";
 
@@ -33,12 +34,12 @@ function FeedBackCard({ prop }) {
       <div className='relative w-[586px] h-auto rounded-radius p-3 shadow-around'>
         <div className='flex justify-between '>
           <div className='flex ml-3'>
-            <Image 
-              src={`${mediaUrl(user.avatar)}`}  
+            <Image
+              src={resolveAvatarSrc(user?.avatar, user?.gender, mediaUrl)}
               width={55}
-              height={55} 
-              className='w-10 h-10 rounded-full' 
-              alt={`${user.firstName} ${user.lastName}`} 
+              height={55}
+              className='w-10 h-10 rounded-full'
+              alt={`${user?.firstName ?? ""} ${user?.lastName ?? ""}`}
             />
             <div className='px-3'>
               <h3 className='text-paragraph14_medium'>{user.firstName} {user.lastName}</h3>

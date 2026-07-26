@@ -1,5 +1,6 @@
 'use client'
 import { mediaUrl } from "@/utils/mediaUrl";
+import { resolveAvatarSrc } from "@/utils/defaultAvatar";
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import ExperienceCarousel from '@/components/ExperienceCarousel';
@@ -61,16 +62,8 @@ const Userprofile = ({params}) => {
             <div className='bg-white xl:mx-60 lg:mx-60 xl:mt-16 lg:mt-14 lg:p-4 lg:px-5 md:mx-6 md:p-0 md:mt-8  shadow-sm rounded-t-btn border border-gray-200'>
                 <div className="flex rounded-t-lg sm:px-2 w-full">
                     <div className="m:rounded-full sm:relative sm:p-0 lg:top-6 lg:left-10 md:left-4 lg:p-3">
-                        <Image 
-                            src={
-                                userData?.avatar === null 
-                                    ? userData?.gender === "male" 
-                                        ? "/assets/images/default_profile_male.svg" 
-                                        : userData?.gender === "female" 
-                                            ? "/assets/images/default_profile_female.svg" 
-                                            : "" 
-                                    : `${mediaUrl(userData?.avatar)}`
-                            }
+                        <Image
+                            src={resolveAvatarSrc(userData?.avatar, userData?.gender, mediaUrl)}
                             className='relative 2xl:w-[140px] 2xl:h-[142px] rounded-full border-base-200 border-2'
                             width={144}
                             height={144}

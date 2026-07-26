@@ -77,7 +77,9 @@ export const updateProfileImageService = async (file) => {
     `${baseURL}files/uploadUserProfile/${email}`,
     {
       method: "POST",
-      // headers: header,   
+      // Only forward Authorization; Content-Type must stay auto-set by fetch
+      // so the multipart boundary for FormData is generated correctly.
+      headers: { Authorization: header.Authorization },
       body: file
     }
   );

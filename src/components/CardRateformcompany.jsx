@@ -42,7 +42,7 @@ function CardRateformcompany({ companyToUser }) {
                 <div className="flex justify-between p-2 my-2">
                   <div className="flex">
                     <Image
-                      src={`${mediaUrl(company?.companyProfile)}`}
+                      src={company?.companyProfile ? mediaUrl(company.companyProfile) : "/assets/images/default_img_company.png"}
                       width={55}
                       height={55}
                       className="ml-3 rounded-full"

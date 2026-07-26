@@ -5,11 +5,11 @@ import { insertNewReport } from "@/service/newfeed.service";
 export async function handleReport(IdPhase, reportInput) {
     console.log("Report : ", reportInput, IdPhase);
 
-    const newReport = { 
-        description: reportInput?.description, 
-        location: reportInput?.location,       
-        problem: reportInput?.location,         
-        phaseId: IdPhase  
+    const newReport = {
+        description: reportInput?.description,
+        location: reportInput?.location,
+        problem: reportInput?.problem,
+        phaseId: IdPhase
     };
 
     console.log("first : ", newReport);

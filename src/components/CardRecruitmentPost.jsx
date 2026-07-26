@@ -4,6 +4,8 @@ import React, {useEffect, useState} from 'react';
 import Image from 'next/image';
 import ApplyForm from './ApplyFormComponent';
 import ReportForm from './ReportForm';
+import EditRecruitmentPostForm from './EditRecruitmentPostForm';
+import TogglePhaseStatusButton from './TogglePhaseStatusButton';
 import Link from 'next/link';
 
 const CardRecruitmentPost = ({ prop,detail}) => {
@@ -70,8 +72,18 @@ const CardRecruitmentPost = ({ prop,detail}) => {
   return (
     <main>
       <div className='w-full shadow bg-white px-[26px] py-[18px]'>
-        <div className={`w-[123px] h-[20px] ${prop?.type === "recruitment" ? "bg-status_recruitment" : "bg-status_bug_hunting"} text-white px-[15px] rounded-[5px] text-paragraph14_regular text-center`}>
-          {(prop?.type) === "recruitment" ? "Recruitment" : "Bug hunting"}
+        <div className='flex items-center gap-2 flex-wrap'>
+          <div className={`w-[123px] h-[20px] ${prop?.type === "recruitment" ? "bg-status_recruitment" : "bg-status_bug_hunting"} text-white px-[15px] rounded-[5px] text-paragraph14_regular text-center`}>
+            {(prop?.type) === "recruitment" ? "Recruitment" : "Bug hunting"}
+          </div>
+          <div className={`h-[20px] px-[10px] rounded-[5px] text-paragraph14_regular text-center text-white ${prop?.status === "CLOSED" ? "bg-gray-400" : "bg-green-600"}`}>
+            {prop?.status === "CLOSED" ? "Closed" : "Open"}
+          </div>
+          {prop?.type === "recruitment" && prop?.projectName && (
+            <div className="h-[20px] px-[10px] rounded-[5px] text-paragraph14_regular text-center text-white bg-slate-500">
+              {prop.projectName}
+            </div>
+          )}
         </div>
         <h1 className='mt-[12px] leading-10 text-sub_header_medium text-black'>{prop?.type === "recruitment" ? (prop?.title) : (prop?.phaseName)}</h1>
         <div className='my-[14px] flex items-center'>
@@ -127,12 +139,30 @@ const CardRecruitmentPost = ({ prop,detail}) => {
               <p className='text-placeholder_color text-paragraph14_regular line-clamp-1'>{prop?.companyDescription}</p>
             </div>
           </div>
-          <div className='w-[30%] flex items-center justify-end'>
-            <div className='w-max-[150px] h-[31px] text-paragraph14_medium text-white bg-primary rounded-[50px]'>
+          <div className='w-[30%] flex items-center justify-end gap-2'>
+            <div className='w-max-[150px] h-[31px] text-paragraph14_medium text-white bg-primary rounded-[50px] flex items-center gap-2'>
               {prop?.type === "recruitment" ? (
-                  <ApplyForm postId={prop} />
+                <>
+                  {prop?.canManage && <EditRecruitmentPostForm post={prop} />}
+                  {prop?.status === "CLOSED" ? (
+                    <span className="w-[190px] h-[31px] flex items-center justify-center text-paragraph14_medium text-white bg-gray-400 rounded-[50px] cursor-not-allowed">
+                      No longer accepting
+                    </span>
+                  ) : (
+                    <ApplyForm postId={prop} />
+                  )}
+                </>
               ) : (
-                  <ReportForm IdPhase={prop?.phaseId} />
+                <>
+                  {prop?.canManage && <TogglePhaseStatusButton phaseId={prop?.phaseId} status={prop?.status} />}
+                  {prop?.status === "CLOSED" ? (
+                    <span className="w-[190px] h-[31px] flex items-center justify-center text-paragraph14_medium text-white bg-gray-400 rounded-[50px] cursor-not-allowed">
+                      No longer accepting
+                    </span>
+                  ) : (
+                    <ReportForm IdPhase={prop?.phaseId} />
+                  )}
+                </>
               )}
             </div>
           </div>

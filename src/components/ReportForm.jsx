@@ -14,15 +14,18 @@ export default function ReportForm({ IdPhase }) {
       setLoading(true);
       const res = await handleReport(IdPhase, data);
       console.log("hello",res)
-      if(res?.code === 201){
-        toast.success("Report bug successfully!.")
+      if (res?.code === 201) {
+        reset();
+        document.getElementById(`report_form${IdPhase}`).close(); // Close the modal on successful submission
+        toast.success("Report bug successfully!");
+      } else {
+        toast.error(res?.detail || "Failed to report bug. Please try again.");
       }
-      reset();
-      document.getElementById(`report_form${IdPhase}`).close(); // Close the modal on successful submission
-      setLoading(false)
     } catch (error) {
-      toast.error("Report bug successfully!.")
+      toast.error("Failed to report bug. Please try again.");
       console.error('Error reporting bug:', error);
+    } finally {
+      setLoading(false);
     }
   };
   const validateNoLeadingTrailingSpaces = (value) => {

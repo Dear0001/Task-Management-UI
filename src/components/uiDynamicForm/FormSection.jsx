@@ -1,7 +1,7 @@
 import React from 'react';
 import ImagesSection from "@/components/uiDynamicForm/ImagesSection";
 
-const FormSection = ({ coverImage, handleImageChange, formData, handleInputChange }) => {
+const FormSection = ({ coverImage, handleImageChange, formData, handleInputChange, projects }) => {
     return (
         <div className='modal-action'>
             <form method="dialog">
@@ -13,6 +13,23 @@ const FormSection = ({ coverImage, handleImageChange, formData, handleInputChang
                             onChange={(e) => handleInputChange('title', e.target.value)}
                             type="text" placeholder="title" className="text-paragraph16_regular pl-[15px]cd  border-primary border-opacity-30 border  w-[470px] h-[54px] rounded-radius" />
                     </div>
+                    {projects?.length > 0 && (
+                        <div className='pb-3'>
+                            <h1 className='text-paragraph16_regular font-bold pb-2 text-label_color'>Project (optional)</h1>
+                            <select
+                                value={formData.projectId ?? ''}
+                                onChange={(e) => handleInputChange('projectId', e.target.value ? Number(e.target.value) : null)}
+                                className="text-paragraph16_regular pl-[15px] border-primary border-opacity-30 border w-[470px] h-[54px] rounded-radius"
+                            >
+                                <option value="">Company-wide (all projects)</option>
+                                {projects.map((project) => (
+                                    <option key={project.projectId} value={project.projectId}>
+                                        {project.projectName}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                    )}
                     <div className='pb-3'>
                         <div className='text-paragraph16_regular font-bold pb-2 text-label_color'>Salary</div>
                         <input

@@ -63,7 +63,11 @@ export default function ReportDetailComponent({ onClose, datareport }) {
           <div className="ml-5">
             <img
               className="w-[60px] h-[60px] rounded-full"
-              src={`${mediaUrl(datareport?.avatar)}`}
+              src={
+                datareport?.avatar
+                  ? mediaUrl(datareport.avatar)
+                  : "/assets/images/default_profile_male.svg"
+              }
               alt="profile image"
             />
           </div>

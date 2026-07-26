@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import TextField from "@/components/uiDynamicForm/TextField";
 import FileField from "@/components/uiDynamicForm/FileField";
 import RadioField from "@/components/uiDynamicForm/RadioField";
@@ -8,6 +8,7 @@ import CreateNewPost from "@/components/uiDynamicForm/CreateNewPost";
 import DataField from "@/components/uiDynamicForm/DataField";
 import {createPostRecruitment} from "@/action/recruitment-postAction";
 import {handleUploadImage} from "@/action/Test";
+import {getAllProject} from "@/service/project.service";
 import {useRouter} from "next/navigation";
 import { toast} from "react-toastify";
 
@@ -25,13 +26,21 @@ function CreateRecruitmentForm({getCompany}) {
   const fileInputRef = useRef(null);
   const [fileName, setFileName] = useState("");
   const [coverImage, setCoverImage] = useState(null);
+  const [projects, setProjects] = useState([]);
   const [formData, setFormData] = useState({
     description: "",
     title: "",
     fee: "",
     image: "",
+    projectId: null,
     postData: [{}]
   });
+
+  const companyId = getCompany?.payload?.companyId;
+  useEffect(() => {
+    if (!companyId) return;
+    getAllProject(companyId).then((res) => setProjects(res?.payload || []));
+  }, [companyId]);
 
   const [UploadImage, setUploadImg] = useState(null);
   const handleImageChange = async (e) => {
@@ -223,7 +232,8 @@ function CreateRecruitmentForm({getCompany}) {
       title: formData.title,
       fee: formData.fee,
       image: UploadImage,
-      companyId : getCompany?.payload?.companyId, 
+      companyId : getCompany?.payload?.companyId,
+      projectId: formData.projectId || null,
       applicationTitle: applicationTitle,
       postData: fields.map((field) => {
         const { type, label, answer, options } = field;
@@ -279,6 +289,7 @@ function CreateRecruitmentForm({getCompany}) {
                         toggleForm={toggleForm}
                         formData={formData}
                         handleInputChange={handleFormDataChange}
+                        projects={projects}
                     />
                 )}
                 {formStep === 2 && (

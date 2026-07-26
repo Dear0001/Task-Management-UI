@@ -2,6 +2,7 @@ import { mediaUrl } from "@/utils/mediaUrl";
 import React, { useState, useEffect } from "react";
 import { GetAllReportById } from "@/service/Dashboard.service";
 import { createRateFeedback } from "@/action/rateFeedbackeAction";
+import { toast } from "react-toastify";
 
 export default function ReportDetailComponentTask({ onClose, datareport, companyId }) {
   const [formData, setFormData] = useState({
@@ -85,10 +86,18 @@ export default function ReportDetailComponentTask({ onClose, datareport, company
     try {
       const response = await createRateFeedback(rateFeedbackData);
       console.log("Feedback submitted successfully:", response);
-      if (onClose) onClose();
+      if (response?.code === 201) {
+        toast.success("Feedback submitted successfully!");
+        if (onClose) onClose();
+      } else {
+        const message = response?.detail || "Failed to submit feedback. Please try again.";
+        setError(message);
+        toast.error(message);
+      }
     } catch (error) {
       console.error("Error submitting feedback:", error);
       setError("Failed to submit feedback. Please try again.");
+      toast.error("Failed to submit feedback. Please try again.");
     }
   };
 

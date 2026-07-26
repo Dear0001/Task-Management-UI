@@ -91,7 +91,7 @@ console.log("first",companyId)
                             className="fixed inset-0 bg-black opacity-50"
                             onClick={handleCloseModal}
                         ></div>
-                        <div className="bg-white rounded-[20px] z-10">
+                        <div className="bg-white rounded-[20px] z-10 w-[90vw] max-w-[600px] max-h-[85vh] overflow-y-auto">
                             <button
                                 onClick={handleCloseModal}
                                 className="absolute top-0 right-0 m-2 text-gray-500"
