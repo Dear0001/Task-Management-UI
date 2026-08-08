@@ -60,7 +60,6 @@ function WorkExperience({ props }) {
       }
     }
   };
-  console.log("Errorrrerrr",errors.Company)
   return (
       <main>
         <div>

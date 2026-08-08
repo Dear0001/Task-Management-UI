@@ -3,20 +3,30 @@ import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 
-function TopCompanySmallCard({dataProp}) {
+function TopCompanySmallCard({ dataProp }) {
   return (
-    <main>
-      <Link href={`/company-profile/${dataProp?.companyId}`}>
-        <div className='w-[327px] h-[56px] flex p-2 bg-white rounded-[7px] items-center hover:bg-gray-200'>
-          <Image src={`${mediaUrl(dataProp?.companyProfile)}`} width={44} height={44} className='w-[44px] h-[44px] rounded-full' alt="" ></Image>
-          <div className='p-1 pl-3'>
-              <p className=' text-paragraph16_regular'>{dataProp?.companyName}</p>
-              <p className='text-gray-400 text-paragraph14_regular line-clamp-1'>{dataProp?.description}</p>
+    <Link href={`/company-profile/${dataProp?.companyId}`} className="block w-full rounded-[24px] border border-slate-200 bg-slate-50 p-3 transition hover:border-primary hover:bg-white">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex h-14 w-14 min-w-[56px] items-center justify-center rounded-2xl bg-white shadow-sm">
+            <Image
+              src={`${mediaUrl(dataProp?.companyProfile)}`}
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-full object-cover"
+              alt="Company logo"
+            />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold text-slate-950">
+              {dataProp?.companyName}
+            </p>
+            <p className="truncate text-xs text-slate-500">
+              {dataProp?.description}
+            </p>
           </div>
         </div>
-      </Link>
-    </main>
-  )
+    </Link>
+  );
 }
 
 export default TopCompanySmallCard

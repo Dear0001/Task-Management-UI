@@ -1,14 +1,18 @@
 "use client";
 import { mediaUrl } from "@/utils/mediaUrl";
 import { handleUploadImage } from "@/action/Test";
-import { updatePhaseType, updatePrivatePhaseById, updatePublicPhaseById } from "@/service/project_detail.service";
+import {
+  updatePhaseType,
+  updatePrivatePhaseById,
+  updatePublicPhaseById,
+} from "@/service/project_detail.service";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { isCompanyAdminRole, isProjectManagerRole } from "@/utils/roleUtils";
 import { toast } from "react-toastify";
 
-function EditPhase({ dataProject, members, companyMember, getCompany}) {
+function EditPhase({ dataProject, members, companyMember, getCompany }) {
   const router = useRouter();
   const [data, setData] = useState(dataProject);
   const [status, setStatus] = useState(dataProject?.isPrivate === false);
@@ -18,7 +22,7 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
   const [selectedMembers, setSelectedMembers] = useState([]);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
   const [selectedMemberIds, setSelectedMemberIds] = useState([]);
-  console.log("Datatafromparentt",data)
+  console.log("Datatafromparentt", data);
   useEffect(() => {
     setData(dataProject);
     setStatus(dataProject?.isPrivate === false);
@@ -26,7 +30,7 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
 
   useEffect(() => {
     const preSelectedMembers = (companyMember ?? []).filter((member) =>
-      (members ?? []).some((m) => m.userId === member.userId)
+      (members ?? []).some((m) => m.userId === member.userId),
     );
     setSelectedMembers(preSelectedMembers);
     setSelectedMemberIds(preSelectedMembers.map((member) => member.userId));
@@ -110,7 +114,9 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
 
   const handleSelectAll = () => {
     const nonAdminMembers = companyMember.filter(
-      (member) => !isCompanyAdminRole(member.roleName) && !isProjectManagerRole(member.roleName)
+      (member) =>
+        !isCompanyAdminRole(member.roleName) &&
+        !isProjectManagerRole(member.roleName),
     );
     if (selectedMembers.length === nonAdminMembers.length) {
       setSelectedMembers([]);
@@ -127,7 +133,7 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
     (member) =>
       member.firstName.toLowerCase().includes(searchTerm.toLowerCase()) &&
       !isCompanyAdminRole(member.roleName) &&
-      !isProjectManagerRole(member.roleName)
+      !isProjectManagerRole(member.roleName),
   );
 
   const selectedMembersNames = selectedMembers
@@ -164,7 +170,9 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
     try {
       const typeRes = await updatePhaseType(phaseId, isPrivate);
       if (typeRes?.code && typeRes.code !== 200 && typeRes.code !== 201) {
-        toast.error(typeRes?.message ?? typeRes?.detail ?? "Could not update phase type.");
+        toast.error(
+          typeRes?.message ?? typeRes?.detail ?? "Could not update phase type.",
+        );
         return;
       }
 
@@ -214,9 +222,8 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
     }
   };
 
-
   return (
-    <main>
+    <>
       {/* create phase button */}
       <label
         htmlFor="edit_phase"
@@ -272,7 +279,7 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
                 </div>
               </div>
             </div>
-            <form  className="mt-[13px] w-full">
+            <form className="mt-[13px] w-full">
               {/* Title */}
               <label
                 htmlFor="title"
@@ -357,7 +364,8 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
                             checked={
                               selectedMembers.length ===
                               companyMember.filter(
-                                (member) => !isCompanyAdminRole(member.roleName)
+                                (member) =>
+                                  !isCompanyAdminRole(member.roleName),
                               ).length
                             }
                             onChange={handleSelectAll}
@@ -377,14 +385,14 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
                             key={member.userId}
                           >
                             <input
-                            readOnly
+                              readOnly
                               checked={selectedMembers.includes(member)}
                               onChange={() => handleMemberSelection(member)}
                               type="checkbox"
                               className="mr-3 rounded-[5px]"
                             />
                             <Image
-                              src={`${member?.avatar === null ? (member?.gender === "male" ? "/assets/images/default_profile_male.svg" : (member?.gender === "female") ? "/assets/images/default_profile_female.svg" : "") : (`${mediaUrl(member?.avatar)}`)}`}
+                              src={`${member?.avatar === null ? (member?.gender === "male" ? "/assets/images/default_profile_male.svg" : member?.gender === "female" ? "/assets/images/default_profile_female.svg" : "") : `${mediaUrl(member?.avatar)}`}`}
                               width={36}
                               height={36}
                               className="rounded-full w-[36px] h-[36px]"
@@ -489,7 +497,7 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
                   Cancel
                 </label>
                 <input
-                onClick={handleSubmit}
+                  onClick={handleSubmit}
                   type="button"
                   value={saving ? "Saving..." : "Update"}
                   disabled={saving}
@@ -500,7 +508,7 @@ function EditPhase({ dataProject, members, companyMember, getCompany}) {
           </div>
         </div>
       </div>
-    </main>
+    </>
   );
 }
 export default EditPhase;

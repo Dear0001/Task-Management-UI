@@ -4,7 +4,6 @@ import { deleteNotificationAction } from "@/action/notificationAction";
 import React, { useState, useEffect, useRef } from "react";
 
 function RemoveNotification({ notificationId }) {
-  // console.log(notificationId,' dikajdajkdkjkjajk')
   const [isDropdownVisible, setDropdownVisible] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -132,7 +131,7 @@ function RemoveNotification({ notificationId }) {
         </ul>
       )}
       <dialog id={`removeNotify${notificationId}`} className="modal">
-        <div className="absolute bg-white w-[440px] h-[270px] p-4 shadow-around top-60 rounded-md border ">
+        <div className="modal-box bg-white w-[92vw] max-w-[440px] p-4 shadow-around rounded-md border">
           <div className="flex flex-col items-center pb-10">
             <img className="mt-2" src="/assets/crisis (1) 1.svg" />
             <h5 className="mt-6 mb-1 text-xl font-medium text-rose-600 text-red-600 dark:text-white">

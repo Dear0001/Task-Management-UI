@@ -33,9 +33,9 @@ const ApplicationDetail = async ({ params }) => {
                         <div className='flex'>
                             <svg xmlns="http://www.w3.org/2000/svg" width="40px" height="40px" viewBox="0 0 20 20"><g fill="currentColor"><path d="M6.5 12a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zm0 3a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1z"/><path fill-rule="evenodd" d="M11.185 1H4.5A1.5 1.5 0 0 0 3 2.5v15A1.5 1.5 0 0 0 4.5 19h11a1.5 1.5 0 0 0 1.5-1.5V7.202a1.5 1.5 0 0 0-.395-1.014l-4.314-4.702A1.5 1.5 0 0 0 11.185 1M4 2.5a.5.5 0 0 1 .5-.5h6.685a.5.5 0 0 1 .369.162l4.314 4.702a.5.5 0 0 1 .132.338V17.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5z" clip-rule="evenodd"/><path d="M11 7h5.5a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0z"/></g></svg>
                             {item.answer ? (
-                                <Link href={`${mediaUrl(item.answer)}`}>
-                                    <a>{item.answer}</a>
-                                </Link>
+                                <a href={`${mediaUrl(item.answer)}`} className="underline text-blue-600 hover:text-blue-800">
+                                {item.answer}
+                            </a>
                             ) : (
                                 <p className='pt-2 pl-4'>No file attachment</p>
                             )}
@@ -94,8 +94,8 @@ const ApplicationDetail = async ({ params }) => {
   };
 
   return (
-    <div className='w-full h-full pb-80'>
-      <div className='flex  2xl:mx-28 lg:mx-5 lg:my-10'>
+    <div className='w-full h-full pb-20'>
+      <div className='flex mx-4 sm:mx-5 lg:mx-5 2xl:mx-28 my-6 lg:my-10'>
         <Link href={`../application`}>
           <div>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -105,9 +105,9 @@ const ApplicationDetail = async ({ params }) => {
         </Link>
         <h1 className="text-sub_header_regular font-semibold  lg:mx-6 pt-1 ">Application Detail</h1>
       </div>
-      <div className='flex 2xl:ms-40 lg:mx-5 lg:my-10'>
-        <div className='flex w-full'>
-          <div className='w-[70%] h-screen'>
+      <div className='flex mx-4 sm:mx-5 lg:mx-5 2xl:ms-40 my-6 lg:my-10'>
+        <div className='flex flex-col lg:flex-row w-full gap-6'>
+          <div className='w-full lg:w-[70%]'>
             <div className=' w-full h-20 flex justify-between'>
               <div className='flex'>
                 <div>
@@ -141,7 +141,7 @@ const ApplicationDetail = async ({ params }) => {
             </div>
 
             {/* form  */}
-            <div className='w-full h-90%'>
+            <div className='w-full'>
               <div className="bg-white shadow-around px-6 py-4 rounded-t-2xl w-full mt-10 ">
                 <h2 className="text-header font-bold text-primary mb-4 py-3">Apply Form</h2>
                 <p className=" text-paragraph16_regular text-gray-500">
@@ -197,8 +197,8 @@ const ApplicationDetail = async ({ params }) => {
 
             {/* form */}
           </div>
-          <div className=' w-[30%]'>
-            <div className='w-[75%] ml-10'>
+          <div className='w-full lg:w-[30%]'>
+            <div className='w-full max-w-[220px] mx-auto lg:mx-0 lg:ml-10'>
               <Image
                 src="/assets/images/application_detail.png"
                 alt="Application Detail"

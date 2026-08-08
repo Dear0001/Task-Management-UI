@@ -123,12 +123,12 @@ function Application() {
   
 
   return (
-    <div className='h-[811px] bg-white mx-11 mt-11 p-4 shadow-sm rounded-t-btn border border-gray-200'>
-      <div className='lg:mx-8 md:mx:8'>
+    <div className='min-h-[811px] bg-white mx-4 sm:mx-6 lg:mx-11 mt-6 lg:mt-11 p-4 shadow-sm rounded-t-btn border border-gray-200'>
+      <div className='lg:mx-8'>
         <h1 className="block mt-4 md:text-sub_header_medium text-primary dark:text-white">
           Application
         </h1>
-        <div className='flex items-center justify-between mt-6'>
+        <div className='flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between mt-6'>
           <div className="relative max-w-xl">
             <input
               className="appearance-none text-sm md:text-base p-4 pl-10 text-gray_slate border border-gray-200 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-300 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 w-full md:w-[355px] h-[43px]"
@@ -154,9 +154,9 @@ function Application() {
               </svg>
             </div>
           </div>
-          <div className='items-center justify-between text-base text-gray-700 md:flex mt:pt-4 md:gap-8'>
-            <div className="mx-4 dropdown">
-              <div tabIndex={0} role="button" className="text-gray_slate justify-between bg-white border border-gray-200 text-sm shadow-sm rounded-lg px-4 py-2.5 inline-flex items-center w-[218px] md:w-[218px] h-[43px]">
+          <div className='flex flex-col sm:flex-row sm:items-center gap-3 justify-between text-base text-gray-700 md:gap-8'>
+            <div className="dropdown">
+              <div tabIndex={0} role="button" className="text-gray_slate justify-between bg-white border border-gray-200 text-sm shadow-sm rounded-lg px-4 py-2.5 inline-flex items-center w-full sm:w-[218px] h-[43px]">
                 Company Name
                 <img src="/assets/Vector (1).svg" className="md:ml-14" />
               </div>
@@ -177,8 +177,8 @@ function Application() {
                 ))}
               </ul>
             </div>
-            <div className="flex items-center">
-              <input type="date" id="start" className="text-gray-900 text-paragraph14_regular bg-white border border-gray-200 rounded-lg focus:ring-blue-500 focus:border-blue-500 block px-2.5 py-2.5 mx-2 w-full md:w-[218px] h-[43px]" placeholder="Start Date" value={startDate} onChange={handleStartDateChange} />
+            <div className="flex items-center w-full sm:w-auto">
+              <input type="date" id="start" className="text-gray-900 text-paragraph14_regular bg-white border border-gray-200 rounded-lg focus:ring-blue-500 focus:border-blue-500 block px-2.5 py-2.5 w-full sm:w-[218px] h-[43px]" placeholder="Start Date" value={startDate} onChange={handleStartDateChange} />
             </div>
           </div>
         </div>

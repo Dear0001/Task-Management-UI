@@ -97,29 +97,29 @@ const PostTapComponent = ({ Allpost, dataRecruit, dataPhase, users }) => {
   };
 
   const tabBar = (
-    <div className="sticky top-[-5px] z-10 bg-white transition-shadow duration-200">
-      <h1 className="w-full py-4 pl-3 text-[16px] font-semibold text-primary sm:text-[18px] xl:py-[29px] xl:pl-0 xl:text-header">
+    <div className="sticky top-0 z-10 bg-white transition-shadow duration-200">
+      <h1 className="w-full py-4 px-3 text-[16px] font-semibold text-primary sm:text-[18px] xl:py-[29px] xl:px-0 xl:text-header">
         {greeting},{" "}
         <span className="gradient-text">{users ?? "there"}!</span>
       </h1>
-      <div className="mb-6 grid w-full grid-cols-3 gap-0 border-b border-gray-100 sm:mb-8">
+      <div className="mb-6 grid w-full grid-cols-1 gap-3 border-b border-gray-100 sm:grid-cols-[1fr_1.2fr_1fr] sm:mb-8 sm:gap-0">
         <button
           type="button"
-          className={`w-full cursor-pointer py-3 text-center text-sm transition-colors hover:bg-gray-50 sm:py-[13px] sm:text-base ${toggleState === "allpost" ? "active text-primary" : "text-black actives"}`}
+          className={`w-full cursor-pointer rounded-2xl border border-transparent border-b-4 bg-transparent py-3 text-center text-sm transition-all hover:bg-gray-50 sm:py-[13px] sm:text-base ${toggleState === "allpost" ? "border-b-red-500 text-red-600 font-semibold" : "text-black"}`}
           onClick={() => toggleTab("allpost")}
         >
           All Posts
         </button>
         <button
           type="button"
-          className={`w-full cursor-pointer py-3 text-center text-sm transition-colors hover:bg-gray-50 sm:py-[13px] sm:text-base ${toggleState === "bughunting" ? "active text-primary" : "text-black actives"}`}
+          className={`w-full cursor-pointer rounded-2xl border border-transparent border-b-4 bg-transparent py-3 text-center text-sm transition-all hover:bg-gray-50 sm:py-[13px] sm:text-base ${toggleState === "bughunting" ? "border-b-red-500 text-red-600 font-semibold" : "text-black"}`}
           onClick={() => toggleTab("bughunting")}
         >
           Bug Hunting
         </button>
         <button
           type="button"
-          className={`w-full cursor-pointer py-3 text-center text-sm transition-colors hover:bg-gray-50 sm:py-[13px] sm:text-base ${toggleState === "recruitment" ? "active text-primary" : "text-black actives"}`}
+          className={`w-full cursor-pointer rounded-2xl border border-transparent border-b-4 bg-transparent py-3 text-center text-sm transition-all hover:bg-gray-50 sm:py-[13px] sm:text-base ${toggleState === "recruitment" ? "border-b-red-500 text-red-600 font-semibold" : "text-black"}`}
           onClick={() => toggleTab("recruitment")}
         >
           Recruitment

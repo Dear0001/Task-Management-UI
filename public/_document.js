@@ -49,7 +49,6 @@ async function sendNotification(taskAssignee, taskDetails) {
                 'Content-Type': 'application/json',
             },
         });
-        console.log(response.data);
     } catch (error) {
         console.error('Error sending OneSignal notification:', error);
     }

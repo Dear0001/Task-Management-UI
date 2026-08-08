@@ -50,7 +50,7 @@ const EditProjectDialog = ({ projectId, members, companyId }) => {
 
     try {
       const response = await updateProjectByIdAction(projectData);
-      console.log("Project created successfully:", response);
+
       setValue('projectName', '');
       setValue('description', '');
       setSelectedMemberId(null);

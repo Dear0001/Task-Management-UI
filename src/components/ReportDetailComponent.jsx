@@ -57,8 +57,8 @@ export default function ReportDetailComponent({ onClose, datareport }) {
   };
 
   return (
-    <main className="max-w-[700px] border rounded-[20px]">
-      <div className="w-[600px] h-[580px] py-[25px] px-[25px] shadow-md no-scrollbar">
+    <main className="w-full max-w-[700px] border rounded-[20px]">
+      <div className="w-full py-[25px] px-[25px] shadow-md no-scrollbar">
         <div className="flex flex-row">
           <div className="ml-5">
             <img
@@ -84,7 +84,7 @@ export default function ReportDetailComponent({ onClose, datareport }) {
           <div className="text-paragraph16_medium font-bold pb-3 text-label_color">
             Problem
           </div>
-          <div className="resize-none block w-[500px] h-[54px] rounded-radius border-2 bg-white border-primary border-opacity-30">
+          <div className="resize-none block w-full h-[54px] rounded-radius border-2 bg-white border-primary border-opacity-30">
             <p className="pl-3 py-3 text-paragraph16_regular">
               {datareport?.problem}
             </p>
@@ -93,7 +93,7 @@ export default function ReportDetailComponent({ onClose, datareport }) {
             <h1 className="text-paragraph16_medium font-bold pb-3 text-label_color">
               Description
             </h1>
-            <div className="resize-none block h-[165px] w-[500px] rounded-radius border-2 bg-white border-primary border-opacity-30">
+            <div className="resize-none block h-[165px] w-full rounded-radius border-2 bg-white border-primary border-opacity-30">
               <p className="pl-3 pr-3 py-3 text-paragraph16_regular">
                 {datareport?.description}
               </p>
@@ -103,7 +103,7 @@ export default function ReportDetailComponent({ onClose, datareport }) {
             <h1 className="text-paragraph16_medium font-bold pb-3 text-label_color">
               Location
             </h1>
-            <div className="flex items-center resize-none h-[54px] w-[500px] rounded-radius border-2 bg-white border-primary border-opacity-30">
+            <div className="flex items-center resize-none h-[54px] w-full rounded-radius border-2 bg-white border-primary border-opacity-30">
               <p className="pl-3 py-3 flex-grow overflow-auto no-scrollbar text-paragraph16_regular">
                 {truncateUrl(datareport?.location)}
               </p>

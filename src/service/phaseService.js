@@ -43,7 +43,6 @@ export const createPrivatePhaseService = async (phaseInfo) => {
     userId: phaseInfo.userIds
     
 };
-console.log("first",newPhaseInfo)
   const header = await getToken();
 
   const res = await fetch(`${baseURL}phases/createPrivatePhase`, {
@@ -57,14 +56,11 @@ console.log("first",newPhaseInfo)
 };
 export const removeMemberFromPhaseByPhaseIdService = async (phaseId, userId) => {
     const header = await getToken();
-    console.log("ghk",userId);
-    console.log("zxzcvb",phaseId)
       const res = await fetch(`${baseURL}phases/removeMemberFromPhaseByPhaseId/${phaseId}`, {
           method: "DELETE",
          headers : header,
          body: JSON.stringify(userId),
       });
-      console.log("hhh",res)
 };
 export const assignRoleToUserByPhaseIdService = async (phasId, roleInfo) => {
   const header = await getToken();
@@ -74,8 +70,6 @@ export const assignRoleToUserByPhaseIdService = async (phasId, roleInfo) => {
     body: JSON.stringify(roleInfo),
     
   });
-  console.log("res in asign role",res)
   const data = await res.json();
-  console.log("data update", data);
   return data;
 }

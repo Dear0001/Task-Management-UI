@@ -1,9 +1,7 @@
-import Image from 'next/image';
 import React from 'react';
 import Link from 'next/link';
 
 const TableApplicationInEachCompany = ({ application, searchTerm }) => {
-    // Format date to DD/MM/YYYY
     const formatDate = (dateTimeStr) => {
         const date = new Date(dateTimeStr);
         const day = String(date.getUTCDate()).padStart(2, '0');
@@ -12,68 +10,68 @@ const TableApplicationInEachCompany = ({ application, searchTerm }) => {
         return `${day}/${month}/${year}`;
     };
 
-    // Ensure application and application.payload exist
-    const filteredApps = application?.payload?.filter(app =>
-        (app.firstName + ' ' + app.lastName).toLowerCase().includes(searchTerm.toLowerCase())
-    ) || [];
+    const filteredApps = (application?.payload || []).filter((app) =>
+        `${app.firstName || ''} ${app.lastName || ''}`.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
     return (
-        <div className="2xl:h-[250px] overflow-auto rounded-t-btn no-scrollbar 2xl:my-[-20px]">
+        <div className="overflow-x-auto rounded-[28px] border border-slate-200 bg-white shadow-sm">
             {filteredApps.length > 0 ? (
-                <table className='min-w-full'>
-                    <thead className="border-2 rounded-t-btn border-primary border-opacity-25">
-                        <tr className="bg-secondary">
-                            <th scope="col" className="px-8 py-4 text-paragraph14_regular text-left">
+                <table className="min-w-full divide-y divide-slate-200">
+                    <thead className="bg-slate-50">
+                        <tr>
+                            <th scope="col" className="px-6 py-4 text-left text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">
                                 ID
                             </th>
-                            <th scope="col" className="px-8 py-4 text-paragraph14_regular text-left">
+                            <th scope="col" className="px-6 py-4 text-left text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">
                                 Title
                             </th>
-                            <th scope="col" className="px-8 py-4 text-paragraph14_regular text-left">
-                                Company Name
+                            <th scope="col" className="px-6 py-4 text-left text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                Company
                             </th>
-                            <th scope="col" className="px-8 py-4 text-paragraph14_regular text-left">
-                                Application Name
+                            <th scope="col" className="px-6 py-4 text-left text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                Applicant
                             </th>
-                            <th scope="col" className="px-8 py-4 text-paragraph14_regular text-center">
+                            <th scope="col" className="px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">
                                 Date
                             </th>
                         </tr>
                     </thead>
-                    <tbody className="max-h- overflow-y-auto">
+                    <tbody className="divide-y divide-slate-200 bg-white">
                         {filteredApps.map((app, index) => (
-                            
-                                <tr className="border-2 border-primary border-opacity-25">
-                                    <td className="px-10 py-4 text-paragraph14_regular text-left">
-                                    <Link href={`/application/${app.applyId}`} >{index + 1}</Link>
-                                    </td>
-                                    <td className="px-8 py-4 text-paragraph14_regular text-left">
-                                    <Link href={`/application/${app.applyId}`} >{app.title?.length > 20 ? `${app.title.slice(0, 20)}...` : app.title}</Link>
-                                        
-                                    </td>
-                                    <td className="px-8 py-4 text-paragraph14_regular text-left">
-                                    <Link href={`/application/${app.applyId}`} > {app.companyName?.length > 20 ? `${app.companyName.slice(0, 20)}...` : app.companyName}</Link>
-                                       
-                                    </td>
-                                    <td className="px-12 py-4 text-paragraph14_regular text-left">
-                                        <Link href={`/application/${app.applyId}`} >{app.firstName} {app.lastName}</Link>
-                                    </td>
-                                    <td className="px-20 py-4 text-paragraph14_regular text-center">
-                                        <Link href={`/application/${app.applyId}`} >{formatDate(app.createdAt)}</Link>
-                                    </td>
-                                </tr>
-                            
+                            <tr key={app.applyId} className="hover:bg-slate-50 transition-colors">
+                                <td className="px-6 py-4 text-sm text-slate-700">
+                                    <Link href={`/application/${app.applyId}`} className="font-medium text-slate-900 hover:text-primary">
+                                        {index + 1}
+                                    </Link>
+                                </td>
+                                <td className="px-6 py-4 text-sm text-slate-700">
+                                    <Link href={`/application/${app.applyId}`} className="hover:text-primary">
+                                        {app.title?.length > 20 ? `${app.title.slice(0, 20)}...` : app.title}
+                                    </Link>
+                                </td>
+                                <td className="px-6 py-4 text-sm text-slate-700">
+                                    <Link href={`/application/${app.applyId}`} className="hover:text-primary">
+                                        {app.companyName?.length > 20 ? `${app.companyName.slice(0, 20)}...` : app.companyName}
+                                    </Link>
+                                </td>
+                                <td className="px-6 py-4 text-sm text-slate-700">
+                                    <Link href={`/application/${app.applyId}`} className="hover:text-primary">
+                                        {app.firstName} {app.lastName}
+                                    </Link>
+                                </td>
+                                <td className="px-6 py-4 text-center text-sm text-slate-700">
+                                    <Link href={`/application/${app.applyId}`} className="hover:text-primary">
+                                        {formatDate(app.createdAt)}
+                                    </Link>
+                                </td>
+                            </tr>
                         ))}
                     </tbody>
                 </table>
             ) : (
-                <div className='absolute p-[35px] px-[600px]'>
-                    <Image
-                        src={"/assets/images/No_data_found.png"}
-                        alt="No Data Found"
-                        width={150}
-                        height={150}
-                    />
+                <div className="p-10 text-center text-sm text-slate-500">
+                    No applications found.
                 </div>
             )}
         </div>

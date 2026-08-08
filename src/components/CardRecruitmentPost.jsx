@@ -70,105 +70,112 @@ const CardRecruitmentPost = ({ prop,detail}) => {
   };
 
   return (
-    <main>
-      <div className='w-full shadow bg-white px-[26px] py-[18px]'>
-        <div className='flex items-center gap-2 flex-wrap'>
-          <div className={`w-[123px] h-[20px] ${prop?.type === "recruitment" ? "bg-status_recruitment" : "bg-status_bug_hunting"} text-white px-[15px] rounded-[5px] text-paragraph14_regular text-center`}>
-            {(prop?.type) === "recruitment" ? "Recruitment" : "Bug hunting"}
+      <div className="rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-white ${prop?.type === "recruitment" ? "bg-status_recruitment" : "bg-status_bug_hunting"}`}>
+              {prop?.type === "recruitment" ? "Recruitment" : "Bug Hunting"}
+            </span>
+            <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-white ${prop?.status === "CLOSED" ? "bg-gray-400" : "bg-green-600"}`}>
+              {prop?.status === "CLOSED" ? "Closed" : "Open"}
+            </span>
+            {prop?.type === "recruitment" && prop?.projectName && (
+              <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">
+                {prop.projectName}
+              </span>
+            )}
           </div>
-          <div className={`h-[20px] px-[10px] rounded-[5px] text-paragraph14_regular text-center text-white ${prop?.status === "CLOSED" ? "bg-gray-400" : "bg-green-600"}`}>
-            {prop?.status === "CLOSED" ? "Closed" : "Open"}
-          </div>
-          {prop?.type === "recruitment" && prop?.projectName && (
-            <div className="h-[20px] px-[10px] rounded-[5px] text-paragraph14_regular text-center text-white bg-slate-500">
-              {prop.projectName}
-            </div>
-          )}
+          <div className="text-sm text-slate-500">{formattedCreatedAt}</div>
         </div>
-        <h1 className='mt-[12px] leading-10 text-sub_header_medium text-black'>{prop?.type === "recruitment" ? (prop?.title) : (prop?.phaseName)}</h1>
-        <div className='my-[14px] flex items-center'>
-          <Image src={'/assets/solar_dollar-broken.svg'} width={22} height={22} alt='icon' />
-          <div className='mx-[4px] text-paragraph16_medium text-black'>{(prop?.type)==="recruitment"? (prop?.fee? (prop?.fee) : "0"):(prop?.price? (prop?.price): "0")}<span className='text-[#797474b7]'>/month</span></div>
-        </div>
-        <div className='mb-[14px]'>
-          <div className='w-[643px] h-[401px] contents'>
-          {hasValidImage(prop?.image) ? (
-                  <div>
-                    <button className="w-full" onClick={()=>document.getElementById(`${prop?.phaseId? `image${prop?.phaseId}`:`image${prop?.postRecruitmentId}`}`).showModal()}>
-                      <Image src={`${mediaUrl(prop?.image)}`} width={401} height={401} className='w-full border-none mb-[14px]' alt='all post' />
-                    </button>
-                      <dialog id={`${prop?.phaseId? `image${prop?.phaseId}`:`image${prop?.postRecruitmentId}`}`} className="modal rounded-none p-0 bg-none">
-                        <div className="modal-box bg-transparent p-0 max-w-[800px] rounded-none ">
-                          <Image src={`${mediaUrl(prop?.image)}`} width={401} height={401} className='w-full border-none ' alt='all post' />
-                        </div>
-                        <form method="dialog" className="modal-backdrop">
-                          <button>close</button>
-                        </form>
-                      </dialog>
-                  </div>
-              ) : (
-                  ''
-              )}
-          </div>
-          {prop?.detail === "detail" ? (
-            <p className={`paragraph16_regular text-black`}>{prop?.description}</p>
-          ) : (
-            <div>
-              <p className={`paragraph16_regular text-black ${isExpanded ? '' : 'line-clamp-3'}`}>{prop?.description}</p>
-                <button className='text-primary' onClick={handleToggle}>
-                  {detail? "" :(
-                  showButton === true?
-                  (isExpanded ? 'See less' : 'See more'): '')}
-                </button>
-            </div>
-          )}
-        </div>
-        <div className='paragraph16_regular text-placeholder_color mb-[7px]'>{formattedCreatedAt}</div>
-        <div className='flex w-full'>
-          <div className='w-[70%] flex'>
-            <div  className='w-[45px] h-[45px]'>
-              <Link href={`/company-profile/${prop?.companyId}`}>
-                <Image className='rounded-full w-[full] h-[44px] bg-contain' src={`${mediaUrl(prop?.companyProfile)}`} width={44} height={44} />
-              </Link>
-            </div>
 
-            <div className='ml-[15px] w-[80%] '>
+        <h2 className="mt-5 text-2xl font-semibold text-slate-950 sm:text-3xl">
+          {prop?.type === "recruitment" ? prop?.title : prop?.phaseName}
+        </h2>
+
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-slate-700">
+          <Image src={'/assets/solar_dollar-broken.svg'} width={22} height={22} alt="price icon" />
+          <span className="text-lg font-semibold text-slate-950">
+            {(prop?.type) === "recruitment" ? (prop?.fee ?? 0) : (prop?.price ?? 0)}
+          </span>
+          <span className="text-sm text-slate-500">/month</span>
+        </div>
+
+        {hasValidImage(prop?.image) && (
+            <button
+              type="button"
+              className="mt-6 block w-full relative z-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 transition hover:border-primary"
+              onClick={() => document.getElementById(`${prop?.phaseId ? `image${prop?.phaseId}` : `image${prop?.postRecruitmentId}`}`).showModal()}
+            >
+            <Image
+              src={`${mediaUrl(prop?.image)}`}
+              width={800}
+              height={450}
+              className="h-auto w-full object-cover"
+              alt="post image"
+            />
+          </button>
+        )}
+
+        <div className="mt-6 space-y-3">
+          <p className={`text-base leading-7 text-slate-700 ${prop?.detail === "detail" ? "" : isExpanded ? "" : "line-clamp-3"}`}>
+            {prop?.description}
+          </p>
+          {prop?.detail !== "detail" && showButton && (
+            <button className="text-sm font-semibold text-primary" onClick={handleToggle}>
+              {isExpanded ? "See less" : "See more"}
+            </button>
+          )}
+        </div>
+
+        <div className="mt-3 gap-3 border-t border-slate-200 pt-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="items-center gap-3">
+            <Link href={`/company-profile/${prop?.companyId}`}>
+              <Image
+                className="h-11 w-11 rounded-full object-cover"
+                src={`${mediaUrl(prop?.companyProfile)}`}
+                width={44}
+                height={44}
+                alt="company logo"
+              />
+            </Link>
+            <div className="min-w-0 flex-1">
               <Link href={`/company-profile/${prop?.companyId}`}>
-              <h3 className='text-paragraph16_regular text-black'>{prop?.companyName}</h3>
+                <h3 className="truncate text-base font-semibold text-slate-900">
+                  {prop?.companyName}
+                </h3>
               </Link>
-              <p className='text-placeholder_color text-paragraph14_regular line-clamp-1'>{prop?.companyDescription}</p>
+              <p className="truncate text-sm text-slate-500">
+                {prop?.companyDescription}
+              </p>
             </div>
           </div>
-          <div className='w-[30%] flex items-center justify-end gap-2'>
-            <div className='w-max-[150px] h-[31px] text-paragraph14_medium text-white bg-primary rounded-[50px] flex items-center gap-2'>
-              {prop?.type === "recruitment" ? (
-                <>
-                  {prop?.canManage && <EditRecruitmentPostForm post={prop} />}
-                  {prop?.status === "CLOSED" ? (
-                    <span className="w-[190px] h-[31px] flex items-center justify-center text-paragraph14_medium text-white bg-gray-400 rounded-[50px] cursor-not-allowed">
-                      No longer accepting
-                    </span>
-                  ) : (
-                    <ApplyForm postId={prop} />
-                  )}
-                </>
-              ) : (
-                <>
-                  {prop?.canManage && <TogglePhaseStatusButton phaseId={prop?.phaseId} status={prop?.status} />}
-                  {prop?.status === "CLOSED" ? (
-                    <span className="w-[190px] h-[31px] flex items-center justify-center text-paragraph14_medium text-white bg-gray-400 rounded-[50px] cursor-not-allowed">
-                      No longer accepting
-                    </span>
-                  ) : (
-                    <ReportForm IdPhase={prop?.phaseId} />
-                  )}
-                </>
-              )}
-            </div>
+          <div className="flex w-full items-center justify-end gap-3 sm:w-auto">
+            {prop?.type === "recruitment" ? (
+              <> 
+                {prop?.canManage && <EditRecruitmentPostForm post={prop} />}
+                {prop?.status === "CLOSED" ? (
+                  <span className="rounded-full bg-gray-300 px-4 py-2 text-sm font-semibold text-slate-700">
+                    No longer accepting
+                  </span>
+                ) : (
+                  <ApplyForm postId={prop} />
+                )}
+              </>
+            ) : (
+              <>
+                {prop?.canManage && <TogglePhaseStatusButton phaseId={prop?.phaseId} status={prop?.status} />}
+                {prop?.status === "CLOSED" ? (
+                  <span className="rounded-full bg-gray-300 px-4 py-2 text-sm font-semibold text-slate-700">
+                    No longer accepting
+                  </span>
+                ) : (
+                  <ReportForm IdPhase={prop?.phaseId} />
+                )}
+              </>
+            )}
           </div>
         </div>
       </div>
-    </main>
   );
 };
 

@@ -15,10 +15,7 @@ const taskSchema = z.object({
   attachment: z.array(z.any()).optional(),
   phaseId: z.union([z.string(), z.number()]),
   userIds: z.array(z.number()).min(1, "Please select at least one member"),
-  taskDescription: z
-    .string()
-    .trim()
-    .min(1, "Description is required"),
+  taskDescription: z.string().trim().min(1, "Description is required"),
 });
 
 function CreateTask({ id, companyMember }) {
@@ -32,7 +29,9 @@ function CreateTask({ id, companyMember }) {
   const dropdownRef = useRef(null);
 
   const members = (companyMember ?? []).filter(
-    (member) => !isCompanyAdminRole(member.roleName) && !isProjectManagerRole(member.roleName)
+    (member) =>
+      !isCompanyAdminRole(member.roleName) &&
+      !isProjectManagerRole(member.roleName),
   );
 
   // Close dropdown when clicking outside
@@ -116,7 +115,7 @@ function CreateTask({ id, companyMember }) {
           acc[error.path[0]] = error.message;
           return acc;
         },
-        {}
+        {},
       );
 
       console.log("VALIDATION ERRORS :", errorMessages);
@@ -166,7 +165,7 @@ function CreateTask({ id, companyMember }) {
   };
 
   const filteredMembers = members.filter((member) =>
-    member.firstName.toLowerCase().includes(searchInput.toLowerCase())
+    member.firstName.toLowerCase().includes(searchInput.toLowerCase()),
   );
 
   const getRandomDefaultImage = () => {
@@ -177,8 +176,8 @@ function CreateTask({ id, companyMember }) {
     return defaultImages[Math.floor(Math.random() * defaultImages.length)];
   };
 
-return (
-    <main>
+  return (
+    <>
       <div>
         <button
           className="text-5xl text-red-600 rounded-full w-fit h-fit flex items-center justify-center hover:bg-gray-300 transition gap-2 "
@@ -210,7 +209,7 @@ return (
       </div>
       <dialog id={`createTask${id}`} className="modal">
         <form onSubmit={handleSubmit}>
-          <div className="absolute bg-white w-[600px] h-[823px] p-4 shadow-around top-28 rounded-3xl border left-[35%] overflow-y-auto overflow-scroll">
+          <div className="modal-box bg-white w-[92vw] max-w-[600px] max-h-[85vh] p-4 shadow-around rounded-3xl border overflow-y-auto">
             <div className="text-justify">
               <h1 className="ml-6 mt-2 block text-2xl font-bold text-blue-500 dark:text-white">
                 Create Task
@@ -237,7 +236,9 @@ return (
                     placeholder={`Enter task name`}
                   />
                   {errors.taskName && (
-                    <p className="text-red-500 text-xs mt-1">{errors.taskName}</p>
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.taskName}
+                    </p>
                   )}
                 </div>
                 <div>
@@ -258,8 +259,8 @@ return (
                     <p className="text-red-500 text-xs mt-1">{errors.title}</p>
                   )}
                 </div>
-                <div className="flex items-start gap-10">
-                  <div>
+                <div className="flex flex-wrap items-start gap-4 sm:gap-10">
+                  <div className="w-full sm:w-auto">
                     <label
                       htmlFor="start"
                       className="block text-sm font-bold ml-1 mb-2 dark:text-white"
@@ -318,12 +319,12 @@ return (
                         id="start"
                         type="date"
                         name="start"
-                        className="shadow-sm pl-5 bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-[240px] h-[54px] p-2.5  dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        className="shadow-sm pl-5 bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full sm:w-[240px] h-[54px] p-2.5  dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         placeholder="20/03/2024"
                       />
                     </div>
                   </div>
-                  <div>
+                  <div className="w-full sm:w-auto">
                     <label
                       htmlFor="dueDate"
                       className="block text-sm font-bold ml-1 mb-2 dark:text-white"
@@ -382,12 +383,14 @@ return (
                         id="dueDate"
                         type="date"
                         name="dueDate"
-                        className="shadow-sm pl-5 bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-[240px] h-[54px] p-2.5  dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        className="shadow-sm pl-5 bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full sm:w-[240px] h-[54px] p-2.5  dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         placeholder="20/03/2024"
                       />
                       {errors.dueDate && (
-                    <p className="text-red-500 text-xs mt-1">{errors.dueDate}</p>
-                  )}
+                        <p className="text-red-500 text-xs mt-1">
+                          {errors.dueDate}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -442,14 +445,14 @@ return (
                             value={searchInput}
                             onChange={handleSearchChange}
                             onFocus={() => setIsDropdownVisible(true)}
-                            className="block w-[520px] h-[54px] p-4 ps-10 text-paragraph16_regular text-gray-500 border border-blue-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-400  dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            className="block w-full h-[54px] p-4 ps-10 text-paragraph16_regular text-gray-500 border border-blue-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-400  dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                             placeholder="Search member"
                           />
                         </div>
                       </div>
                     </summary>
-                    <ul className="p-4 shadow menu dropdown-content z-[20] bg-base-100 rounded-box w-[520px] h-[254px] border border-gray-50 mt-6">
-                      <div className="w-[486px] h-[172px] p-4 shadow-around border border-blue-300 overflow-scroll overscroll-y-auto">
+                    <ul className="p-4 shadow menu dropdown-content z-[20] bg-base-100 rounded-box w-[92vw] max-w-[520px] max-h-[254px] overflow-y-auto border border-gray-50 mt-6">
+                      <div className="w-full max-h-[172px] p-4 shadow-around border border-blue-300 overflow-scroll overscroll-y-auto">
                         <li>
                           <div className="flex items-center rounded hover:bg-gray-100 focus:bg-blue-600 dark:hover:bg-blue-600">
                             <input
@@ -489,10 +492,10 @@ return (
                                     member?.avatar
                                       ? mediaUrl(member.avatar)
                                       : member?.gender === "male"
-                                      ? "/assets/images/default_profile_male.svg"
-                                      : member?.gender === "female"
-                                      ? "/assets/images/default_profile_female.svg"
-                                      : getRandomDefaultImage()
+                                        ? "/assets/images/default_profile_male.svg"
+                                        : member?.gender === "female"
+                                          ? "/assets/images/default_profile_female.svg"
+                                          : getRandomDefaultImage()
                                   }
                                   alt={member.firstName}
                                 />
@@ -535,10 +538,10 @@ return (
                     placeholder="Optional"
                   ></textarea>
                   {errors.taskDescription && (
-                  <p className="text-red-500 text-xs mt-1">
-                    {errors.taskDescription}
-                  </p>
-                )}
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.taskDescription}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label
@@ -581,7 +584,7 @@ return (
                     <input
                       type="text"
                       id="upload"
-                      className="relative bg-white border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-[520px] h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                      className="relative bg-white border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                       placeholder="Upload"
                       value={fileNames.join(", ")}
                       readOnly
@@ -590,12 +593,14 @@ return (
                       type="file"
                       id="upload"
                       name="upload"
-                      className="absolute top-0 opacity-0 bg-red-50 border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 w-[520px] h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                      className="absolute top-0 opacity-0 bg-red-50 border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                       onChange={handleFileChange}
                     />
                     {errors.upload && (
-                    <p className="text-red-500 text-xs mt-1">{errors.upload}</p>
-                  )}
+                      <p className="text-red-500 text-xs mt-1">
+                        {errors.upload}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div>
@@ -612,7 +617,6 @@ return (
                     <button
                       type="submit"
                       className="py-2.5 px-6 rounded-md text-paragraph14_medium font-medium text-white bg-blue-600"
-                      
                     >
                       Create
                     </button>
@@ -623,7 +627,7 @@ return (
           </div>
         </form>
       </dialog>
-    </main>
+    </>
   );
 }
 

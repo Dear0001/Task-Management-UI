@@ -32,19 +32,19 @@ const Page = ({ params }) => {
   }
 
   return (
-    <div className='w-[790px] h-[600px] ml-[350px] z-10  mt-[140px] rounded-2xl'>
-      <div className="mt-[95px] mr-3">
-        <div className="mx-auto py-16 sm:px-6 lg:px-8">
+    <div className='w-full max-w-[790px] mx-auto mt-16 sm:mt-24 lg:mt-[140px] rounded-2xl'>
+      <div className="mt-8 sm:mt-16 mx-3">
+        <div className="mx-auto py-8 sm:py-16 px-4 sm:px-6 lg:px-8">
         <Image src={`/assets/logo/blueLogo.svg`} width={500} height={500} alt="Logo" className='h-auto mx-auto max-w-2xl -mt-10' />
-          <div className="relative isolate overflow-hidden px-6 py-[50px] text-center sm:rounded-3xl sm:px-16">
-            <h2 className="font-nudge-extrabold mx-auto max-w-2xl text-2xl font-bold text-primary uppercase tracking-wide sm:text-4xl">
+          <div className="relative isolate overflow-hidden px-4 sm:px-6 py-8 sm:py-[50px] text-center sm:rounded-3xl sm:px-16">
+            <h2 className="font-nudge-extrabold mx-auto max-w-2xl text-xl sm:text-2xl font-bold text-primary uppercase tracking-wide sm:text-4xl">
               Join our community now
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-lg leading-8 text-gray-600">
+            <p className="mx-auto mt-3 max-w-xl text-base sm:text-lg leading-8 text-gray-600">
               Experience the benefits of our community. No obligations, just join and explore.
             </p>
             <div className="isolate flex items-center justify-center -space-x-2 overflow-hidden">
-             
+
               <span className="!ml-2 font-bold italic text-primary">Join these awesome members</span>
             </div>
             <div className="mt-8 flex items-center justify-center gap-x-6">
@@ -58,7 +58,7 @@ const Page = ({ params }) => {
                 </svg>
               </div>
             </div>
-           
+
           </div>
         </div>
       </div>

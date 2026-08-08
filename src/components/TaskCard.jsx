@@ -38,11 +38,12 @@ function TaskCard({
   const [attachment, setAttachment] = useState([]);
 
   const members = useMemo(
-    () => (companyMember ?? []).filter((member) => !isCompanyAdminRole(member.roleName)),
-    [companyMember]
+    () =>
+      (companyMember ?? []).filter(
+        (member) => !isCompanyAdminRole(member.roleName),
+      ),
+    [companyMember],
   );
-
-  console.log("SSSSSSSSSSSSS", selectedUserIds);
 
   useEffect(() => {
     if (selectAll) {
@@ -51,8 +52,6 @@ function TaskCard({
       setSelectedMembers([]);
     }
   }, [selectAll, filteredMembers]);
-
-  console.log("sefsfaaaefaaaaaaaaa", dataTask);
 
   const handleDelete = async () => {
     const response = await deletTaskById(id);
@@ -66,6 +65,13 @@ function TaskCard({
       day: "numeric",
     };
     return `${date.toLocaleDateString(options)}`;
+  };
+
+  const scrollToCalendar = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const calendar = document.getElementById("project-calendar");
+    calendar?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   useEffect(() => {
@@ -84,8 +90,8 @@ function TaskCard({
   useEffect(() => {
     setFilteredMembers(
       members.filter((member) =>
-        member.firstName?.toLowerCase().includes(searchTerm.toLowerCase())
-      )
+        member.firstName?.toLowerCase().includes(searchTerm.toLowerCase()),
+      ),
     );
   }, [searchTerm, members]);
 
@@ -103,12 +109,12 @@ function TaskCard({
     setSelectedMembers((prevSelected) =>
       prevSelected.some((selected) => selected.userId === member.userId)
         ? prevSelected.filter((selected) => selected.userId !== member.userId)
-        : [...prevSelected, member]
+        : [...prevSelected, member],
     );
     setSelectedUserIds((prevSelected) =>
       prevSelected.includes(member.userId)
         ? prevSelected.filter((id) => id !== member.userId)
-        : [...prevSelected, member.userId]
+        : [...prevSelected, member.userId],
     );
   };
 
@@ -126,7 +132,6 @@ function TaskCard({
       try {
         const member = await getTaskMembersByTaskId(id);
         setTaskMember(member?.payload);
-        console.log("SJJJJJJJJ", member?.payload);
       } catch (error) {
         console.error("Error fetching task members:", error);
       }
@@ -139,7 +144,7 @@ function TaskCard({
     const files = Array.from(event.target.files);
     const fileNames = files.map((file) => file.name);
     setFileName((prevFileNames) => [...prevFileNames, ...fileNames]);
-    console.log("sliafewoaifoaewefa", fileNames);
+
     // const uploadedFiles = [];
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
@@ -175,10 +180,10 @@ function TaskCard({
     };
     console.log("NewDataUpdate", newTaskUpdate);
     const res = await updateTaskById(id, newTaskUpdate);
-    console.log("firstdsfs", res);
+
     if (res?.status === "OK") {
       document.getElementById(`updateTask${id}`).close();
-      toast.success(res?.payload)
+      toast.success(res?.payload);
       onTaskChanged?.();
     }
   };
@@ -193,10 +198,8 @@ function TaskCard({
 
   const notYet = "notYet";
   const onProgress = "onProgress";
-
-  console.log("FILEsfewsfa", taskMembers);
   return (
-    <div>
+    <>
       <div className="mb-5 relative">
         <div className=" ml-56 absolute z-20">
           {/* <Menu id={id} type={type} data={data}/> */}
@@ -330,7 +333,7 @@ function TaskCard({
               )}
             </ul>
             <dialog id={`updateTask${id}`} className="modal">
-              <div className="absolute bg-white items-center w-[600px] h-[823px] overflow-y-auto p-4 shadow-around top-28 rounded-3xl border left-[35%]">
+              <div className="modal-box bg-white items-center w-[92vw] max-w-[600px] max-h-[85vh] overflow-y-auto p-4 shadow-around rounded-3xl border">
                 <div className="text-justify">
                   <h1 className="ml-6 mt-2 block text-2xl font-bold text-blue-500 dark:text-white">
                     Update Task
@@ -378,8 +381,8 @@ function TaskCard({
                       />
                     </div>
 
-                    <div className="flex items-start gap-10">
-                      <div>
+                    <div className="flex flex-wrap items-start gap-4 sm:gap-10">
+                      <div className="w-full sm:w-auto">
                         <label
                           htmlFor="start"
                           className="block text-sm font-bold ml-1 mb-2 dark:text-white"
@@ -440,7 +443,7 @@ function TaskCard({
                             name="createdAt"
                             value={dataTask?.createdAt}
                             onChange={handleChange}
-                            className="shadow-sm pl-5 cursor-not-allowed bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-[240px] h-[54px] p-2.5 dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            className="shadow-sm pl-5 cursor-not-allowed bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full sm:w-[240px] h-[54px] p-2.5 dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                             placeholder={dataTask?.createdAt}
                             readOnly
                             disabled
@@ -448,7 +451,7 @@ function TaskCard({
                         </div>
                       </div>
 
-                      <div>
+                      <div className="w-full sm:w-auto">
                         <label
                           htmlFor="end"
                           className="block text-sm font-bold ml-1 mb-2 dark:text-white"
@@ -509,7 +512,7 @@ function TaskCard({
                             name="dueDate"
                             onChange={handleChange}
                             value={dataTask.dueDate || ""}
-                            className="pl-5 shadow-sm bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-[240px] h-[54px] p-2.5 dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            className="pl-5 shadow-sm bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full sm:w-[240px] h-[54px] p-2.5 dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                             placeholder="20/03/2024"
                           />
                         </div>
@@ -573,7 +576,7 @@ function TaskCard({
                               <input
                                 type="search"
                                 id="search"
-                                className="block w-[520px] h-[54px] p-4 ps-10 text-paragraph16_regular text-gray-400 border border-blue-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-300 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                className="block w-full h-[54px] p-4 ps-10 text-paragraph16_regular text-gray-400 border border-blue-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-300 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                 placeholder="Search member"
                                 value={searchTerm}
                                 onChange={handleSearchChange}
@@ -583,8 +586,8 @@ function TaskCard({
                           </div>
                         </summary>
 
-                        <ul className="p-4 shadow menu dropdown-content relative z-20 bg-base-100 rounded-box w-[520px] h-[354px] border border-gray-50 mt-6">
-                          <div className="w-[486px] h-[272px] p-4 shadow-around border border-blue-300">
+                        <ul className="p-4 shadow menu dropdown-content relative z-20 bg-base-100 rounded-box w-[92vw] max-w-[520px] max-h-[354px] overflow-y-auto border border-gray-50 mt-6">
+                          <div className="w-full max-h-[272px] overflow-y-auto p-4 shadow-around border border-blue-300">
                             <li>
                               <div className="flex items-center rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                                 <input
@@ -611,9 +614,11 @@ function TaskCard({
                                       type="checkbox"
                                       checked={selectedMembers.some(
                                         (selected) =>
-                                          selected.userId === member.userId
+                                          selected.userId === member.userId,
                                       )}
-                                      onChange={() => handleMemberSelect(member)}
+                                      onChange={() =>
+                                        handleMemberSelect(member)
+                                      }
                                       disabled={isTaskMember(member)}
                                       className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
                                     />
@@ -624,10 +629,10 @@ function TaskCard({
                                           member.avatar
                                             ? mediaUrl(member.avatar)
                                             : member.gender === "male"
-                                            ? "/assets/images/default_profile_male.svg"
-                                            : member.gender === "female"
-                                            ? "/assets/images/default_profile_female.svg"
-                                            : "/assets/default-avatar.svg"
+                                              ? "/assets/images/default_profile_male.svg"
+                                              : member.gender === "female"
+                                                ? "/assets/images/default_profile_female.svg"
+                                                : "/assets/default-avatar.svg"
                                         }
                                         alt={member.firstName}
                                       />
@@ -718,7 +723,7 @@ function TaskCard({
                         <input
                           type="text"
                           id="upload"
-                          className="relative bg-white border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-[520px] h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                          className="relative bg-white border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                           placeholder="Upload"
                           value={fileName.join(", ")}
                           readOnly
@@ -726,7 +731,7 @@ function TaskCard({
                         <input
                           type="file"
                           id="upload"
-                          className="absolute top-0 opacity-0 bg-red-50 border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 w-[520px] h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                          className="absolute top-0 opacity-0 bg-red-50 border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                           onChange={handleFileChange}
                         />
                       </div>
@@ -757,7 +762,7 @@ function TaskCard({
             </dialog>
             {/* Remove */}
             <dialog id={`deleteTask${id}`} className="modal">
-              <div className="absolute bg-white w-[440px] h-[270px] p-4 shadow-around top-60 rounded-2xl border left-[40%]">
+              <div className="modal-box bg-white w-[92vw] max-w-[440px] p-4 shadow-around rounded-2xl border">
                 <div className="flex flex-col items-center pb-10">
                   <img className="mt-2" src="/assets/crisis (1) 1.svg" />
                   <h5 className="mt-6 mb-1 text-xl font-medium text-rose-600 text-red-600 dark:text-white">
@@ -770,43 +775,43 @@ function TaskCard({
                     Are you sure?
                   </p>
 
-                <div>
-                  <form
-                    className="flex mt-6 md:mt-6 gap-7"
-                    action=""
-                    method="dialog"
-                  >
-                    <button className=" py-3 px-6 rounded-lg text-paragraph14_medium font-medium border border-blue-300 bg-white text-gray-800">
-                      Cancel
-                    </button>
-                    <button
-                      onClick={handleDelete}
-                      className=" py-3 px-6 rounded-lg text-paragraph14_medium font-medium text-white bg-red-600"
+                  <div>
+                    <form
+                      className="flex mt-6 md:mt-6 gap-7"
+                      action=""
+                      method="dialog"
                     >
-                      Delete
-                    </button>
-                  </form>
+                      <button className=" py-3 px-6 rounded-lg text-paragraph14_medium font-medium border border-blue-300 bg-white text-gray-800">
+                        Cancel
+                      </button>
+                      <button
+                        onClick={handleDelete}
+                        className=" py-3 px-6 rounded-lg text-paragraph14_medium font-medium text-white bg-red-600"
+                      >
+                        Delete
+                      </button>
+                    </form>
+                  </div>
                 </div>
               </div>
-            </div>
-          </dialog>
+            </dialog>
+          </div>
         </div>
-      </div>
-      <Link
-        href={`/company/company-detail/${projectParam.companyId}/project-detail/${projectParam.projectId}/task-detail/${id}`}
-      >
-        <div className="relative w-full shadow-around border-black hover:shadow-lg transition h-[200px] pt-2 rounded-radius ">
-          <button
-            className={`absolute z-100 px-4 py-[2px] font-semibold text-[12px] mb-10 line-clamp-1 ${
-              data?.taskStatus === notYet
-                ? "text-red-500 bg-red-200"
-                : status === onProgress
-                ? "text-purple-500 bg-purple-200"
-                : "text-green-500 bg-green-200"
-            }  -top-[11px] left-[20px] rounded-radius`}
-          >
-            {data?.taskName}
-          </button>
+        <Link
+          href={`/company/company-detail/${projectParam.companyId}/project-detail/${projectParam.projectId}/task-detail/${id}`}
+        >
+          <div className="relative w-full shadow-around border-black hover:shadow-lg transition h-[200px] pt-2 rounded-radius ">
+            <button
+              className={`absolute z-100 px-4 py-[2px] font-semibold text-[12px] mb-10 line-clamp-1 ${
+                data?.taskStatus === notYet
+                  ? "text-red-500 bg-red-200"
+                  : status === onProgress
+                    ? "text-purple-500 bg-purple-200"
+                    : "text-green-500 bg-green-200"
+              }  -top-[11px] left-[20px] rounded-radius`}
+            >
+              {data?.taskName}
+            </button>
 
             <div className="w-full px-4 py-2 pt-1 h-[124px]">
               <h3 className="my-3 text-paragraph16_medium line-clamp-1">
@@ -834,7 +839,13 @@ function TaskCard({
                       d="M208 34h-26V24a6 6 0 0 0-12 0v10H86V24a6 6 0 0 0-12 0v10H48a14 14 0 0 0-14 14v160a14 14 0 0 0 14 14h160a14 14 0 0 0 14-14V48a14 14 0 0 0-14-14M48 46h26v10a6 6 0 0 0 12 0V46h84v10a6 6 0 0 0 12 0V46h26a2 2 0 0 1 2 2v34H46V48a2 2 0 0 1 2-2m160 164H48a2 2 0 0 1-2-2V94h164v114a2 2 0 0 1-2 2m-98-90v64a6 6 0 0 1-12 0v-54.29l-7.32 3.66a6 6 0 1 1-5.36-10.74l16-8A6 6 0 0 1 110 120m59.57 29.25L148 178h20a6 6 0 0 1 0 12h-32a6 6 0 0 1-4.8-9.6L160 142a10 10 0 1 0-16.65-11a6 6 0 1 1-10.35-6a22 22 0 1 1 36.62 24.26Z"
                     />
                   </svg>
-                  <span className="px-2 text-[14px]">{formattedCreatedAt}</span>
+                  <button
+                    type="button"
+                    onClick={scrollToCalendar}
+                    className="px-2 text-[14px] font-semibold text-blue-600 underline transition hover:text-blue-800"
+                  >
+                    {formattedCreatedAt}
+                  </button>
                 </div>
                 <div className="flex items-center text-gray-400 text-paragraph_small_regular">
                   <svg
@@ -865,7 +876,7 @@ function TaskCard({
           </div>
         </Link>
       </div>
-    </div>
+    </>
   );
 }
 

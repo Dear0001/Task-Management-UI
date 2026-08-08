@@ -139,12 +139,12 @@ const ApplyForm = ({ postId }) => {
 
 
     return (
-        <main>
+        <>
             <button
-                className="w-[98px] h-[31px] text-paragraph14_medium text-white bg-primary rounded-[50px]"
+                className="w-[98px] h-[32px] flex items-center my-4 justify-center text-paragraph14_medium text-white bg-primary rounded-[50px] px-3 py-1"
                 onClick={() => document.getElementById(`recruitment${postId?.postRecruitmentId}`).showModal()}
             >
-                Apply Now
+                Apply
             </button>
             <dialog id={`recruitment${postId?.postRecruitmentId}`} className="modal">
                 <div className="modal-box no-scrollbar max-w-[600px] relative top-[25px]">
@@ -212,7 +212,7 @@ const ApplyForm = ({ postId }) => {
                     </div>
                 </div>
             </dialog>
-        </main>
+        </>
     );
 };
 

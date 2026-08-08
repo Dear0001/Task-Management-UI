@@ -113,20 +113,20 @@ function NewPassword() {
         <main>
             <div className="">
                 <div className="relative w-screen h-screen overflow-hidden bg-white">
-                    <div className="absolute z-20 w-full h-full md:py-[55px] md:px-[140px] py-[80px] px-[150px]">
+                    <div className="absolute z-20 w-full h-full md:py-[55px] md:px-[80px] py-[100px] px-[30px]">
                         <div className="w-full h-full bg-white bg-opacity-60 shadow-login_border rounded-[20px] p-[16px] relative">
                             <div className="w-full h-full bg-opacity-60 rounded-[20px] flex overflow-hidden">
-                                <div className="w-[68%] h-full">
+                                <div className="w-full xl:w-[68%] h-full">
                                     <div className="absolute z-20 left-[45px] top-[25px] flex items-center">
                                         <img src="../assets/images/logo.png" alt="Logo" />
                                         <h1 className="text-[24px] font-bold text-primary">BugZapper</h1>
                                     </div>
                                     <div className="-z-0 relative w-full h-full flex justify-center items-center">
-                                        <div className="right-[-40px] top-[80px] w-[407px] h-[512px] flex items-center justify-center">
-                                            <div>
+                                        <div className="xl:right-[-40px] top-[80px] w-full xl:w-[407px] h-[512px] flex items-center justify-center">
+                                            <div className="w-full">
                                                 <h1 className="text-sub_header_medium text-primary pb-[10px]">Reset Password</h1>
                                                 <p className="text-paragraph16_regular text-[#858080] mt-[2px] pb-2 pt-3">Set the new password for your account</p>
-                                                <form onSubmit={handleSubmit} className="w-[349px] mt-[30px]">
+                                                <form onSubmit={handleSubmit} className="w-full xl:w-[349px] mt-[30px]">
                                                     <p className="text-paragraph16_regular text-[#858080] mt-[2px]">New Password</p>
                                                     <input
                                                         type="password"
@@ -177,7 +177,7 @@ function NewPassword() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="w-[37%] h-full flex justify-end">
+                                <div className="hidden xl:flex w-[37%] h-full justify-end">
                                     <div className="bg-primary h-full w-full rounded-[20px] flex items-center">
                                         <img src="../assets/images/reset_password.png" alt="Reset Password" className="h-full mb-20" />
                                     </div>

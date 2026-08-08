@@ -14,32 +14,16 @@ import { SideBarNavigation } from '@/lib/navigations';
 
 
 const Sidebar = () => {
-
-  // const data = useSWR('http://35.240.247.119:8080/api/v1/dashboard/getAllOwnCompanies?offset=1&limit=5',fetcher)
-  // console.log("Data company",data)
-
   const pathname = usePathname();
   const [isExpanded, setIsExpanded] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [allMyCompanyData, setAllMyCompanyData] = useState()
 
-  // useEffect(()=>{
-  //   const myOwnCompany = async () => {
-  //     const data = await getAllMyCompany()
-  //     setAllMyCompanyData(data?.payload)
-  //     console.log(" data in effect ", data)
-  //   }
-  //   myOwnCompany
-  // },[])
 
   const handleGetMyCompany = async () => {
     const res = await FetchMyCompany();
     setAllMyCompanyData(res)
   }
-
-
-
-  // console.log("all my com in  compo", allMyCompanyData)
 
   const toggleSidebar = () => {
     setIsExpanded(!isExpanded);
@@ -75,7 +59,7 @@ const Sidebar = () => {
   return (
     <>
       {/* Large screens */}
-      <div className="hidden h-screen bg-white shadow-md text-primary lg:flex lg:flex-col lg:w-64 w-[291px] text-paragraph16_regular">
+      <div className="hidden fixed inset-y-0 left-0 z-50 h-screen w-64 overflow-y-auto bg-white shadow-lg text-primary lg:flex lg:flex-col text-paragraph16_regular">
         <div className='flex items-center justify-center w-full h-20 p-4'>
           <Link href={"/newfeed"}>
             <Image src={`/assets/logo/blueLogo.svg`} width={144} height={144} alt="Logo" className='h-auto w-36' />
@@ -105,12 +89,7 @@ const Sidebar = () => {
                 <div className={`overflow-hidden transition-all duration-300 ${openDropdown === index ? 'max-h-screen' : 'max-h-0'}`}>
                   {openDropdown === index && (
                     <div className="p-2 bg-gray-100">
-                      {/* <div className='mx-10'>
-                        {index === 0 &&(
-                          <CreateMyCompany />
-                        )}
-                      </div>
-                      */}
+                  
                       {item.component ? (
                         <>
                           <div className='flex justify-center '>
@@ -143,8 +122,6 @@ const Sidebar = () => {
                     </div>
                   )}
                 </div>
-
-
               </div>
             )
           ))}
@@ -152,7 +129,7 @@ const Sidebar = () => {
       </div>
 
       {/* Small screens */}
-      <div className={`lg:hidden  inset-y-0 left-0 z-40 transform bg-white text-primary transition-all duration-300 ${isExpanded ? 'w-60' : 'w-20'}`}>
+      <div className={`lg:hidden fixed inset-y-0 left-0 z-50 flex h-screen flex-col overflow-hidden bg-white shadow-xl transition-all duration-300 ${isExpanded ? 'w-60' : 'w-20'}`}>
         <div className={`flex items-center justify-between p-4 h-16`}>
           <Image src={`/assets/logo/logo.svg`} width={64} height={64} alt="Logo" className={`h-auto w-16 transition-all duration-300 ${isExpanded ? 'hidden' : 'block'}`} />
           <Image src={`/assets/logo/blueLogo.svg`} width={128} height={128} alt="Logo" className={`h-auto w-32 ${isExpanded ? 'block' : 'hidden'}`} />

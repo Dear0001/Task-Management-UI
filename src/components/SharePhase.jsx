@@ -1,11 +1,14 @@
 "use client";
 import { mediaUrl } from "@/utils/mediaUrl";
-import { handleRemoveMemberfromPhaseAction, assignRoleToUserInPhaseAction } from "@/action/phaseAction";
+import {
+  handleRemoveMemberfromPhaseAction,
+  assignRoleToUserInPhaseAction,
+} from "@/action/phaseAction";
 import { getAPhaseByPhaseId } from "@/service/project_detail.service";
 import { nextURL } from "@/utils/constants";
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
-import { toast } from 'react-toastify';
+import { toast } from "react-toastify";
 
 export default function SharePhase({ id, link, datamember, param }) {
   const [isCopied, setIsCopied] = useState(false);
@@ -24,7 +27,6 @@ export default function SharePhase({ id, link, datamember, param }) {
 
     fetchPhase();
   }, [id]);
-console.log("user id",userId)
   useEffect(() => {
     if (isCopied) {
       const timer = setTimeout(() => {
@@ -37,7 +39,7 @@ console.log("user id",userId)
   const handleCopyClick = () => {
     navigator.clipboard
       .writeText(
-        `${nextURL}company/company-detail/${param?.companyId}/project-detail/join/${link}`
+        `${nextURL}company/company-detail/${param?.companyId}/project-detail/join/${link}`,
       )
       .then(() => {
         setIsCopied(true);
@@ -57,7 +59,6 @@ console.log("user id",userId)
       console.error("Failed to remove member:", error);
     }
   };
-
 
   const PHASE_LEAD_ROLE_ID = 3;
 
@@ -82,7 +83,7 @@ console.log("user id",userId)
   };
 
   return (
-    <main>
+    <>
       <button
         className=" bg-secondary shadow-around outline-none w-9 h-9 rounded-[8px] flex justify-center items-center hover:bg-blue-200 hover:border-secondary"
         onClick={() => document.getElementById(`sharePhase${id}`).showModal()}
@@ -236,9 +237,13 @@ console.log("user id",userId)
                         onChange={(e) => handleOnclickMember(e, member?.userId)}
                         className="border border-gray-300 rounded-radius text-gray-600 w-32 text-sm h-9 pl-4 pr-10 bg-white hover:border-gray-400 focus:outline-none appearance-none"
                       >
-                        <option value="" disabled>Actions</option>
+                        <option value="" disabled>
+                          Actions
+                        </option>
                         <option value="phase_lead">Make Phase Lead</option>
-                        <option className="text-red-600" value="remove">Remove</option>
+                        <option className="text-red-600" value="remove">
+                          Remove
+                        </option>
                       </select>
                     </div>
                   </div>
@@ -271,6 +276,6 @@ console.log("user id",userId)
           </div>
         </div>
       </dialog>
-    </main>
+    </>
   );
 }

@@ -1,14 +1,20 @@
-"use client"
-import React, { useState } from 'react';
-import FormDetailTaskOwnerView from '@/components/FormDetailTaskOwnerView';
-import FormDetailTaskViewByDeveloper from '@/components/FormDetailTaskViewByDeveloper';
-import { handleSubmitTask } from '@/action/submit'; // Assuming this action handles task submission
+"use client";
+import React, { useState } from "react";
+import FormDetailTaskOwnerView from "@/components/FormDetailTaskOwnerView";
+import FormDetailTaskViewByDeveloper from "@/components/FormDetailTaskViewByDeveloper";
+import { handleSubmitTask } from "@/action/submit"; // Assuming this action handles task submission
 
-const TaskClientComponent = ({ roleUser, datacountUser, taskId, submitdatabyTaskId }) => {
+const TaskClientComponent = ({
+  roleUser,
+  isManager,
+  datacountUser,
+  taskId,
+  submitdatabyTaskId,
+}) => {
   const [files, setFiles] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [uploadedFiles, setUploadedFiles] = useState([]);
-  
+
   const handleFileUpload = (event) => {
     const selectedFiles = Array.from(event.target.files);
 
@@ -70,7 +76,6 @@ const TaskClientComponent = ({ roleUser, datacountUser, taskId, submitdatabyTask
         formData.append("task_id", taskId);
 
         const response = await handleSubmitTask(formData);
-        console.log("Response:", response);
 
         setUploadedFiles((prev) => [...prev, file.name]);
       }
@@ -96,6 +101,7 @@ const TaskClientComponent = ({ roleUser, datacountUser, taskId, submitdatabyTask
           isSubmitting={isSubmitting}
           datacountUser={datacountUser}
           submitdatabyTaskId={submitdatabyTaskId}
+          isManager={isManager}
         />
       ) : (
         <FormDetailTaskViewByDeveloper
@@ -104,6 +110,7 @@ const TaskClientComponent = ({ roleUser, datacountUser, taskId, submitdatabyTask
           removeFile={removeFile}
           handleTurnInClick={handleTurnInClick}
           isSubmitting={isSubmitting}
+          submitdatabyTaskId={submitdatabyTaskId}
         />
       )}
     </div>
@@ -111,4 +118,3 @@ const TaskClientComponent = ({ roleUser, datacountUser, taskId, submitdatabyTask
 };
 
 export default TaskClientComponent;
-

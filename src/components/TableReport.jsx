@@ -12,13 +12,12 @@ function TableReport({ id , companyId}) {
     useEffect(() => {
         const fetchData = async () => {
             const result = await getReportByPhaseId(id);
-            console.log("datareport", result);
+    
             setDataReport(result);
         };
 
         fetchData();
     }, [id]);
-console.log("first",companyId)
     const handleOpenModal = (report) => {
         setSelectedReport(report);
         setIsModalOpen(true);
@@ -40,7 +39,7 @@ console.log("first",companyId)
     return (
         <main className='h-[450px]'>
             <div className="relative overflow-x-auto shadow-sm md:rounded-t-lg ">
-                <table className="md:w-full text-left rtl:text-right border border-blue-100 text-gray-500 dark:text-gray-400 snap-y">
+                <table className="w-full min-w-[560px] text-left rtl:text-right border border-blue-100 text-gray-500 dark:text-gray-400 snap-y">
                     <thead className="lg:text-paragraph14_medium text-gray-700 rounded-t-btn uppercase bg-blue-100 dark:bg-gray-700 dark:text-gray-400">
                         <tr>
                             <th scope="col" className="px-6 py-4 text-center">

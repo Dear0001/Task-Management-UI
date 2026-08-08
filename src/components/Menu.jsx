@@ -138,7 +138,7 @@ function Menu({id,data,type}) {
           </li>
         </ul>
         <dialog id="updatTask" className="modal overflow-y-auto">
-          <div className="absolute bg-white w-[600px] h-[823px] p-4 overscroll-y-auto  shadow-around top-28 rounded-3xl border left-[35%]">
+          <div className="modal-box bg-white w-[92vw] max-w-[600px] max-h-[85vh] p-4 overscroll-y-auto shadow-around rounded-3xl border overflow-y-auto">
             <div className="text-justify">
               <h1 className="ml-6 mt-2 block text-2xl font-bold text-blue-500 dark:text-white">
                 Update Task
@@ -169,8 +169,8 @@ function Menu({id,data,type}) {
                     />
                   </div>
 
-                  <div className="flex items-start gap-10">
-                    <div>
+                  <div className="flex flex-wrap items-start gap-4 sm:gap-10">
+                    <div className="w-full sm:w-auto">
                       <label
                         for="date"
                         className="block text-sm font-bold ml-1 mb-2 dark:text-white"
@@ -229,13 +229,13 @@ function Menu({id,data,type}) {
                           id="end"
                           type="date"
                           name="end"
-                          className="shadow-sm pl-5 bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-[240px] h-[54px] p-2.5  dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                          className="shadow-sm pl-5 bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full sm:w-[240px] h-[54px] p-2.5  dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                           placeholder="20/03/2024"
                         />
                       </div>
                     </div>
 
-                    <div>
+                    <div className="w-full sm:w-auto">
                       <label
                         for="date"
                         className="block text-sm font-bold ml-1 mb-2 dark:text-white"
@@ -294,7 +294,7 @@ function Menu({id,data,type}) {
                           id="end"
                           type="date"
                           name="end"
-                          className="pl-5 shadow-sm bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-[240px] h-[54px] p-2.5  dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                          className="pl-5 shadow-sm bg-white border border-blue-300 text-gray-900 text-paragraph16_regular rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full sm:w-[240px] h-[54px] p-2.5  dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blu-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                           placeholder="20/03/2024"
                         />
                       </div>
@@ -356,7 +356,7 @@ function Menu({id,data,type}) {
                             <input
                               type="search"
                               id="search"
-                              className="block w-[520px] h-[54px] p-4 ps-10 text-paragraph16_regular text-gray-400 border border-blue-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-300 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                              className="block w-full h-[54px] p-4 ps-10 text-paragraph16_regular text-gray-400 border border-blue-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-300 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                               placeholder="Search member"
                               required
                             />
@@ -364,8 +364,8 @@ function Menu({id,data,type}) {
                         </div>
                       </summary>
 
-                      <ul className="p-4 shadow menu dropdown-content relative z-20 bg-base-100 rounded-box w-[520px] h-[354px] border border-gray-50 mt-6">
-                        <div className=" w-[486px] h-[272px] p-4 shadow-around border border-blue-300 ">
+                      <ul className="p-4 shadow menu dropdown-content relative z-20 bg-base-100 rounded-box w-[92vw] max-w-[520px] max-h-[354px] overflow-y-auto border border-gray-50 mt-6">
+                        <div className="w-full max-h-[272px] overflow-y-auto p-4 shadow-around border border-blue-300 ">
                           <li>
                             <div className="flex items-center rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                               <input
@@ -525,14 +525,14 @@ function Menu({id,data,type}) {
                       <input
                         type="text"
                         id="upload"
-                        className="relative bg-white border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-[520px] h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        className="relative bg-white border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         placeholder="Upload"
                         value={fileName}
                       />
                       <input
                         type="file"
                         id="upload"
-                        className="absolute top-0 opacity-0 bg-red-50 border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 w-[520px] h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        className="absolute top-0 opacity-0 bg-red-50 border border-blue-300 text-gray-800 text-paragraph16_regular rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full h-[54px] ps-12 p-2.5  dark:bg-gray-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         onChange={handleFileChange}
                       />
                     </div>
@@ -560,7 +560,7 @@ function Menu({id,data,type}) {
         </dialog>
         {/* Remove */}
         <dialog id={`deleteTask${id}`} className="modal">
-          <div className="absolute bg-white w-[440px] h-[270px] p-4 shadow-around top-60 rounded-2xl border left-[40%]">
+          <div className="modal-box bg-white w-[92vw] max-w-[440px] p-4 shadow-around rounded-2xl border">
             <div className="flex flex-col items-center pb-10">
               <img className="mt-2" src="/assets/crisis (1) 1.svg" />
               <h5 className="mt-6 mb-1 text-xl font-medium text-rose-600 text-red-600 dark:text-white">

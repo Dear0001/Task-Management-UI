@@ -101,18 +101,14 @@ export default function CreateProject({ members, companyId, currentUserId }) {
 
   return (
     <>
-      
-      <main>
- 
-        <div>
           <button
-          className="btn bg-white hover:bg-white lg:py-2 md:w-36 md:h-[10px] 2xl:py-3 md:text-paragraph14_medium lg:w-[140px] 2xl:w-[140px] 2xl:h-8 2xl:text-paragraph14_medium lg:h-8 lg:text-paragraph14_medium border-none text-primary"
+          className="btn bg-primary hover:bg-blue-600 transition py-2 px-5 rounded-lg text-paragraph14_medium font-medium text-white"
           onClick={() => document.getElementById("create_project").showModal()}
         >
           Create Project
         </button>
         <dialog id="create_project" className="modal">
-          <div className="modal-box h-fit w-[700px] no-scrollbar relative">
+          <div className="modal-box h-fit w-[92vw] max-w-[700px] max-h-[85vh] overflow-y-auto relative">
             <form onSubmit={handleSubmit(onSubmit)}>
               <div className="left-[30%] bg-white shadow-none top-48 rounded-radius">
                 <h1 className="text-primary font-bold text-sub_header_regular mt-4 mx-2">
@@ -128,7 +124,7 @@ export default function CreateProject({ members, companyId, currentUserId }) {
                       id="projectName"
                       name="projectName"
                       placeholder="Enter project title"
-                      className="text-paragraph16_regular pl-[28px] border-1 border-primary border-opacity-30  w-[450px] h-[54px] rounded-radius"
+                      className="text-paragraph16_regular pl-[28px] border-1 border-primary border-opacity-30  w-full h-[54px] rounded-radius"
                       {...register("projectName", {
                         required: "Title is required",
                         validate:validateNoLeadingTrailingSpaces
@@ -145,7 +141,7 @@ export default function CreateProject({ members, companyId, currentUserId }) {
                     <input
                       type="text"
                       placeholder="Search project manager"
-                      className="pl-[49px] border border-primary border-opacity-30 w-[450px] h-[54px] rounded-radius text-paragraph16_regular"
+                      className="pl-[49px] border border-primary border-opacity-30 w-full h-[54px] rounded-radius text-paragraph16_regular"
                       onChange={handleSearchChange}
                       onFocus={handleSearchInputFocus}
                       value={searchQuery}
@@ -167,7 +163,7 @@ export default function CreateProject({ members, companyId, currentUserId }) {
                       {dropdownOpen && (
                         <ul>
                           <li
-                            className="relative flex flex-col py-3 px-4 shadow menu dropdown-content z-[1] bg-base-100 rounded-box w-[451px] top-[-25px] max-h-[150px] overflow-y-auto"
+                            className="relative flex flex-col py-3 px-4 shadow menu dropdown-content z-[1] bg-base-100 rounded-box w-full max-h-[150px] overflow-y-auto"
                             style={{
                               display: "block",
                             }}
@@ -256,7 +252,7 @@ export default function CreateProject({ members, companyId, currentUserId }) {
                     <textarea
                       id="message"
                       rows="4"
-                      className="pl-[28px] block h-[165px] p-2.5 w-[450px] no-scrollbar resize-none text-paragraph16_regular pb-5 rounded-lg border border-primary border-opacity-30 focus:ring-blue-500 dark:bg-gray-100 dark:border-gray-100 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-primary focus:outline-[1px]"
+                      className="pl-[28px] block h-[165px] p-2.5 w-full no-scrollbar resize-none text-paragraph16_regular pb-5 rounded-lg border border-primary border-opacity-30 focus:ring-blue-500 dark:bg-gray-100 dark:border-gray-100 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-primary focus:outline-[1px]"
                       placeholder="Write description about project"
                       {...register("description", {
                         validate:validateNoLeadingTrailingSpaces
@@ -323,9 +319,6 @@ export default function CreateProject({ members, companyId, currentUserId }) {
             </form>
           </div>
         </dialog>
-        </div>
-        
-      </main>
     </>
   );
 }

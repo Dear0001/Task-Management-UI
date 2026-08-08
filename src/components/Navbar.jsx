@@ -29,8 +29,8 @@ const Navbar = () => {
   const dataUser = userData?.payload;
 
   return (
-    <div className="bg-white flex items-center justify-end w-full h-16 shadow lg:px-8 md:px-6 sm:px-4">
-      <div className='flex w-auto'>
+    <div className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-sm">
+      <div className="mx-auto flex w-full max-w-[1920px] items-center justify-end gap-3 px-4 py-2 sm:px-5 lg:px-6">
         <div className='dropdown dropdown-end' >
           <div tabIndex={1} role="button" className="btn btn-ghost btn-circle avatar">
             <span className='absolute h-[20px] z-[10] w-[20px] flex items-center justify-center top-1 rounded-full right-[5px] text-white bg-red-500 text-[10px]'>{unreadCount}</span>
@@ -39,7 +39,7 @@ const Navbar = () => {
               <span className="top-0 w-[6px] h-[6px] bg-red-600 rounded-full"></span>
             </div>
           </div>
-          <div tabIndex={1} className="bg-white dropdown-content mt-3 z-[10] shadow-around rounded-box w-[340px] h-[670px] no-scrollbar overflow-y-auto">
+          <div tabIndex={1} className="bg-white dropdown-content mt-3 z-[10] shadow-around rounded-box w-[90vw] max-w-[340px] max-h-[70vh] no-scrollbar overflow-y-auto">
             <NotificationComponent />
           </div>
         </div>

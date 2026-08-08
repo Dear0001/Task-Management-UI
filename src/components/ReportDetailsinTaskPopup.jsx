@@ -13,7 +13,6 @@ function ReportDetailsinTaskPopup({ data, RateFeedbackdata }) {
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
-  console.log("data",data)
 
   return (
       <div>

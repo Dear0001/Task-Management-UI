@@ -36,7 +36,7 @@ const Dashboard = async () => {
     return `${day}/${month}/${year}`;
   };
   return (
-    <main className="pl-[79px] pr-[50px] py-[26px] w-full">
+    <main className="px-4 sm:px-6 lg:px-10 xl:px-[50px] py-4 sm:py-6 lg:py-[26px] w-full">
       <div>
         <h1 className="text-primary text-header">Dashboard</h1>
         {hasNoCompany && (
@@ -57,9 +57,9 @@ const Dashboard = async () => {
             </Link>
           </div>
         )}
-        <div className="flex mt-[38px] grid-cols-10 gap-10">
-          <div className="w-[75%]">
-            <div className="grid grid-cols-4 gap-[28px]">
+        <div className="flex flex-col lg:flex-row mt-6 lg:mt-[38px] gap-6 lg:gap-10">
+          <div className="w-full lg:w-[75%]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 xl:gap-[28px]">
               <div className="w-full bg-primary rounded-[15px] px-[29px] py-[25px]">
                 <div className="h-[34%]">
                   <Image
@@ -134,7 +134,7 @@ const Dashboard = async () => {
                 datamycompany={dataAllOwncompany}
               />
             </div>
-            <div  className="grid grid-cols-2 gap-5 mt-[31px]">
+            <div  className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-[31px]">
               {/* Project */}
               <div className="shadow-around rounded-[15px]  px-[30px] h-[314px] overflow-auto no-scrollbar">
                 <div className="flex justify-between sticky z-10 pt-[26px] pb-[12px] top-0 bg-white">
@@ -173,7 +173,7 @@ const Dashboard = async () => {
                       <tr>
                       <td
                         colSpan="5"
-                        className="text-center mt-[80px] absolute mx-[161px]  inline-table text-gray-400 text-xl">
+                        className="text-center py-8 text-gray-400 text-xl">
                         <p>No data project</p>
                       </td>
                     </tr>
@@ -219,7 +219,7 @@ const Dashboard = async () => {
                     <tr>
                       <td
                         colSpan="5"
-                        className="text-center mt-[80px] absolute mx-[175px]  inline-table text-gray-400 text-xl">
+                        className="text-center py-8 text-gray-400 text-xl">
                        <p>No data task</p>
                       </td>
                     </tr>
@@ -229,7 +229,7 @@ const Dashboard = async () => {
               </div>
             </div >
           </div>
-          <div className="bg-white w-[25%]">
+          <div className="bg-white w-full lg:w-[25%]">
             <div className="w-full rounded-[15px] border pt-[24px] pb-[10px]">
               <DashboardCalendarComponent className="w-full" />
             </div>
@@ -258,7 +258,7 @@ const Dashboard = async () => {
                     <tr>
                       <td
                         colSpan="5"
-                        className="text-center py-8 absolute mx-[85px] my-[179px] inline-table text-gray-400 text-xl"
+                        className="text-center py-8 text-gray-400 text-xl"
                       >
                         <p>No data report</p>
                       </td>

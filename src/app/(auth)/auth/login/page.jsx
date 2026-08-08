@@ -108,14 +108,14 @@ const Login = () => {
                 <div
                     className="w-full h-full bg-white bg-opacity-60 shadow-login_border rounded-[20px] p-[16px] relative">
                     <div className="w-full h-full bg-opacity-60 rounded-[20px] flex overflow-hidden">
-                        <div className="w-[100%] md:w-[68%] h-full">
+                        <div className="w-full xl:w-[68%] h-full">
                             <div className="absolute z-20 left-[45px] top-[25px] flex items-center">
                                 <img src="/assets/images/logo.png" alt=""/>
                                 <h1 className="text-[24px] font-bold text-primary">BugZapper</h1>
                             </div>
                             <div className="relative w-full mt-6 xl:mt-0 h-full flex justify-center items-center">
                                 <div
-                                    className="right-[-40px] top-[80px] w-[407px] h-[512px] flex items-center justify-center">
+                                    className="xl:right-[-40px] top-[80px] w-full xl:w-[407px] h-[512px] flex items-center justify-center">
                                     <div>
                                         <h1 className="text-sub_header_medium text-primary pb-[10px]">Welcome to
                                             BugZapper</h1>
@@ -134,7 +134,7 @@ const Login = () => {
                                             <span className="pl-5 text-paragraph16_regular">Log in with Google</span>
                                         </LoadingButton>
                                         <form onSubmit={handleSubmit(handleLogin)}
-                                              className="w-full mt-3 xl:mt-[32px] md:w-[349px]">
+                                              className="w-full mt-3 xl:mt-[32px] xl:w-[349px]">
                                             <div className="flex items-center w-full my-3 xl:my-[30px]">
                                                 <div className="w-full h-0.5 bg-gray-200 dark:bg-gray-700"></div>
                                                 <div className="px-5 text-center text-gray-500 dark:text-gray-400">or
@@ -143,7 +143,7 @@ const Login = () => {
                                             </div>
                                             <div>
                                                 <input type="email" {...register("email")} id={"email"} name={"email"}
-                                                       className={`w-full md:w-auto md:min-w-[349px] max-w-[286px] rounded-[10px] border-primary border-opacity-35 text-paragraph16_regular py-[16px] px-[25px] sm:px-[15px] ${errors.email ? 'border-red-500' : ''}`}
+                                                       className={`w-full xl:w-auto xl:min-w-[349px] rounded-[10px] border-primary border-opacity-35 text-paragraph16_regular py-[16px] px-[25px] ${errors.email ? 'border-red-500' : ''}`}
                                                        placeholder="Email"/>
                                                 {errors.email &&
                                                     <p className="text-red-500 text-paragraph14_regular">{errors.email.message}</p>}
@@ -151,7 +151,7 @@ const Login = () => {
                                             <div className="mb-2 xl:mb-[13px]">
                                                 <input type="password" name={"password"}
                                                        id={"password"} {...register("password")}
-                                                       className={`w-full md:w-auto md:min-w-[349px] max-w-[286px] rounded-[10px] border-primary border-opacity-35 text-paragraph16_regular py-[16px] px-[25px] sm:px-[15px] mt-[20px] ${errors.password ? 'border-red-500' : ''}`}
+                                                       className={`w-full xl:w-auto xl:min-w-[349px] rounded-[10px] border-primary border-opacity-35 text-paragraph16_regular py-[16px] px-[25px] mt-[20px] ${errors.password ? 'border-red-500' : ''}`}
                                                        placeholder="Password"/>
                                                 {error &&
                                                     <p className="text-red-500 mt-2 text-paragraph14_regular">{error}</p>}
@@ -184,7 +184,7 @@ const Login = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="hidden md:flex w-[37%] h-full justify-end">
+                        <div className="hidden xl:flex w-[37%] h-full justify-end">
                             <div className="bg-primary h-full w-full rounded-[20px] pt-[49px] flex items-center">
                                 <img src="/assets/images/Search-rafiki 1.png" alt="" className="h-full ml-[-15.2%]"/>
                             </div>

@@ -14,22 +14,23 @@ const Company = () => {
   const [companyData, setCompanyData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
-  
 
   useEffect(() => {
     async function fetchData() {
       const data = await getAllCompany();
-      setCompanyData(data?.payload);
-      setFilteredData(data?.payload);   
+      const payload = data?.payload || [];
+      setCompanyData(payload);
+      setFilteredData(payload);
     }
     fetchData();
-  }, [companyData]);
-  
+  }, []); // Empty array prevents infinite looping
+
   const handleSearchChange = (e) => {
     const term = e.target.value;
     setSearchTerm(term);
     filterData(term);
   };
+
   const filterData = (term) => {
     if (!term) {
       setFilteredData(companyData);
@@ -37,77 +38,102 @@ const Company = () => {
     }
 
     const filtered = companyData.filter((item) =>
-      item.companyName.toLowerCase().includes(term.toLowerCase())
+      item.companyName?.toLowerCase().includes(term.toLowerCase()),
     );
     setFilteredData(filtered);
   };
 
+  // Helper function to format and display the user's role in the company
+  const renderUserRole = (roleName) => {
+    if (!roleName) return "";
+
+    // Normalize input string (e.g., "COMPANY_ADMIN" or "project_manager")
+    const cleanRole = roleName.toString().replace(/_/g, " ").toLowerCase();
+
+    switch (cleanRole) {
+      case "company admin":
+      case "admin":
+        return "Company Admin";
+      case "project manager":
+      case "pm":
+        return "Project Manager";
+      case "member":
+      case "employee":
+        return "Member";
+      default:
+        // Capitalize each word as fallback (e.g., "SUPER_USER" -> "Super User")
+        return cleanRole
+          .split(" ")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" ");
+    }
+  };
 
   return (
-    <main>
-      <div>
-        <div className="border border-primary border-opacity-40 lg:w-[92%] 2xl:w-[85%]   2xl:h-[815px] bg-white 2xl:mx-32 2xl:mt-16 lg:h-[630px] md:h-[1069px] rounded-radius shadow-lg lg:mx-12 md:mr-9 md:my-10 lg:mt-10">
-          <div className="flex justify-between lg:mx-12 lg:mt-6 md:mt-6 ">
-            <div className="md:ml-5 relative lg:right-7">
-              <div className="font-medium text-primary text-sub_header_regular">
-                Company
-              </div>
-              <p className="text-gray_slate md:mt-2 lg:mt-0 md:w-[200px] lg:py-2 2xl:py-3 2xl:text-paragraph16_regular md:text-paragraph14_regular ">
-                List card of company
-              </p>
+    <div>
+      <div className="border border-primary border-opacity-40 w-full max-w-[1400px] mx-auto my-6 sm:my-8 lg:my-10 2xl:my-16 bg-white rounded-radius shadow-lg">
+        {/* Header Section */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-4 sm:px-6 lg:px-10 pt-6">
+          <div>
+            <div className="font-medium text-primary text-sub_header_regular">
+              Company
             </div>
-            <div className="relative">
-              <div className="relative 2xl:left-[458px] md:right-[200px] lg:mt-3 md:mt-16 lg:left-1">
-                <input
-                  value={searchTerm}
-                  onChange={handleSearchChange}
-                  type="text"
-                  placeholder="Search company"
-                  className="2xl:pl-[49px] md:text-sm lg:pl-12 md:pl-10 md:rounded-md border border-primary border-opacity-30 2xl:w-[380px] 2xl:h-[45px] md:w-[280px] md:h-[35px] lg:w-[300px] 2xl:py-3 2xl:rounded-radius  2xl:text-paragraph16_regular"
-                />
-                <img
-                  className="2xl:bottom-9 relative pl-[16px] md:bottom-8 "
-                  src="../assets/images/Search.svg"
-                  alt="Search"
-                />
-              </div>
-            </div>
-            <div className="lg:mx-[16%] 2xl:left-[265px] lg:mt-3 md:right-[165px]  md:mt-16 relative">
-              <JoinCompanyByCode />
-            </div>
-            <div className="lg:mx-[-175px] relative md:right-[160px] 2xl:mx-[230px] lg:mt-3 md:mt-16">
-              <CreateCompany />
-            </div>
+            <p className="text-gray_slate text-paragraph14_regular 2xl:text-paragraph16_regular mt-1">
+              List card of company
+            </p>
           </div>
-          <hr className="border border-primary border-opacity-25 2xl:w-[93%] md:w-[490px] 2xl:mx-12 lg:mx-9  md:mx-5 lg:w-[780px]" />
-          <div className="overflow-auto no-scrollbar overflow-y-auto lg:h-[487px] md:h-[877px]  2xl:h-[660px] 2xl:my-10 2xl:w-full flex justify-center overflow-x-hidden">
-            <div className="grid md:grid-cols-2 md:gap-3  lg:grid-cols-3 2xl:grid-cols-4 lg:gap-5 2xl:gap-10 2xl:mb-[350px] place-items-center">
-              {filteredData.length > 0 ? (
-                filteredData.map((company) => (
-                  <Suspense fallback={<LoadingCard/>}>
-                    {/* {console.log("company",company)} */}
-                  <div
-                  
-                    key={company.companyId}
-                    className="relative 2xl:w-[290px] lg:w-[250px] md:w-[240px] md:h-[290px] lg:h-[310px] 2xl:h-[349px] bg-white hover:shadow-lg transition shadow-md border rounded-radius"
-                  >
+          <div className="flex flex-rows sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="relative">
+              <input
+                value={searchTerm}
+                onChange={handleSearchChange}
+                type="text"
+                placeholder="Search company"
+                className="pl-10 pr-3 text-sm 2xl:text-paragraph16_regular rounded-radius border border-primary border-opacity-30 w-full sm:w-[220px] lg:w-[300px] 2xl:w-[380px] h-[42px] 2xl:h-[45px]"
+              />
+              <img
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4"
+                src="../assets/images/Search.svg"
+                alt="Search"
+              />
+            </div>
+            <JoinCompanyByCode />
+            <CreateCompany />
+          </div>
+        </div>
+
+        <hr className="border border-primary border-opacity-25 mx-4 sm:mx-6 lg:mx-10 mt-4" />
+
+        {/* Company Cards Grid */}
+        <div className="overflow-auto no-scrollbar overflow-x-hidden px-4 sm:px-6 lg:px-10 py-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 lg:gap-8 place-items-center">
+            {filteredData.length > 0 ? (
+              filteredData.map((company) => (
+                <Suspense key={company.companyId} fallback={<LoadingCard />}>
+                  <div className="relative w-full max-w-[290px] bg-white hover:shadow-lg transition shadow-md border rounded-radius">
                     <Link href={`/company/company-detail/${company.companyId}`}>
-                    
-                      <div className="relative left-[8px] top-2">
+                      <div className="relative p-2">
                         <img
-                          className="rounded-radius 2xl:w-[272px] cursor-pointer lg:w-[230px] md:h-[140px] md:w-[220px] lg:h-[150px] 2xl:h-[172px]"
-                          src={company?.coverImage ? mediaUrl(company?.coverImage) : "/assets/images/default_img_company.png"}
+                          className="rounded-radius cursor-pointer w-full h-40 sm:h-[150px] 2xl:h-[172px] object-cover"
+                          src={
+                            company?.coverImage
+                              ? mediaUrl(company?.coverImage)
+                              : "/assets/images/default_img_company.png"
+                          }
                           alt={company?.companyName}
                         />
                       </div>
-                      {/* {console.log(" Company Data 123", company)} */}
                     </Link>
-                    <div className="flex justify-evenly ">
-                      <div className="flex items-center gap-4 mt-5  relative ">
+
+                    <div className="flex justify-evenly">
+                      <div className="flex items-center gap-4 mt-5 relative">
                         <img
-                          className="w-8 h-8 rounded-full mb-2 border"
-                          src={company?.profileImage ? mediaUrl(company?.profileImage) : "/assets/images/member.svg"}
-                       
+                          className="w-8 h-8 rounded-full mb-2 border object-cover"
+                          src={
+                            company?.profileImage
+                              ? mediaUrl(company?.profileImage)
+                              : "/assets/images/member.svg"
+                          }
                           alt=""
                         />
                         <div className="font-medium dark:text-white">
@@ -119,6 +145,7 @@ const Company = () => {
                           </p>
                         </div>
                       </div>
+
                       <div className="relative mt-3">
                         <div className="dropdown dropdown-bottom dropdown-end">
                           {isCompanyAdminRole(company.roleName) ? (
@@ -133,40 +160,44 @@ const Company = () => {
                               profileImage={company.profileImage}
                             />
                           ) : (
-                            <div className=" left-2 bg-white w-7 h-7 "></div>
+                            <div className="left-2 bg-white w-7 h-7" />
                           )}
                         </div>
                       </div>
-                      <div className="absolute bottom-2.5 right-5 text-paragraph14_medium text-primary">
-                        {isCompanyAdminRole(company?.roleName) ? "Company admin" : ""}
+
+                      {/* Dynamic Role Display */}
+                      <div className="absolute bottom-2.5 right-5 text-paragraph14_medium text-primary font-medium">
+                        {renderUserRole(company?.roleName)}
                       </div>
                     </div>
-                    <div className="mx-5 relative text-paragraph14_regular 2xl:w-[255px] md:line-clamp-2 md:w-[200px] md:h-10  2xl:line-clamp-3 lg:line-clamp-2 lg:h-10 lg:w-[205px] 2xl:h-16">
-                      <p>{company?.description} </p>
+
+                    <div className="mx-5 relative text-paragraph14_regular line-clamp-2 2xl:line-clamp-3 min-h-10">
+                      <p>{company?.description}</p>
                     </div>
-                    <div >
-                      <MemberStaticInCompanyCard companyId={company?.companyId}/>
-                      
+
+                    <div>
+                      <MemberStaticInCompanyCard
+                        companyId={company?.companyId}
+                      />
                     </div>
                   </div>
-                  </Suspense>
-                ))
-              ) : (
-                <div className="text-center absolute mx-[165px] inline-table">
-                  <img
-                    className="mt-52"
-                    src={"/assets/images/No_data_found.png"}
-                    alt="No Data Found"
-                    width={200}
-                    height={200}
-                  />
-                </div>
-              )}
-            </div>
+                </Suspense>
+              ))
+            ) : (
+              <div className="col-span-full text-center py-16">
+                <img
+                  className="mx-auto"
+                  src={"/assets/images/No_data_found.png"}
+                  alt="No Data Found"
+                  width={200}
+                  height={200}
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 };
 

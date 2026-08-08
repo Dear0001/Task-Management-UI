@@ -131,7 +131,7 @@ function HistoryCard({ data }) {
             id={`cardDetailfeedbackhistory${data?.rateFeedbackId}`}
             className={"modal"}
           >
-            <div className="absolute bg-red-600 w-[600px] h-[542px] p-4 shadow-around top-40 rounded-2xl border left-[37%]">
+            <div className="modal-box relative bg-red-600 w-[92vw] max-w-[600px] max-h-[85vh] p-4 shadow-around rounded-2xl border overflow-y-auto">
               <form className="flex justify-end" method="dialog">
                 <button
                   className="absolute btn btn-sm btn-circle btn-ghost right-3 top-3"
@@ -222,7 +222,7 @@ function HistoryCard({ data }) {
 
           {/* Display CardRateHistory component when openRate is true */}
           <dialog id={`rateHistory${data?.rateFeedbackId}`} className={`modal top-0 z-20 right-80`}>
-            <div className="absolute bg-white w-[447px] h-[533px] p-4 shadow-around top-40 rounded-2xl border left-[40%]">
+            <div className="modal-box relative bg-white w-[92vw] max-w-[447px] max-h-[85vh] p-4 shadow-around rounded-2xl border overflow-y-auto">
               <form onSubmit={handleSubmit}>
                 <button
                   type="button"
@@ -265,7 +265,7 @@ function HistoryCard({ data }) {
                       id="message"
                       rows="4"
                       className={`${error ? "border-red-600 border-2" : ""
-                        } block p-2.5 w-[350px] h-[186px] resize-none text-paragraph16_regular text-gray-900 bg-white rounded-lg border border-blue-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-blue-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-gray-500 dark:focus:border-blue-500`}
+                        } block p-2.5 w-full h-[186px] resize-none text-paragraph16_regular text-gray-900 bg-white rounded-lg border border-blue-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-blue-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-gray-500 dark:focus:border-blue-500`}
                       placeholder="Share your comment"
                       value={formData.feedback}
                       onChange={handleFeedbackChange}

@@ -262,14 +262,14 @@ function CreateRecruitmentForm({getCompany}) {
   };
 
     return (
-        <div className={`w-full h-screen ${
+        <div className={`w-full ${
             isFormOpen
                 ? 'transition-all duration-300 z-40 w-screen absolute flex items-center justify-center inset-0 bg-gray-900 bg-opacity-30'
                 : ''
         }`}>
           {/* <ToastContainer position={"top-center"}/> */}
           <button
-              className="btn bg-white hover:bg-white hover:border-white border-white 2xl:px-6 lg:py-2 lg:px-7 text-primary"
+              className="btn bg-primary hover:bg-blue-600 transition py-2 px-5 rounded-lg text-paragraph14_medium font-medium text-white"
               onClick={toggleForm}>Recruitment
           </button>
           {isFormOpen && (

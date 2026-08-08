@@ -29,7 +29,7 @@ function Removemember({ userId, companyId, members }) {
   }
 
   return (
-    <main>
+    <>
       <div className="dropdown dropdown-bottom dropdown-end w-full h-full">
         <div
           tabIndex={0}
@@ -129,7 +129,7 @@ function Removemember({ userId, companyId, members }) {
 
         {/* Remove */}
         <dialog id={`cardAlert${userId}${companyId}`} className="modal">
-          <div className="absolute bg-white w-[440px] h-[270px] p-4 shadow-around top-60 rounded-md border ">
+          <div className="modal-box bg-white w-[92vw] max-w-[440px] p-4 shadow-around rounded-md border">
             <div className="flex flex-col items-center pb-10">
               <img className="mt-2" src="/assets/crisis (1) 1.svg" />
               <h5 className="mt-6 mb-1 text-xl font-medium text-rose-600 text-red-600 dark:text-white">
@@ -163,7 +163,7 @@ function Removemember({ userId, companyId, members }) {
           </div>
         </dialog>
       </div>
-    </main>
+    </>
   );
 }
 export default Removemember;

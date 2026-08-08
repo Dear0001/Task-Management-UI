@@ -89,7 +89,7 @@ function CardDetailFeedbackHistory({ prop }) {
           <h1 className="font-bold text-primary 2xl:mt-5 lg:text-paragraph16_medium 2xl:text-sub_header_regular">
             {getDateLabel(item)}
           </h1>
-         <div className="grid grid-cols-4 gap-4">
+         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {prop?.payload?.map((data, index) => (
               
                   item === data?.createdAt.split("T")[0] ? (

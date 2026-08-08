@@ -14,11 +14,8 @@ export default async function signupAction(currentState) {
         const response = await loginWithGoogle(newUser);
 
         if (response.code === 201) {
-            console.log("Registration successful");
-            console.log("Data registered:", newUser);
             return { success: true, message: "Registration successful" };
         } else {
-            console.log("Registration failed:", response.message || "Unknown error");
             return { success: false, message: response.message || "Unknown error" };
         }
     } catch (error) {

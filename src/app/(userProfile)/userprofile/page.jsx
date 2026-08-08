@@ -56,26 +56,26 @@ const Userprofile = () => {
 
     return (
         <main>
-            <div className='bg-white xl:mx-60 lg:mx-60 xl:mt-16 lg:mt-14 lg:p-4 lg:px-5 md:mx-6 md:p-0 md:mt-8  shadow-sm rounded-t-btn border border-gray-200'>
-                <div className="flex rounded-t-lg sm:px-2 w-full">
+            <div className='bg-white mx-4 sm:mx-6 lg:mx-24 xl:mx-60 mt-6 md:mt-8 lg:mt-14 xl:mt-16 p-3 lg:p-4 lg:px-5 shadow-sm rounded-t-btn border border-gray-200'>
+                <div className="flex flex-col sm:flex-row items-center sm:items-start rounded-t-lg sm:px-2 w-full gap-3">
                     <div className="m:rounded-full sm:relative sm:p-0 lg:top-6 lg:left-10 md:left-4 lg:p-3">
-                        <Image 
+                        <Image
                             src={
-                                userData?.avatar == null 
-                                    ? userData?.gender === "male" 
-                                        ? "/assets/images/default_profile_male.svg" 
-                                        : userData?.gender === "female" 
-                                            ? "/assets/images/default_profile_female.svg" 
-                                            : "" 
+                                userData?.avatar == null
+                                    ? userData?.gender === "male"
+                                        ? "/assets/images/default_profile_male.svg"
+                                        : userData?.gender === "female"
+                                            ? "/assets/images/default_profile_female.svg"
+                                            : ""
                                     : `${mediaUrl(userData?.avatar)}`
                             }
                             className='relative 2xl:w-[140px] 2xl:h-[142px] rounded-full border-base-200 border-2'
                             width={144}
                             height={144}
-                            alt="Profile" 
+                            alt="Profile"
                         />
                     </div>
-                    <div className="w-2/3 lg:pl-16 lg:mt-10 text-center">
+                    <div className="w-full sm:flex-1 lg:pl-16 lg:mt-10 text-center">
                         <h1 className="xl:text-header md:text-paragraph16_medium lg:ml-16 lg:text-header">
                             Hi! I'm {userData?.lastName}
                         </h1>
@@ -83,7 +83,7 @@ const Userprofile = () => {
                 </div>
                 <div className="p-3">
                     <div className='flex flex-col lg:flex-row lg:mt-4 lg:ml-14 md:ml-4'>
-                        <div className='flex flex-col md:w-1/3'>
+                        <div className='flex flex-col w-full lg:w-1/3'>
                             <div className='py-3 md:order-none order-3'>
                                 <p className='md:text-paragraph14_regular lg:text-paragraph16_medium'>{userData?.firstName} {userData?.lastName}</p>
                             </div>
@@ -106,7 +106,7 @@ const Userprofile = () => {
                                 <p className='lg:ml-2 text-gray-400 lg:text-paragraph16_regular md:text-paragraph14_regular truncate'>out of 5</p>
                             </div>
                         </div>
-                        <div className='flex flex-col sm:w-2/3 order-first sm:order-none sm:-mt-20 md:scroll md:-mt-28 lg:ml-10 md:-ml-6'>
+                        <div className='flex flex-col w-full lg:w-2/3 order-first lg:order-none lg:-mt-20 lg:ml-10'>
                             <ExperienceCarousel experiences={userData?.experience} />
                             <div className='lg:py-3 lg:mt-6'>
                                 <div className='lg:flex flex-row-reverse md:mr-20'>

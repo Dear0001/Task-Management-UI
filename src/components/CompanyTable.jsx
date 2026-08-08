@@ -38,7 +38,7 @@ const CompanyTable = ({ datacompany, datamycompany }) => {
   };
 
   return (
-    <main>
+    <>
       <div className="w-full flex sticky z-10 top-0 justify-between pt-[26px] pb-[12px] bg-white">
         <hr className="w-full border-primary absolute border-b-2 top-[123px]" />
         <div className="">
@@ -102,7 +102,7 @@ const CompanyTable = ({ datacompany, datamycompany }) => {
               ))
             ) : (
               <tr>
-                <td colSpan="5" className=" mt-[120px] absolute mx-[410px]  inline-table text-gray-400 text-2xl">
+                <td colSpan="5" className="py-10 text-center text-gray-400 text-2xl">
                   <p>No data company</p>
                 </td>
               </tr>
@@ -155,7 +155,7 @@ const CompanyTable = ({ datacompany, datamycompany }) => {
           </tbody>
         </table>
       )}
-    </main>
+    </>
   );
 };
 

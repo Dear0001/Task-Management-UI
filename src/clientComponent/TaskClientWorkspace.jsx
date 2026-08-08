@@ -119,15 +119,15 @@ function TaskClientWorkspace({ data }) {
 
     return (
         <main>
-            <div className='h-[811px] bg-white mx-11 mt-11 p-4 shadow-sm rounded-t-btn border border-gray-200'>
-                <div className='lg:mx-8 md:mx-8'>
+            <div className='min-h-[811px] bg-white mx-4 sm:mx-6 lg:mx-11 mt-6 lg:mt-11 p-4 shadow-sm rounded-t-btn border border-gray-200'>
+                <div className='lg:mx-8'>
                     <h1 className="block mt-4 md:text-sub_header_medium text-primary">
                         Task
                     </h1>
-                    <div className='flex items-center justify-between mt-6'>
+                    <div className='flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between mt-6'>
                         <div className="relative max-w-xl">
                             <input
-                                className="appearance-none text-sm md:text-base p-4 pl-10 text-gray_slate border border-gray-200 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-300 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 w-full md:w-[355px] h-[43px]"
+                                className="appearance-none text-xs md:text-sm p-4 pl-10 text-gray_slate border border-gray-200 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-300 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 w-full md:w-[355px] h-[43px]"
                                 id="search"
                                 type="search"
                                 placeholder="Search task"
@@ -151,58 +151,59 @@ function TaskClientWorkspace({ data }) {
                             </div>
                         </div>
 
-                        <div className='items-center justify-between text-base text-gray-700 md:flex mt:pt-4 md:gap-8'>
-                            <div className=" dropdown">
-                                <div tabIndex={0} role="button" className="text-gray_slate justify-between bg-white border border-gray-200 text-sm shadow-sm rounded-lg px-4 py-2.5 inline-flex items-center w-[218px] md:w-[218px] h-[43px]">
+                        <div className='flex md:flex-row md:items-center gap-3 justify-between text-base text-gray-700 md:gap-2'>
+                            {/* Company Name Dropdown */}
+                            <div className="dropdown mx-2">
+                                <div tabIndex={0} role="button" className="text-gray_slate justify-between bg-white border border-gray-200 text-xs shadow-sm rounded-lg px-2 py-2.5 inline-flex items-center w-full md:w-[218px] h-[43px]">
                                     Company Name
                                     <img src="/assets/Vector (1).svg" className="md:ml-14" />
                                 </div>
                                 <ul tabIndex={0} className="dropdown-content z-[1] p-2 shadow bg-base-100 rounded-box w-[218px] h-[120px] mt-1 overflow-x-auto">
-                                  <li onClick={() => handleCompanyClick('All')}>
+                                    <li onClick={() => handleCompanyClick('All')}>
                                         <div className="flex items-center mt-3 hover:cursor-pointer">
                                             <input id={`all`} type="radio" name="company-radio" className="w-4 h-4 ml-2 text-blue-600 bg-white border-gray-500 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-blue-600 dark:border-gray-600" />
-                                            <label htmlFor={`all`} className="text-gray-900 ms-2 text-paragraph14_regular dark:text-gray-300">All</label>
+                                            <label htmlFor={`all`} className="text-gray-900 ms-2 text-xs dark:text-gray-300">All</label>
                                         </div>
                                     </li>
                                     {uniqueCompanyNames?.map((item, index) => (
                                         <li key={index} onClick={() => handleCompanyClick(item)}>
                                             <div className="flex items-center mt-3 hover:cursor-pointer">
                                                 <input id={`company-radio-${index}`} type="radio" value={item} name="company-radio" className="w-4 h-4 ml-2 text-blue-600 bg-white border-gray-500 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-blue-600 dark:border-gray-600" />
-                                                <label htmlFor={`company-radio-${index}`} className="text-gray-900 ms-2 text-paragraph14_regular dark:text-gray-300">{item}</label>
+                                                <label htmlFor={`company-radio-${index}`} className="text-gray-900 ms-2 text-xs dark:text-gray-300">{item}</label>
                                             </div>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
 
-                            <div className=" dropdown">
-                                <div tabIndex={0} role="button" className="text-gray_slate  justify-between bg-white border border-gray-200 text-sm shadow-sm rounded-lg px-2 py-2.5 inline-flex items-center w-[218px] lg:w-[218px] md:w-[218px] h-[43px]">
+                            {/* Status Dropdown */}
+                            <div className="dropdown mx-2">
+                                <div tabIndex={0} role="button" className="text-gray_slate justify-between bg-white border border-gray-200 text-xs shadow-sm rounded-lg px-2 py-2.5 inline-flex items-center w-full md:w-[218px] h-[43px]">
                                     Status
                                     <img src="/assets/Vector (1).svg" className="md:ml-32" />
                                 </div>
                                 <ul tabIndex={0} className="dropdown-content z-[1] p-2 shadow bg-base-100 rounded-box w-[218px] h-[150px] mt-1">
-                                <li className='text-center hover:cursor-pointer' onClick={() => handleSelectStatus('All')}>All</li>
+                                    <li className='text-xs text-center hover:cursor-pointer' onClick={() => handleSelectStatus('All')}>All</li>
                                     {uniqueStatus?.map((item, index) => (
                                         <li key={index}>
                                             <div onClick={() => handleSelectStatus(item)} className="flex items-center justify-center mt-2 text-center rounded-full hover:cursor-pointer">
-                                                <span className={`${item === "completed" ? "bg-green-500 text-white" : item === "onProgress" ? "bg-purple-500 text-white" : "bg-orange-500 text-white"} rounded-full w-[140px]`}>
-                                                    {item}
-                                                </span>
+                            <span className={`text-xs ${item === "completed" ? "bg-green-500 text-white" : item === "onProgress" ? "bg-purple-500 text-white" : "bg-orange-500 text-white"} rounded-full w-[140px]`}>
+                                {item}
+                            </span>
                                             </div>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
 
+                            {/* From Date */}
                             <div className="relative w-full md:w-auto">
                                 <div htmlFor="from" className="absolute flex items-center mt-2 bg-white pointer-events-none inset-y-2 end-3 h-fit">
-                                    {
-                                        startDate.length >0 ?(
-                                            <p className="text-gray_slate text-sm mr-[8px] mb-1 "></p>
-                                        ):(
-                                            <p className="text-gray_slate text-Paragraph14_regular mr-[98px] mb-1 ">From</p>
-                                        )
-                                    }
+                                    {startDate.length > 0 ? (
+                                        <p className="text-gray_slate text-xs mr-[8px] mb-1"></p>
+                                    ) : (
+                                        <p className="text-gray_slate text-xs mr-[98px] mb-1">From</p>
+                                    )}
                                     <svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M2.61133 9C2.61133 7.11438 2.61133 6.17157 3.19711 5.58579C3.7829 5 4.72571 5 6.61133 5H13.6337C15.5193 5 16.4621 5 17.0479 5.58579C17.6337 6.17157 17.6337 7.11438 17.6337 9V9.16667H2.61133V9Z" stroke="#797474" strokeOpacity="0.75" strokeWidth="1.2" />
                                         <rect x="2.61133" y="5" width="15.0224" height="12.5" rx="2" stroke="#797474" strokeOpacity="0.75" strokeWidth="1.2" />
@@ -211,17 +212,17 @@ function TaskClientWorkspace({ data }) {
                                         <path d="M13.4609 2.5L13.4609 5.83333" stroke="#797474" strokeOpacity="0.75" strokeWidth="1.2" strokeLinecap="round" />
                                     </svg>
                                 </div>
-                                <input id="from"  type="date"  value={startDate} onChange={handleStartDateChange} name="from" className="shadow-sm pl-5 bg-white border border-gray-200 text-gray_slate sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 h-[43px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select date" />
+                                <input id="from" type="date" value={startDate} onChange={handleStartDateChange} name="from" className="shadow-sm pl-5 bg-white border border-gray-200 text-gray_slate text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 h-[43px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select date" />
                             </div>
+
+                            {/* To Date */}
                             <div className="relative w-full md:w-auto">
                                 <div htmlFor="to" className="absolute flex items-center mt-2 bg-white pointer-events-none inset-y-2 end-3 h-fit">
-                                    {
-                                        endDate.length >0 ?(
-                                            <p className="text-gray_slate text-sm mr-[8px] mb-1 "></p>
-                                        ):(
-                                            <p className="mb-1 text-gray_slate text-Paragraph14_regular mr-[98px] ">To &nbsp;&nbsp;</p>
-                                        )
-                                    }
+                                    {endDate.length > 0 ? (
+                                        <p className="text-gray_slate text-xs mr-[8px] mb-1"></p>
+                                    ) : (
+                                        <p className="mb-1 text-gray_slate text-xs mr-[98px]">To &nbsp;&nbsp;</p>
+                                    )}
                                     <svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M2.61133 9C2.61133 7.11438 2.61133 6.17157 3.19711 5.58579C3.7829 5 4.72571 5 6.61133 5H13.6337C15.5193 5 16.4621 5 17.0479 5.58579C17.6337 6.17157 17.6337 7.11438 17.6337 9V9.16667H2.61133V9Z" stroke="#797474" strokeOpacity="0.75" strokeWidth="1.2" />
                                         <rect x="2.61133" y="5" width="15.0224" height="12.5" rx="2" stroke="#797474" strokeOpacity="0.75" strokeWidth="1.2" />
@@ -230,18 +231,21 @@ function TaskClientWorkspace({ data }) {
                                         <path d="M13.4609 2.5L13.4609 5.83333" stroke="#797474" strokeOpacity="0.75" strokeWidth="1.2" strokeLinecap="round" />
                                     </svg>
                                 </div>
-                                <input id="to"  type="date" value={endDate} onChange={handleEndDateChange} name="to" className="shadow-sm pl-5 bg-red-300 border border-gray-200 text-gray_slate sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 h-[43px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select date" />
+                                <input id="to" type="date" value={endDate} onChange={handleEndDateChange} name="to" className="shadow-sm pl-5 bg-red-300 border border-gray-200 text-gray_slate text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 h-[43px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select date" />
                             </div>
+
+                            {/* Clear Button */}
                             <div className='flex justify-center'>
-                                  <button onClick={clearFilters}  className='w-10 text-primary text-paragrqph18_regular hover:cursor-pointer'>clear</button>
-                          
+                                <button onClick={clearFilters} className='w-fit text-xs text-primary hover:cursor-pointer'>
+                                    clear
+                                </button>
                             </div>
                         </div>
                     </div>
                      <div className='mt-10'>
-                        <div className="relative h-[630px] overflow-y-auto no-scrollbar shadow-sm rounded-t-lg md:rounded-t-lg ">
+                        <div className="relative max-h-[630px] overflow-y-auto overflow-x-auto no-scrollbar shadow-sm rounded-t-lg md:rounded-t-lg ">
                         {currentItems?.length>0?(
-                            <table className="w-full text-left border border-blue-100 md:w-full rtl:text-right snap-y">
+                            <table className="w-full min-w-[720px] text-left border border-blue-100 rtl:text-right snap-y">
                             <thead className="text-gray-700 uppercase bg-blue-100 lg:text-paragraph14_medium rounded-t-btn dark:bg-gray-700 dark:text-gray-400">
                                 <tr>
                                 <th scope="col" className="px-6 py-4 text-center">ID</th>
@@ -254,7 +258,7 @@ function TaskClientWorkspace({ data }) {
                                 </tr>
                             </thead>
                             <tbody>
-                                
+
                                     {currentItems?.map((task, index) => (
                                         <tr onClick={() => handleNavigate(task?.taskId)} key={index} className="bg-white border-b border-blue-100 cursor-pointer md:text-paragraph14_regular dark:bg-gray-800">
                                             <td scope="row" className="px-6 py-4 text-center text-gray-900 whitespace-nowrap dark:text-white">
@@ -277,7 +281,7 @@ function TaskClientWorkspace({ data }) {
                                                     {task.taskStatus}
                                                 </div>
                                             </td>
-        
+
                                             <td scope="row" className="px-6 py-4 text-center text-gray-900 whitespace-nowrap dark:text-white">
                                             {formatDate(task.createdAt)}
                                             </td>
@@ -289,17 +293,17 @@ function TaskClientWorkspace({ data }) {
                                             </td>
                                         </tr>
                                         ))
-                               
+
                                }
                             </tbody>
                             </table>
-                        ):( 
+                        ):(
                             <EmptyState title="No tasks match" description="Try adjusting filters or check back later." />
                         )}
                         </div>
                      </div>
 
-                   
+
                 </div>
                 <div className='flex justify-end'>
                                 <div className="flex justify-center mt-4 space-x-2">
@@ -327,13 +331,10 @@ function TaskClientWorkspace({ data }) {
                             Next
                         </button>
                     </div>
-                    
+
                 </div>
             </div>
 
-
-
-          
         </main>
     );
 }

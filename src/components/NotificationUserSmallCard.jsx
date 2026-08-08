@@ -11,11 +11,9 @@ const fetcher = async (key) => {
   try {
     if (key.startsWith('user/')) {
       const userId = key.split('/')[1];
-      console.log(`Fetching user data for user ID: ${userId}`);
       return await GetuserbyId(userId);
     } else if (key.startsWith('mark-read/')) {
       const notificationId = key.split('/')[1];
-      console.log(`Marking notification as read for notification ID: ${notificationId}`);
       return await markNotificationAsReadAction(notificationId);
     }
   } catch (error) {

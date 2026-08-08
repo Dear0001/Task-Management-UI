@@ -5,13 +5,13 @@ function NotFound() {
   return (
    <main className='overflow-hidden h-screen'>
      <div className="w-full h-screen flex justify-center items-center relative overflow-hidden">
-      <div className='w-[500px] h-[400px] text-center'>
-        <h1 className='text-[128px] font-bold text-primary '>
+      <div className='w-[90vw] max-w-[500px] px-4 text-center z-10'>
+        <h1 className='text-[64px] sm:text-[96px] lg:text-[128px] font-bold text-primary '>
           404
         </h1>
         <h1 className='text-header text-black mt-[9px] mb-[33px]'>Opps! Page not found</h1>
         <p className='text-paragraph16_regular text-placeholder_color'>The page you were looking for doesn’t exist. You may have mistypes the address or the page may have moved. </p>
-        <div className='ml-[35%] mt-10'>
+        <div className='flex justify-center mt-10'>
           <div>
             <Link className='bg-red-700 ' href={"/newfeed"}>
               <div className='bg-primary w-[150px] py-[13px] px-[28px] rounded-[50px] text-white text-paragraph14_medium'>

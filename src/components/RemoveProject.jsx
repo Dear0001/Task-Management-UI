@@ -1,57 +1,71 @@
 "use client";
-import { daleteProjectAction, updateProjectByIdAction } from '@/action/myProjectAction';
-import { deleteProjectService, getProjectCardByIdService } from '@/service/project.service';
-import React, { useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
+import {
+  daleteProjectAction,
+  updateProjectByIdAction,
+} from "@/action/myProjectAction";
+import {
+  deleteProjectService,
+  getProjectCardByIdService,
+} from "@/service/project.service";
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import { isCompanyAdminRole, isProjectManagerRole } from "@/utils/roleUtils";
 
 function RemoveProject({ paramsCompany, members, projectId }) {
-  const projectManager = members.find((member) => isProjectManagerRole(member?.roleName));
+  const safeMembers = Array.isArray(members) ? members : [];
+  const projectManager = safeMembers.find((member) =>
+    isProjectManagerRole(member?.roleName),
+  );
   const [isChecked, setIsChecked] = useState(false);
-  const [selectedMemberId, setSelectedMemberId] = useState(`${projectManager?.userId}`);
-  const [searchQuery, setSearchQuery] = useState(`${projectManager?.firstName} ${projectManager?.lastName}`);
+  const [selectedMemberId, setSelectedMemberId] = useState(
+    `${projectManager?.userId}`,
+  );
+  const [searchQuery, setSearchQuery] = useState(
+    `${projectManager?.firstName} ${projectManager?.lastName}`,
+  );
   const [filteredMembers, setFilteredMembers] = useState([]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [projectName, setProjectName] = useState('');
-  const [description, setDescription] = useState('');
-  const [updateProject, setUpdateProject] = useState('');
+  const [projectName, setProjectName] = useState("");
+  const [description, setDescription] = useState("");
+  const [updateProject, setUpdateProject] = useState("");
   const [openRemove, setOpenRemove] = useState(true);
   const [create, setCreate] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [searchMember, setSearchMember] = useState('');
+  const [searchMember, setSearchMember] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [Loading, setLoading] = useState(false);
-
 
   const handleDropdownToggle = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
 
   useEffect(() => {
-    const projectManager = members.find((member) => isProjectManagerRole(member?.roleName));
+    const projectManager = safeMembers.find((member) =>
+      isProjectManagerRole(member?.roleName),
+    );
     setSearchMember(`${projectManager?.firstName} ${projectManager?.lastName}`);
-  }, [members]);
+  }, [safeMembers]);
 
   useEffect(() => {
-    const filtered = members?.filter((member) => {
-      const firstName = member.firstName ? member.firstName.toLowerCase() : '';
-      const lastName = member.lastName ? member.lastName.toLowerCase() : '';
+    const filtered = safeMembers.filter((member) => {
+      const firstName = member?.firstName ? member.firstName.toLowerCase() : "";
+      const lastName = member?.lastName ? member.lastName.toLowerCase() : "";
       return (
         (firstName.includes(searchQuery.toLowerCase()) ||
           lastName.includes(searchQuery.toLowerCase())) &&
-        !isCompanyAdminRole(member.roleName)
+        !isCompanyAdminRole(member?.roleName)
       );
     });
     setFilteredMembers(filtered);
-  }, [searchQuery, members]);
+  }, [searchQuery, safeMembers]);
 
   const handleCheckboxChange = (memberId, memberName) => {
     setIsChecked(!isChecked);
     setSearchMember(memberName);
     if (selectedMemberId === memberId) {
       setSelectedMemberId(null);
-      setSearchQuery('');
+      setSearchQuery("");
     } else {
       setSelectedMemberId(memberId);
       setSearchQuery(memberName);
@@ -60,12 +74,12 @@ function RemoveProject({ paramsCompany, members, projectId }) {
   };
 
   useEffect(() => {
-    console.log(`Checkbox is ${isChecked ? 'checked' : 'unchecked'}`);
+    console.log(`Checkbox is ${isChecked ? "checked" : "unchecked"}`);
   }, [isChecked]);
 
   const handleSearchChange = (event) => {
     if (isChecked) {
-      setSearchQuery('');
+      setSearchQuery("");
     } else {
       const { value } = event.target;
       setSearchQuery(value);
@@ -77,7 +91,12 @@ function RemoveProject({ paramsCompany, members, projectId }) {
     setDropdownOpen(true);
   };
 
-  const { register, handleSubmit, setValue, formState: { errors } } = useForm();
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors },
+  } = useForm();
 
   const onSubmit = async (data) => {
     setLoading(true);
@@ -91,44 +110,43 @@ function RemoveProject({ paramsCompany, members, projectId }) {
       const res = await updateProjectByIdAction(projectId, projectData);
       console.log("res:", res);
       if (res?.status === "OK") {
-        toast.success("The project was updated successfully!.",{
-          position:"top-center"
-        })
+        toast.success("The project was updated successfully!.", {
+          position: "top-center",
+        });
       }
       setCreate(false);
       setDropdownOpen(false);
       setIsOpen(false);
       setLoading(false);
-    }catch (error) {
-      toast.error("The project was't updated successfully!.",{
-        position:"top-center"
-      })
+    } catch (error) {
+      toast.error("The project was't updated successfully!.", {
+        position: "top-center",
+      });
       console.log(error);
     } finally {
-      setCreate(false)
+      setCreate(false);
     }
-
-
   };
 
   const validateNoLeadingTrailingSpaces = (value) => {
-    if (value.trim() === '') {
-      return 'Field cannot contain only spaces';
+    if (value.trim() === "") {
+      return "Field cannot contain only spaces";
     }
     return true;
   };
 
   const handleEditCardProject = async () => {
     const data = await getProjectCardByIdService(projectId);
-    console.log("project detail", data);
     setUpdateProject(data?.payload);
-    setValue('projectName', data?.payload?.projectName);
-    setValue('description', data?.payload?.description);
-    const projectManager = members?.find(member => member?.userId === data?.payload?.projectManagerId);
+    setValue("projectName", data?.payload?.projectName);
+    setValue("description", data?.payload?.description);
+    const projectManager = safeMembers.find(
+      (member) => member?.userId === data?.payload?.projectManagerId,
+    );
     if (projectManager) {
       setSearchQuery(`${projectManager.firstName} ${projectManager.lastName}`);
     } else {
-      setSearchQuery('');
+      setSearchQuery("");
     }
     document.getElementById(`editProject${projectId}`).showModal();
     setIsDropdownOpen(false);
@@ -138,26 +156,25 @@ function RemoveProject({ paramsCompany, members, projectId }) {
     document.getElementById(`cardAlert${projectId}`).showModal();
     setOpenRemove(!openRemove);
     setIsDropdownOpen(false);
-
   };
 
   const removeProject = async () => {
     try {
       const res = await daleteProjectAction(projectId);
-      console.log(res,"res");
+      console.log(res, "res");
       if (res?.code === 200) {
-        toast.success("The project was deleted successfully!.",{
-          position:"top-center",
-        })
-      } 
-    }catch(error){
-      toast.error("The project wasn't deleted successfully!.",{
-        position:"top-center"
-      })
-    }   
-  }
+        toast.success("The project was deleted successfully!.", {
+          position: "top-center",
+        });
+      }
+    } catch (error) {
+      toast.error("The project wasn't deleted successfully!.", {
+        position: "top-center",
+      });
+    }
+  };
   return (
-    <div>
+    <>
       <div
         tabIndex={0}
         role="button"
@@ -205,12 +222,24 @@ function RemoveProject({ paramsCompany, members, projectId }) {
           >
             <li>
               <div>
-                <button className="text-paragraph14_regular text-blue-600 rounded-md flex items-center justify-cente transition gap-2"
+                <button
+                  className="text-paragraph14_regular text-blue-600 rounded-md flex items-center justify-cente transition gap-2"
                   onClick={() => handleEditCardProject(setIsOpen(true))}
-
                 >
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12.4999 5.00007L14.9999 7.50007M10.8333 16.6667H17.4999M4.16659 13.3334L3.33325 16.6667L6.66659 15.8334L16.3216 6.17841C16.634 5.86586 16.8096 5.44201 16.8096 5.00007C16.8096 4.55813 16.634 4.13429 16.3216 3.82174L16.1783 3.67841C15.8657 3.36596 15.4419 3.19043 14.9999 3.19043C14.558 3.19043 14.1341 3.36596 13.8216 3.67841L4.16659 13.3334Z" stroke="#3D7EDF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12.4999 5.00007L14.9999 7.50007M10.8333 16.6667H17.4999M4.16659 13.3334L3.33325 16.6667L6.66659 15.8334L16.3216 6.17841C16.634 5.86586 16.8096 5.44201 16.8096 5.00007C16.8096 4.55813 16.634 4.13429 16.3216 3.82174L16.1783 3.67841C15.8657 3.36596 15.4419 3.19043 14.9999 3.19043C14.558 3.19043 14.1341 3.36596 13.8216 3.67841L4.16659 13.3334Z"
+                      stroke="#3D7EDF"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                   Edit Project
                 </button>
@@ -260,39 +289,53 @@ function RemoveProject({ paramsCompany, members, projectId }) {
             </li>
           </ul>
         )}
-
       </div>
       {isOpen && (
         <dialog id={`editProject${projectId}`} className="modal">
-          <form onClick={handleSubmit(onSubmit)} >
-            <div className='absolute bg-white w-[600px] h-[619px] bottom-40 shadow-around left-[35%] rounded-radius'>
-              <h1 className='text-primary font-bold text-sub_header_regular mt-10 pl-[49px]'>Edit Your Project</h1>
-              <div className='mt-8 pl-[49px] '>
-                <div className='mb-7'>
-                  <h1 className='font-bold pb-3 text-label_color'>Title <span className='text-red-500'>*</span></h1>
+          <form onClick={handleSubmit(onSubmit)}>
+            <div className="modal-box bg-white w-[92vw] max-w-[600px] max-h-[85vh] overflow-y-auto shadow-around rounded-radius">
+              <h1 className="text-primary font-bold text-sub_header_regular mt-4 sm:mt-10 pl-4 sm:pl-[49px]">
+                Edit Your Project
+              </h1>
+              <div className="mt-8 px-4 sm:pl-[49px] sm:pr-4">
+                <div className="mb-7">
+                  <h1 className="font-bold pb-3 text-label_color">
+                    Title <span className="text-red-500">*</span>
+                  </h1>
                   <input
                     type="text"
                     id="projectName"
                     name="projectName"
                     defaultValue={projectName}
-                    {...register('projectName', {
+                    {...register("projectName", {
                       required: "Project Name is required",
-                      validate: validateNoLeadingTrailingSpaces
+                      validate: validateNoLeadingTrailingSpaces,
                     })}
-                    className="text-paragraph16_regular text-label_color pl-[28px] border border-blue-200 w-[500px] h-[54px] rounded-radius" />
-                  {errors.projectName && <p className="text-red-600 text-sm">{errors.projectName.message}</p>}
+                    className="text-paragraph16_regular text-label_color pl-[28px] border border-blue-200 w-full h-[54px] rounded-radius"
+                  />
+                  {errors.projectName && (
+                    <p className="text-red-600 text-sm">
+                      {errors.projectName.message}
+                    </p>
+                  )}
                 </div>
                 <div className="relative ">
-                  <div className="text-paragraph16_regular pb-5 font-bold text-label_color">Project manager</div>
+                  <div className="text-paragraph16_regular pb-5 font-bold text-label_color">
+                    Project manager
+                  </div>
                   <input
                     type="text"
                     placeholder="Search project manager"
-                    className="pl-[49px] border border-primary text-label_color border-opacity-30 w-[500px] h-[54px] rounded-radius text-paragraph16_regular"
+                    className="pl-[49px] border border-primary text-label_color border-opacity-30 w-full h-[54px] rounded-radius text-paragraph16_regular"
                     onChange={handleSearchChange}
                     onFocus={handleSearchInputFocus}
                     value={searchMember}
                   />
-                  <img className="bottom-10 relative pl-[16px]" src="/assets/images/Search.svg" alt="Search Icon" />
+                  <img
+                    className="bottom-10 relative pl-[16px]"
+                    src="/assets/images/Search.svg"
+                    alt="Search Icon"
+                  />
                   <details className="dropdown" open={dropdownOpen}>
                     <summary className="m-1 btn hover:bg-white no-animation bg-white shadow-none border-none transform-none">
                       <img
@@ -302,17 +345,20 @@ function RemoveProject({ paramsCompany, members, projectId }) {
                       />
                     </summary>
                     {dropdownOpen && (
-                      <ul className=' top-[-20px] absolute'>
-                        <li className="relative flex left-0 flex-col py-3 px-4 shadow menu dropdown-content z-[1] bg-base-100 rounded-box w-[500px] top-[-25px] max-h-[150px] overflow-y-auto" style={{
-                          display: "block"
-                        }}>
+                      <ul className=" top-[-20px] absolute">
+                        <li
+                          className="relative flex left-0 flex-col py-3 px-4 shadow menu dropdown-content z-[1] bg-base-100 rounded-box w-full max-h-[150px] overflow-y-auto"
+                          style={{
+                            display: "block",
+                          }}
+                        >
                           {filteredMembers?.length > 0 ? (
                             filteredMembers?.map((member) => (
-
-                              <div key={member?.userId} className="border mx-2 rounded-radius border-secondary my-1 hover:bg-white">
-                                {
-                                  console.log(" member ", member?.userId)
-                                }
+                              <div
+                                key={member?.userId}
+                                className="border mx-2 rounded-radius border-secondary my-1 hover:bg-white"
+                              >
+                                {console.log(" member ", member?.userId)}
                                 <div className="flex items-center">
                                   <div className="inline-flex items-center">
                                     <label
@@ -323,9 +369,16 @@ function RemoveProject({ paramsCompany, members, projectId }) {
                                       <input
                                         type="checkbox"
                                         className="before:content[''] peer relative h-5 w-5 cursor-pointer appearance-none rounded-md border border-gray-500 transition-all before:absolute before:top-2/4 before:left-2/4 before:block before:h-12 before:w-12 before:-translate-y-2/4 before:-translate-x-2/4 before:rounded-full before:bg-blue-gray-500 before:opacity-0 before:transition-opacity"
-                                        checked={selectedMemberId === member.userId}
+                                        checked={
+                                          selectedMemberId === member.userId
+                                        }
                                         id={`checkbox-${member.userId}`}
-                                        onChange={() => handleCheckboxChange(member.userId, `${member.firstName} ${member.lastName}`)}
+                                        onChange={() =>
+                                          handleCheckboxChange(
+                                            member.userId,
+                                            `${member.firstName} ${member.lastName}`,
+                                          )
+                                        }
                                       />
                                       <div className="pointer-events-none absolute top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 text-white opacity-0">
                                         <svg
@@ -358,38 +411,53 @@ function RemoveProject({ paramsCompany, members, projectId }) {
                               </div>
                             ))
                           ) : (
-                            <li className="my-10 px-40 text-paragraph16_medium bold border-secondary ">No member</li>
+                            <li className="my-10 px-40 text-paragraph16_medium bold border-secondary ">
+                              No member
+                            </li>
                           )}
                         </li>
                       </ul>
                     )}
                   </details>
                 </div>
-                <div className='bottom-[60px] relative'>
-                  <h1 className='font-bold pb-3 text-label_color'>Description</h1>
+                <div className="bottom-[60px] relative">
+                  <h1 className="font-bold pb-3 text-label_color">
+                    Description
+                  </h1>
                   <textarea
                     id="description"
                     name="description"
                     defaultValue={description}
-                    {...register('description',
-                      {
-                        validate: validateNoLeadingTrailingSpaces
-                      }
+                    {...register("description", {
+                      validate: validateNoLeadingTrailingSpaces,
+                    })}
+                    rows="4"
+                    className=" text-justify px-2 resize-none block h-[150px] p-2 w-full text-paragraph16_regular pb-5 text-label_color rounded-lg border border-blue-200 dark:bg-blue-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 focus:outline-[1px] pt-4 pl-8"
+                    placeholder="Description"
+                  >
+                    {errors.description && (
+                      <p className="text-red-600 text-sm">
+                        {errors.description.message}
+                      </p>
                     )}
-                    rows="4" className=" text-justify px-2 resize-none block h-[150px] p-2 w-[500px] text-paragraph16_regular pb-5 text-label_color rounded-lg border border-blue-200 dark:bg-blue-700 dark:border-blue-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 focus:outline-[1px] pt-4 pl-8" placeholder="Description">
-                    {errors.description && <p className="text-red-600 text-sm">{errors.description.message}</p>}
                   </textarea>
                 </div>
 
-                <div>
-                  <div className="gap-3 mr-12 flex justify-end relative bottom-8" action="" method="dialog">
-                    <button className="  py-3 px-6 cursor-pointer rounded-lg text-paragraph14_medium font-medium border border-blue-300 bg-white text-gray-800"
+                <>
+                  <div
+                    className="gap-3 mr-12 flex justify-end relative bottom-8"
+                    action=""
+                    method="dialog"
+                  >
+                    <button
+                      className="  py-3 px-6 cursor-pointer rounded-lg text-paragraph14_medium font-medium border border-blue-300 bg-white text-gray-800"
                       onClick={() => setIsOpen(false)}
                     >
                       Cancel
                     </button>
-                    <button className=" py-3 px-6 rounded-lg cursor-pointer text-paragraph14_medium font-medium text-white bg-blue-500"
-                      type='submit'
+                    <button
+                      className=" py-3 px-6 rounded-lg cursor-pointer text-paragraph14_medium font-medium text-white bg-blue-500"
+                      type="submit"
                       disabled={create}
                     >
                       {Loading ? (
@@ -421,22 +489,19 @@ function RemoveProject({ paramsCompany, members, projectId }) {
                       )}
                     </button>
                   </div>
-                </div>
+                </>
               </div>
             </div>
           </form>
-
         </dialog>
       )}
-
-
       {/* Remove */}
       <dialog id={`cardAlert${projectId}`} className="modal">
-        <div className="absolute bg-white w-[440px] h-[270px] p-4 shadow-around top-60 rounded-2xl border left-[40%]">
+        <div className="modal-box bg-white w-[92vw] max-w-[440px] p-4 shadow-around rounded-2xl border">
           <div className="flex flex-col items-center pb-10">
             <img className="mt-2" src="/assets/crisis (1) 1.svg" />
             <h5 className="mt-6 mb-1 text-xl font-medium text-rose-600 text-red-600 dark:text-white">
-              Delete projec?
+              Delete project?
             </h5>
             <span className="text-sm text-gray-500 dark:text-gray-400">
               You’re going to delete this project.
@@ -455,9 +520,10 @@ function RemoveProject({ paramsCompany, members, projectId }) {
                   Cancel
                 </button>
                 <button
-                  // onClick={() => daleteProjectAction(projectId)} 
+                  // onClick={() => daleteProjectAction(projectId)}
                   onClick={removeProject}
-                  className=" py-3 px-6 rounded-lg text-paragraph14_medium cursor-pointer font-medium text-white bg-red-600">
+                  className=" py-3 px-6 rounded-lg text-paragraph14_medium cursor-pointer font-medium text-white bg-red-600"
+                >
                   Delete
                 </button>
               </form>
@@ -465,8 +531,7 @@ function RemoveProject({ paramsCompany, members, projectId }) {
           </div>
         </div>
       </dialog>
-    </div>
+    </>
   );
 }
 export default RemoveProject;
-

@@ -12,7 +12,6 @@ export default function ReportDetailComponentTask({ onClose, datareport, company
     feedback: "",
     rating: 0,
   });
-  console.log("iiii",companyId)
 
   const [toastVisible, setToastVisible] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
@@ -81,7 +80,6 @@ export default function ReportDetailComponentTask({ onClose, datareport, company
       companyId: companyId,
       userId: datareport?.userId?.userId,
     };
-    console.log("jjjjj",rateFeedbackData)
 
     try {
       const response = await createRateFeedback(rateFeedbackData);
@@ -109,8 +107,8 @@ export default function ReportDetailComponentTask({ onClose, datareport, company
   };
 
   return (
-    <main className="max-w-[700px] border rounded-md bg-white">
-      <div className="w-[600px] h-[870px] py-[25px] px-[25px] shadow-md no-scrollbar">
+    <main className="w-full max-w-[700px] border rounded-md bg-white">
+      <div className="w-full py-[25px] px-[25px] shadow-md no-scrollbar">
         {error && <div className="text-red-500 mb-2">{error}</div>}
         <div className="flex flex-row">
           <div className="ml-5">
@@ -133,7 +131,7 @@ export default function ReportDetailComponentTask({ onClose, datareport, company
           <div className="text-paragraph16_medium font-bold pb-3 text-label_color">
             Problem
           </div>
-          <div className="resize-none block w-[500px] h-[54px] rounded-radius border-2 bg-white border-primary border-opacity-30">
+          <div className="resize-none block w-full h-[54px] rounded-radius border-2 bg-white border-primary border-opacity-30">
             <p className="pl-3 py-3 text-paragraph16_regular">
               {datareport?.problem}
             </p>
@@ -142,7 +140,7 @@ export default function ReportDetailComponentTask({ onClose, datareport, company
             <h1 className="text-paragraph16_medium font-bold pb-3 text-label_color">
               Description
             </h1>
-            <div className="resize-none block h-[165px] w-[500px] rounded-radius border-2 bg-white border-primary border-opacity-30">
+            <div className="resize-none block h-[165px] w-full rounded-radius border-2 bg-white border-primary border-opacity-30">
               <p className="pl-3 pr-3 py-3 text-paragraph16_regular">
                 {datareport?.description}
               </p>
@@ -152,7 +150,7 @@ export default function ReportDetailComponentTask({ onClose, datareport, company
             <h1 className="text-paragraph16_medium font-bold pb-3 text-label_color">
               Location
             </h1>
-            <div className="flex items-center resize-none h-[54px] w-[500px] rounded-radius border-2 bg-white border-primary border-opacity-30">
+            <div className="flex items-center resize-none h-[54px] w-full rounded-radius border-2 bg-white border-primary border-opacity-30">
               <p className="pl-3 py-3 flex-grow overflow-auto no-scrollbar text-paragraph16_regular">
                 {truncateUrl(datareport?.location)}
               </p>
@@ -220,7 +218,7 @@ export default function ReportDetailComponentTask({ onClose, datareport, company
               rows="3"
               value={formData.feedback}
               onChange={handleChange}
-              className="resize-none block p-2.5 h-[140px] text-paragraph16_regular w-[500px] pb-5 rounded-lg border-2 border-primary border-opacity-30 focus:border-primary dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500"
+              className="resize-none block p-2.5 h-[140px] text-paragraph16_regular w-full pb-5 rounded-lg border-2 border-primary border-opacity-30 focus:border-primary dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500"
               placeholder="Provide additional feedback"
             ></textarea>
           </div>

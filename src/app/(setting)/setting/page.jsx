@@ -19,6 +19,7 @@ import {
 import ResetPasswordComponent from "@/components/ResetPasswordComponent";
 import Loading from "@/app/loading";
 import { useRouter } from "next/navigation";
+import PageContainer from "@/components/PageContainer";
 
 // import axios from 'axios';
 function page() {
@@ -201,22 +202,22 @@ function page() {
   };
   return (
     <main>
-      <div className="bg-white border 2xl:w-[1320px] 2xl:mx-36 2xl:my-24 overflow-hidden  2xl:h-[940px]">
+      <PageContainer>
         <div>
-          <div className="flex 2xl:mx-14 2xl:my-7">
+          <div className="flex items-center gap-2">
             <Image
               src={"../assets/icons/edit_company.svg"}
               width={30}
               height={30}
             ></Image>
-            <h1 className="2xl:text-sub_header_regular font-medium text-primary 2xl:my-2 2xl:mx-2">
+            <h1 className="text-paragraph18_regular 2xl:text-sub_header_regular font-medium text-primary">
               Setting
             </h1>
           </div>
           <div>
-            <div className="flex 2xl:mx-20">
+            <div className="flex gap-6 sm:gap-10 mt-4">
               <h1
-                className={`text-paragrqph18_regular ${
+                className={`cursor-pointer text-paragraph16_regular sm:text-paragrqph18_regular ${
                   toggleState === 1 ? "text-primary" : "text-gray_slate"
                 }`}
                 onClick={() => toggleTab(1)}
@@ -224,7 +225,7 @@ function page() {
                 Profile
               </h1>
               <p
-                className={`text-paragrqph18_regular  2xl:mx-10 ${
+                className={`cursor-pointer text-paragraph16_regular sm:text-paragrqph18_regular ${
                   toggleState === 2 ? `text-primary` : `text-gray_slate`
                 }`}
                 onClick={() => toggleTab(2)}
@@ -234,10 +235,10 @@ function page() {
             </div>
             <hr className="border my-3 border-primary border-opacity-35" />
             {toggleState === 1 && (
-              <div className="flex 2xl:mx-[250px] 2xl:my-[50px]">
-                <div className="">
-                  <div>
-                    <h1 className=" text-primary 2xl:mx-4 2xl:my-7 2xl:text-sub_header_regular font-medium  ">
+              <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 my-6 lg:my-10">
+                <div className="w-full lg:w-1/2">
+                  <div className="relative w-fit">
+                    <h1 className="text-primary my-4 text-paragraph18_regular sm:text-sub_header_regular font-medium">
                       My Profile
                     </h1>
                     <label
@@ -245,7 +246,7 @@ function page() {
                       className="w-[140px] block rounded-full"
                     >
                       <img
-                        className="relative 2xl:w-[140px] 2xl:h-[142px] rounded-full border-base-200 border-2"
+                        className="relative w-[140px] h-[142px] rounded-full border-base-200 border-2"
                         src={
                           uploadProfileImage == null
                             ? userDetail?.payload?.gender === "male"
@@ -265,16 +266,16 @@ function page() {
                         onChange={handleImageChange}
                       />
                     </label>
+                    <div className="w-[23px] h-[23px] bg-secondary rounded-full absolute right-2 bottom-1 flex items-center justify-center">
+                      <img
+                        className="w-[10px] h-[10px]"
+                        src="./assets/images/Vector.svg"
+                        alt="Venctor"
+                      />
+                    </div>
                   </div>
-                  <div className="w-[23px] h-[23px]  bg-secondary 2xl:mx-[105px] 2xl:my-[-30px] rounded-full absolute ">
-                    <img
-                      className="lg:left-[5.6px] 2xl:top-[5.6px] relative"
-                      src="./assets/images/Vector.svg"
-                      alt="Venctor"
-                    />
-                  </div>
-                  <div className="2xl:my-[80px]">
-                    <div className="flex justify-between 2xl:right-[160px] relative">
+                  <div className="mt-10">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                       <h1 className="text-sub_header_regular font-medium text-primary">
                         Work Experience
                       </h1>
@@ -282,7 +283,7 @@ function page() {
                         <WorkEperience props={experienceData} />
                       </div>
                     </div>
-                    <div className="carousel w-full bg-white border-black border border-opacity-5 2xl:w-[520px] 2xl:h-[200px] 2xl:right-[160px] 2xl:my-5 rounded-radius relative">
+                    <div className="carousel w-full bg-white border-black border border-opacity-5 max-w-[520px] min-h-[200px] my-5 rounded-radius relative">
                       {experienceData?.length > 0 ? (
                         experienceData?.map((data, index) => (
                           <div
@@ -291,13 +292,13 @@ function page() {
                             className="carousel-item w-full"
                             data-carousel-item
                           >
-                            <div className="2xl:mx-10 flex justify-between 2xl:my-5">
+                            <div className="mx-4 sm:mx-6 flex justify-between gap-3 my-3">
                               <div>
                                 <h1 className="font-bold">
                                   {data.Academicyear}
                                 </h1>
                                 <p>
-                                  <span className="font-medium 2xl:text-paragraph16_regular text-primary">
+                                  <span className="font-medium text-paragraph16_regular text-primary">
                                     {data.Position}
                                   </span>
                                   <span className="text-gray_slate">
@@ -308,14 +309,14 @@ function page() {
                                     {data.Company}
                                   </span>
                                 </p>
-                                <p className="2xl:w-[370px] 2xl:my-3 ">
+                                <p className="max-w-[370px] my-3 ">
                                   {data.Description}
                                 </p>
                               </div>
 
                               {/* <Menu2 confirmDeleteHistoryData={confirmDeleteHistoryData}/> */}
                               <div>
-                                <div className="dropdown dropdown-bottom dropdown-left 2xl:my-[-20px] left-5 2xl:mx-10 relative">
+                                <div className="dropdown dropdown-bottom dropdown-left relative">
                                   <div
                                     tabIndex={0}
                                     role="button"
@@ -432,84 +433,84 @@ function page() {
                           </div>
                         ))
                       ) : (
-                        <div className="flex items-center justify-between ml-44 text-paragraph16_regular text-gray-400">
+                        <div className="flex items-center justify-center text-paragraph16_regular text-gray-400 py-6">
                           <h1>No data experience</h1>
                         </div>
                       )}
                     </div>
                   </div>
                 </div>
-                <div>
-                  <h1 className="2xl:text-sub_header_regular font-medium text-primary ">
+                <div className="w-full lg:w-1/2">
+                  <h1 className="text-paragraph18_regular sm:text-sub_header_regular font-medium text-primary ">
                     Personal Information
                   </h1>
-                  <p className="text-gray_slate 2xl:my-2">
+                  <p className="text-gray_slate my-2">
                     Update your information below
                   </p>
-                  <div className="2xl:my-4">
-                    <h1 className="2xl:my-2 font-medium">First Name</h1>
+                  <div className="my-4">
+                    <h1 className="my-2 font-medium">First Name</h1>
                     <input
                       type="First name"
                       value={formData.firstName}
                       name="firstName"
                       onChange={handleInputChange}
-                      className=" text-paragraph16_regular pl-[28px] focus:outline-borderInput border border-primary border-opacity-30 focus:outline-[-1px] w-[370px] h-[54px] rounded-radius " 
+                      className=" text-paragraph16_regular pl-[28px] focus:outline-borderInput border border-primary border-opacity-30 focus:outline-[-1px] w-full max-w-[370px] h-[54px] rounded-radius "
                     />
                      {errors.firstName && (
                       <p className="text-red-500 text-paragraph14_regular">{errors.firstName}</p>
                     )}
                   </div>
-                  <div className="2xl:my-4">
-                    <h1 className="2xl:my-2 font-medium">Last Name</h1>
+                  <div className="my-4">
+                    <h1 className="my-2 font-medium">Last Name</h1>
                     <input
                       type="last name"
                       name="lastName"
                       value={formData.lastName}
                       onChange={handleInputChange}
-                      className=" text-paragraph16_regular pl-[28px] focus:outline-borderInput border border-primary border-opacity-30 focus:outline-[-1px] w-[370px] h-[54px] rounded-radius"
+                      className=" text-paragraph16_regular pl-[28px] focus:outline-borderInput border border-primary border-opacity-30 focus:outline-[-1px] w-full max-w-[370px] h-[54px] rounded-radius"
                     />
                     {errors.lastName && (
                       <p className="text-red-500 text-paragraph14_regular">{errors.lastName}</p>
                     )}
                   </div>
                   {formData?.bio?.length > 0 ? (
-                    <div className="2xl:my-4">
-                      <h1 className="2xl:my-2 font-medium">bio</h1>
+                    <div className="my-4">
+                      <h1 className="my-2 font-medium">bio</h1>
                       <input
                         type="bio"
                         value={formData.bio}
                         name="bio"
                         onChange={handleInputChange}
-                        className=" text-paragraph16_regular pl-[28px] focus:outline-borderInput border border-primary border-opacity-30 focus:outline-[-1px] w-[370px] h-[54px] rounded-radius"
+                        className=" text-paragraph16_regular pl-[28px] focus:outline-borderInput border border-primary border-opacity-30 focus:outline-[-1px] w-full max-w-[370px] h-[54px] rounded-radius"
                       />
-                     
+
                     </div>
                   ) : (
-                    <div className="2xl:my-4">
-                      <h1 className="2xl:my-2 font-medium">bio</h1>
+                    <div className="my-4">
+                      <h1 className="my-2 font-medium">bio</h1>
                       <input
                         type="bio"
                         placeholder="No bio yet."
                         name="bio"
                         onChange={handleInputChange}
-                        className=" text-paragraph16_regular pl-[28px] focus:outline-borderInput border border-primary border-opacity-30 focus:outline-[-1px] w-[370px] h-[54px] rounded-radius"
+                        className=" text-paragraph16_regular pl-[28px] focus:outline-borderInput border border-primary border-opacity-30 focus:outline-[-1px] w-full max-w-[370px] h-[54px] rounded-radius"
                       />
                     </div>
                   )}
 
-                  <div className="2xl:my-4">
-                    <h1 className="2xl:my-2 font-medium">Email</h1>
+                  <div className="my-4">
+                    <h1 className="my-2 font-medium">Email</h1>
                     <input
                       disabled
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      className=" text-paragraph16_regular pl-[28px] border border-primary border-opacity-30 focus:outline-[-1px] w-[370px] h-[54px] rounded-radius"
+                      className=" text-paragraph16_regular pl-[28px] border border-primary border-opacity-30 focus:outline-[-1px] w-full max-w-[370px] h-[54px] rounded-radius"
                     />
                   </div>
-                  <div className="2xl:my-4">
-                    <h1 className="2xl:my-2 font-medium">Gender</h1>
+                  <div className="my-4">
+                    <h1 className="my-2 font-medium">Gender</h1>
                     {/* <input
                       disabled
                       type="gender"
@@ -539,47 +540,48 @@ function page() {
                         </ul>
                       </div>
                     </div> */}
-                    <input
-                      disabled
-                      type="text"
-                      name="gender"
-                      value={formData.gender}
-                      className="focus:outline-borderInput text-paragraph16_regular pl-[28px] border border-primary border-opacity-30 focus:outline-[-1px] w-[370px] h-[54px] rounded-radius bg-white"
-                    />
-
-                    <div className="2xl:mx-[330px] bottom-9 relative cursor-pointer">
-                      <MdArrowDropDown onClick={() => closeGender()} />
-                      <div className="right-[-25px] top-9 absolute dropdown dropdown-end">
-                        <ul
-                          tabIndex={0}
-                          className={`${
-                            openGender ? "" : "hidden"
-                          } z-[1] menu p-2 shadow bg-base-100 rounded-box w-52`}
-                        >
-                          {gender.map((item, key) => (
-                            <li
-                              key={key}
-                              onClick={() => handleGenderChange(item.name)}
-                            >
-                              <a>{item.name}</a>
-                            </li>
-                          ))}
-                        </ul>
+                    <div className="relative w-full max-w-[370px]">
+                      <input
+                        disabled
+                        type="text"
+                        name="gender"
+                        value={formData.gender}
+                        className="focus:outline-borderInput text-paragraph16_regular pl-[28px] pr-10 border border-primary border-opacity-30 focus:outline-[-1px] w-full h-[54px] rounded-radius bg-white"
+                      />
+                      <div className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer">
+                        <MdArrowDropDown onClick={() => closeGender()} />
+                        <div className="absolute right-0 top-6 dropdown dropdown-end">
+                          <ul
+                            tabIndex={0}
+                            className={`${
+                              openGender ? "" : "hidden"
+                            } z-[1] menu p-2 shadow bg-base-100 rounded-box w-52`}
+                          >
+                            {gender.map((item, key) => (
+                              <li
+                                key={key}
+                                onClick={() => handleGenderChange(item.name)}
+                              >
+                                <a>{item.name}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                     </div>
                   </div>
-                  <div className="2xl:my-[-20px]">
-                    <h1 className="2xl:my-2 font-medium">Date</h1>
+                  <div className="my-4">
+                    <h1 className="my-2 font-medium">Date</h1>
                     <input
                       type="date"
                       value={dob}
                       onChange={handleDobChange}
                       id="dob"
                       name="dob"
-                      className="text-gray_slate text-paragraph16_regular pl-[28px] border border-primary border-opacity-30 w-[370px] h-[54px] rounded-radius"
+                      className="text-gray_slate text-paragraph16_regular pl-[28px] border border-primary border-opacity-30 w-full max-w-[370px] h-[54px] rounded-radius"
                     /> {errors.dob && (<p className="text-red-500 text-paragraph14_regular">{errors.dob}</p>)}
                   </div>
-                  <div className="flex 2xl:mx-[150px] gap-2 2xl:my-10 max-w-[600px]">
+                  <div className="flex gap-2 my-6 max-w-[600px]">
                     <label
                       htmlFor="edit_company"
                       className="bg-white cursor-pointer text-paragraph14_medium text-gray_slate font-bold py-3 px-4 border-2  rounded-radius"
@@ -605,7 +607,7 @@ function page() {
             )}
           </div>
         </div>
-      </div>
+      </PageContainer>
     </main>
   );
 }

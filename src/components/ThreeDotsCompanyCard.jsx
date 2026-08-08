@@ -147,7 +147,7 @@ const ThreeDotsCompanyCard = ({ companyId }) => {
 
   const handleDeteleCompany = async () =>{
     const res = await deleteCompanyAction(companyId);
-    console.log(res);
+
     if(res?.status === "OK"){
       toast.success("The comapny was deleted successfully!.");
     }else if(error){
@@ -277,8 +277,8 @@ const ThreeDotsCompanyCard = ({ companyId }) => {
           <input type='checkbox' id={`edit_company${companyId}`} className='modal-toggle' />
 
           <div className='modal' role='dialog'>
-            <div className='modal-box max-w-[600px]  p-0  bg-white shadow-around rounded-radius no-scrollbar'>
-              <div className='w-[600px] py-[45px] px-[48px]'>
+            <div className='modal-box w-[92vw] max-w-[600px] max-h-[85vh] p-0 bg-white shadow-around rounded-radius overflow-y-auto'>
+              <div className='w-full py-[45px] px-6 sm:px-[48px]'>
                 <form onSubmit={handleSubmit(onSubmit)}
                 //  onSubmit={onSubmit} 
                 >
@@ -470,7 +470,7 @@ const ThreeDotsCompanyCard = ({ companyId }) => {
 
       <div>
         <dialog id={`company-id${companyId}`} className="modal">
-          <div className="absolute bg-white w-[440px] h-[270px] p-4 shadow-around top-80 rounded-2xl border left-[40%]">
+          <div className="modal-box bg-white w-[92vw] max-w-[440px] p-4 shadow-around rounded-2xl border">
             <div className="flex flex-col items-center pb-10">
               <img className="mt-2" src="/assets/crisis (1) 1.svg" />
               <h5 className="mt-6 mb-1 text-xl font-medium text-rose-600 text-red-600 dark:text-white">

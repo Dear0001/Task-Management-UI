@@ -14,7 +14,7 @@ const BannerDetailTask = ({taskDetail,user}) => {
       const formattedDueDate = formatDate(taskDetail?.dueDate);
 
     return (
-        <div className="flex flex-col pt-8 max-w-[914px] max-h-[227px] relative">
+        <div className="flex flex-col pt-8 max-w-[914px] relative">
             <div
                 className="flex gap-5 justify-between items-center px-8 py-0.5 mt-8 w-full rounded-3xl border border-solid bg-neutral-50 border-stone-300 max-md:flex-wrap max-md:px-5 max-md:max-w-full">
                 <div className="flex flex-col self-stretch my-auto ">

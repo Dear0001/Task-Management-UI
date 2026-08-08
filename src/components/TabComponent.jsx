@@ -7,7 +7,6 @@ const TabComponent = ({ dataa ,allPost}) => {
     const [toggleState, setToggleState] = useState("post");
     const [selectedFilter, setSelectedFilter] = useState('All');
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-    console.log("lksjfsfew",allPost)
 
     const toggleTab = (index) => {
         setToggleState(index);
@@ -42,7 +41,7 @@ const TabComponent = ({ dataa ,allPost}) => {
     return (
         <div>
             <div>
-                <div className='w-full grid grid-cols-3 mx-48 text-paragraph16_medium'>
+                <div className='w-full grid grid-cols-3 mx-4 sm:mx-12 md:mx-24 lg:mx-32 xl:mx-48 text-paragraph16_medium'>
                     <div
                         className={`w-full py-[13px] text-center cursor-pointer hover:bg-gray-100 ${toggleState === "post" ? "text-primary active " : "text-black"}`}
                         onClick={() => toggleTab("post")}
@@ -58,21 +57,20 @@ const TabComponent = ({ dataa ,allPost}) => {
                 </div>
             </div>
             {toggleState === "post" && (
-                <div className='px-[266px]'>
+                <div className='px-4 sm:px-8 md:px-16 lg:px-32 xl:px-[266px]'>
                    {allPost?.length > 0 ? ( <div className="h-[600px] rounded-xl">
                         <div className="overflow-y-auto no-scrollbar pb-10 h-[600px]">
                             <div className="mt-2">
                                 {allPost?.map((dataa)=>(
                                     <CardRecruitmentPost prop={dataa} />
-                                    // console.log("PostDataaa",dataa)
                                 ))}
                             </div>
                         </div>
-                    </div>) : (<div  className='mt-[240px]'><p className='text-center text-gray-400'>This company hasn't shared any posts yet.</p></div>)}
+                    </div>) : (<div  className='mt-16 sm:mt-24 lg:mt-[240px]'><p className='text-center text-gray-400'>This company hasn't shared any posts yet.</p></div>)}
                 </div>
             )}
             {toggleState === "feedback" && (
-                <div className='px-[256px]'>
+                <div className='px-4 sm:px-8 md:px-16 lg:px-32 xl:px-[256px]'>
                     {dataa.length > 0 ? (<div className=''>
                         <div className="dropdown">
                             <div
@@ -109,7 +107,7 @@ const TabComponent = ({ dataa ,allPost}) => {
                                     </div>
                                 ))}
                             </div>
-                        </div>): (<div className='mt-[240px]' ><p className='text-center text-gray-400'>No reviews or ratings are available for this company at this time.</p> </div>)}
+                        </div>): (<div className='mt-16 sm:mt-24 lg:mt-[240px]' ><p className='text-center text-gray-400'>No reviews or ratings are available for this company at this time.</p> </div>)}
                     </div>
                 </div>
             )}

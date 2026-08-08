@@ -55,15 +55,12 @@ export const updateUserExperienceService = async (newUserInfo) => {
   const userExperience = {
     experience: newUserInfo
   }
-  console.log("exper data",userExperience)
   const res = await fetch(`${baseURL}users/insertUserExperience`, {
     method: "PUT",
     headers: header,
     body: JSON.stringify(userExperience),
   });
-  console.log("res in exper",res)
   const data = await res.json();
-  console.log("data update user Experince", data);
   return data;
 };
 
@@ -83,9 +80,8 @@ export const updateProfileImageService = async (file) => {
       body: file
     }
   );
-  console.log("data update user profile", res);
   const data = await res?.json();
-  console.log("data ",data)
+
   return data;
 };
 
@@ -94,23 +90,18 @@ export const updateUserPasswordService = async (newPassword) => {
   const header = await getToken();
   const session = await getServerSession(authOptions);
   const email = session?.user?.payload?.email;
-  console.log("newPassword",newPassword);
-  console.log("email",email);
 
   const updatePasswordData = {
     currentPassword: newPassword.currentPassword,
     password: newPassword.password,
     confirmPassword: newPassword.confirmPassword
   }
-  console.log("new data password ",updatePasswordData)
   const res = await fetch(`${baseURL}auths/reset?email=${email}`, {
     method: "PUT",
     headers: header,
     body: JSON.stringify(updatePasswordData),
   });
-  console.log("res in service",res)
   const data = await res.json();
-  console.log("data update user Password", data);
   return data;
 }
 

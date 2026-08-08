@@ -27,22 +27,25 @@ const Newfeed = async () => {
   const latest = Array.isArray(latesPost?.payload) ? latesPost.payload : [];
 
   return (
-    <main>
-      <div className="mr-0 flex flex-col justify-between xl:mr-[98px] xl:flex-row">
-        <div className="w-full px-4 pl-4 sm:pl-8 sm:pr-6 xl:w-[67%] xl:px-[150px]">
-          <PostTapComponent
-            Allpost={allPostData}
-            dataRecruit={recruitData}
-            dataPhase={phaseData}
-            users={user}
-          />
-        </div>
-        <aside className="hidden w-0 shrink-0 xl:block xl:w-[33%]">
-          <div className="fixed mt-[30px] max-h-[calc(100vh-2rem)] overflow-y-auto pr-2">
-            <div className="mt-[13px] rounded-[10px] border-black bg-white px-[30px] py-[25px] shadow-md">
-              <h2 className="border-b-2 border-primary pb-5 text-sub_header_medium text-primary">
-                Top Company
-              </h2>
+    <main className="h-[calc(100vh-4rem)] min-h-screen bg-slate-50 px-4 py-4 sm:px-6 lg:px-10 xl:px-14">
+      <div className="mx-auto grid h-full w-full max-w-[1280px] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)]">
+        <section className="flex min-h-0 flex-col gap-6 overflow-hidden">
+          <div className="flex-1 min-h-0 overflow-hidden rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm xl:max-w-[1180px]">
+            <div className="h-full min-h-0 overflow-auto pr-0">
+              <PostTapComponent
+                Allpost={allPostData}
+                dataRecruit={recruitData}
+                dataPhase={phaseData}
+                users={user}
+              />
+            </div>
+          </div>
+        </section>
+
+        <aside className="hidden h-full lg:flex lg:flex-col lg:items-end lg:gap-6">
+          <div className="sticky top-24 w-full max-w-[420px] rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-semibold text-slate-900">Top company</h2>
+            <div className="mt-5 space-y-3">
               {companies.length === 0 ? (
                 <EmptyState
                   compact
@@ -51,16 +54,15 @@ const Newfeed = async () => {
                 />
               ) : (
                 companies.map((companyData) => (
-                  <div key={companyData.companyId} className="py-1">
-                    <TopCompanySmallCard dataProp={companyData} />
-                  </div>
+                  <TopCompanySmallCard key={companyData.companyId} dataProp={companyData} />
                 ))
               )}
             </div>
-            <div className="mt-[13px] rounded-[10px] bg-white px-[30px] py-[25px] shadow-md">
-              <h2 className="border-b-2 border-primary pb-5 text-sub_header_medium text-primary">
-                Recruitment post
-              </h2>
+          </div>
+
+          <div className="sticky top-[calc(6rem+18rem)] w-full max-w-[420px] rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-semibold text-slate-900">Recruitment posts</h2>
+            <div className="mt-5 space-y-3">
               {latest.length === 0 ? (
                 <EmptyState
                   compact
@@ -69,9 +71,7 @@ const Newfeed = async () => {
                 />
               ) : (
                 latest.map((data) => (
-                  <div key={data.postRecruitmentId} className="py-1">
-                    <TopRecruitmentSmallCard dataProp={data} />
-                  </div>
+                  <TopRecruitmentSmallCard key={data.postRecruitmentId} dataProp={data} />
                 ))
               )}
             </div>

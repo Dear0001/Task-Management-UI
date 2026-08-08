@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import ReportDetailComponent from "./ReportDetailComponent";
+import ActionButton from './ActionButton';
 import Image from "next/image";
 
 function ReportDetailsPopup({ data}) {
@@ -43,11 +44,11 @@ function ReportDetailsPopup({ data}) {
             <div className="fixed inset-0 flex items-center justify-center z-50">
               <div className="fixed inset-0 bg-black opacity-50" onClick={handleCloseModal}></div>
               <div className="bg-white rounded-md z-10 w-[90vw] max-w-[600px] max-h-[85vh] overflow-y-auto mx-auto my-auto relative">
-                <button onClick={handleCloseModal} className="absolute top-0 right-0 m-2 text-gray-500">
-                  <div className="float-end pt-[15px] pr-[15px] opacity-50 hover:opacity-100">
+                <div className="absolute top-0 right-0 m-2 text-gray-500">
+                  <ActionButton variant="ghost" onClick={handleCloseModal} className="!w-[40px] !h-[40px] p-0">
                     <img src="/assets/cancel button.svg" alt="Close" />
-                  </div>
-                </button>
+                  </ActionButton>
+                </div>
                 <ReportDetailComponent onClose={handleCloseModal} datareport={data} />
               </div>
             </div>

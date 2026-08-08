@@ -1,7 +1,8 @@
 "use client";
-import { mediaUrl } from "@/utils/mediaUrl";
-import React, { useEffect, useRef, useState } from "react";
+
+import React, { useEffect, useRef, useState, useMemo } from "react";
 import Image from "next/image";
+import { mediaUrl } from "@/utils/mediaUrl";
 import CardAlert from "@/components/CardAlert";
 import CardAlertStatus from "@/components/CardAlertStatus";
 import CreateNewPhase from "@/components/CreateNewPhase";
@@ -10,378 +11,350 @@ import TableReport from "@/components/TableReport";
 import MemberCard from "@/components/MemberCard";
 import EditPhase from "@/components/EditPhase";
 import TaskSection from "./AllTaskInPhaseComponent";
-import CreateTask from "@/components/CreateTask";
+import CalendarComponent from "@/components/CalendarCompont";
 import { getPhaseMembersByPhaseId } from "@/service/project_detail.service";
 import { getAllMembersInCompany } from "@/service/CompanyService";
 
-const PhaseClientComponent = ({ allproject, id, projectParam ,getCompany, canManageProjectManager = false }) => {
-  const companyId = projectParam.companyId;
-  console.log("company Id",companyId)
-  console.log("c  allproject", allproject?.payload);
-  const [statusAlert, setStatusAlert] = useState(
-    allproject?.payload ? allproject.payload[0]?.isPrivate : undefined
-  );
-  const [status, setStatus] = useState(
-    allproject?.payload ? allproject.payload[0]?.phaseId : undefined
-  );
-  const [link, setLink] = useState(
-    allproject?.payload ? allproject.payload[0]?.link : undefined
-  );
+const PhaseClientComponent = ({
+  allproject,
+  id,
+  projectParam,
+  getCompany,
+  canManageProjectManager = false,
+  onTasksLoaded,
+  showPhaseCalendar = true,
+}) => {
+  const companyId = projectParam?.companyId;
+  const projectPayload = allproject?.payload || [];
 
+  // Active Phase State
+  const [status, setStatus] = useState(projectPayload[0]?.phaseId);
+  const [statusAlert, setStatusAlert] = useState(projectPayload[0]?.isPrivate);
+  const [link, setLink] = useState(projectPayload[0]?.link);
+
+  // Tab & Collapse State
   const [tapButton, setTapButton] = useState("detail");
   const [isExpanded, setIsExpanded] = useState(false);
-  const [member, setMember] = useState([]);
-  const [companyMember, memberInCompany] = useState([]);
-  let phase = "phase";
 
-  console.log("status ====", statusAlert);
-  console.log("yoyo",companyId)
-  useEffect(() => {
-    const fetchMember = async () => {
-      try {
-        const getAllMemberInCompany = await getAllMembersInCompany(companyId);
-        console.log('memberincompany',getAllMemberInCompany);
-        memberInCompany(getAllMemberInCompany?.payload);
-        if (!status) return;
-        const result = await getPhaseMembersByPhaseId(status);
-        console.log(" PhaseIiii", result);
-        setMember(result?.payload);
-      } catch (error) {
-        console.error("Failed to fetch tasks:", error);
-      }
-    };
-    fetchMember();
-  }, [status, companyId]);
+  // Members Data
+  const [members, setMembers] = useState([]);
+  const [companyMembers, setCompanyMembers] = useState([]);
+  const [phaseTasks, setPhaseTasks] = useState([]);
 
-  const handleToggle = () => {
-    setIsExpanded(!isExpanded);
-  };
-
-  const handleTapButton = (TapinPhase) => {
-    setTapButton(TapinPhase);
-  };
-
-  const handleClickPhase = (phaseId, link, index) => {
-    setStatusAlert(allproject?.payload[index]?.isPrivate);
-    setStatus(phaseId);
-    setLink(link);
-  };
   const containerRef = useRef(null);
 
-  const handleScrollLeft = () => {
-    containerRef.current.scrollBy({ left: -120, behavior: "smooth" });
+  // Find currently selected phase
+  const currentPhase = useMemo(
+    () => projectPayload.find((p) => p.phaseId === status),
+    [projectPayload, status],
+  );
+
+  useEffect(() => {
+    const fetchMemberData = async () => {
+      try {
+        const companyMembersRes = await getAllMembersInCompany(companyId);
+        setCompanyMembers(companyMembersRes?.payload || []);
+
+        if (status) {
+          const phaseMembersRes = await getPhaseMembersByPhaseId(status);
+          setMembers(phaseMembersRes?.payload || []);
+        }
+      } catch (error) {
+        console.error("Failed to fetch members:", error);
+      }
+    };
+
+    fetchMemberData();
+  }, [status, companyId]);
+
+  const handleScroll = (offset) => {
+    containerRef.current?.scrollBy({ left: offset, behavior: "smooth" });
   };
 
-  const handleScrollRight = () => {
-    containerRef.current.scrollBy({ left: 120, behavior: "smooth" });
+  const handleClickPhase = (phaseId, phaseLink, index) => {
+    setStatus(phaseId);
+    setLink(phaseLink);
+    setStatusAlert(projectPayload[index]?.isPrivate);
   };
-
-  function getDataFromChild(chilData) {
-    setStatusAlert(chilData);
-  }
-  const data = allproject?.payload;
 
   return (
-    <div>
-      <div>
-        <div className="flex">
-          {canManageProjectManager ? (
-            <CreateNewPhase id={id} companyMember={companyMember} getCompany={getCompany} />
-          ) : null}
+    <div className="space-y-8">
+      {/* Top Phase Navigation & Actions Bar */}
+      <div className="flex items-center justify-between gap-2 w-full">
+        {/* Left Side: Create + Scroll Left + Phase List + Scroll Right */}
+        <div className="flex items-center gap-2 min-w-0">
+          {canManageProjectManager && (
+            <CreateNewPhase
+              id={id}
+              companyMember={companyMembers}
+              getCompany={getCompany}
+            />
+          )}
+
+          {/* Scroll Left */}
           <button
-            className="p-2 hover:bg-blue-200 shadow-around bg-secondary rounded-full w-11 h-9 flex items-center justify-center text-primary mx-2"
-            onClick={handleScrollLeft}
+            type="button"
+            onClick={() => handleScroll(-120)}
+            className="flex h-9 w-11 shrink-0 items-center justify-center rounded-full bg-secondary p-2 text-primary shadow-around transition hover:bg-blue-200"
           >
             <svg
-              width="9"
+              width="14"
               height="14"
               viewBox="0 0 9 14"
               fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+              className="stroke-primary"
             >
-              <path
-                d="M8.16537 13L2.15234 7L8.16537 1"
-                stroke="#3D7EDF"
-                strokeWidth="2"
-              />
-            </svg>
-            <svg
-              width="9"
-              height="14"
-              viewBox="0 0 9 14"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M8.16537 13L2.15234 7L8.16537 1"
-                stroke="#3D7EDF"
-                strokeWidth="2"
-              />
+              <path d="M8.165 13L2.152 7L8.165 1" strokeWidth="2" />
             </svg>
           </button>
+
+          {/* Phase Tabs List */}
           <div
             ref={containerRef}
-            className="w-full flex items-center space-x-5 overflow-y-hidden overflow-x-scroll no-scrollbar px-2"
+            className="no-scrollbar flex items-center gap-2 overflow-x-auto whitespace-nowrap min-w-0"
           >
-            {allproject?.payload?.map((projectData, index) => (
-              <button
-                key={projectData.phaseId}
-                onClick={() =>
-                  handleClickPhase(projectData?.phaseId, projectData?.link, index)
-                }
-                className={`btn ${
-                  status === projectData.phaseId
-                    ? "bg-primary hover:bg-blue-700 text-white"
-                    : "bg-secondary hover:bg-blue-200 text-black"
-                } shadow-around rounded-full btn-sm h-[34px]`}
-              >
-                {status === projectData.phaseId && (
-                  <img
-                    src="../../../../assets/icons/onclick_phase.svg"
-                    width={15}
-                    height={15}
-                    alt=""
-                  />
-                )}
-                {projectData.phaseName}
-              </button>
-            ))}
+            {projectPayload.map((projectData, index) => {
+              const isActive = status === projectData.phaseId;
+              return (
+                <button
+                  key={projectData.phaseId}
+                  type="button"
+                  onClick={() =>
+                    handleClickPhase(
+                      projectData?.phaseId,
+                      projectData?.link,
+                      index,
+                    )
+                  }
+                  className={`btn btn-sm flex h-[34px] shrink-0 items-center gap-1.5 rounded-full shadow-around transition ${
+                    isActive
+                      ? "bg-primary text-white hover:bg-blue-700"
+                      : "bg-secondary text-black hover:bg-blue-200"
+                  }`}
+                >
+                  {isActive && (
+                    <img
+                      src="../../../../assets/icons/onclick_phase.svg"
+                      width={15}
+                      height={15}
+                      alt=""
+                      className="shrink-0"
+                    />
+                  )}
+                  <span>{projectData.phaseName}</span>
+                </button>
+              );
+            })}
           </div>
 
+          {/* Scroll Right */}
           <button
-            className="p-2 hover:bg-blue-200 transition bg-secondary rounded-full w-11 h-9 flex items-center outline-none shadow-around justify-center text-primary mx-2"
-            onClick={handleScrollRight}
+            type="button"
+            onClick={() => handleScroll(120)}
+            className="flex h-9 w-11 shrink-0 items-center justify-center rounded-full bg-secondary p-2 text-primary shadow-around transition hover:bg-blue-200"
           >
             <svg
-              width="9"
+              width="14"
               height="14"
               viewBox="0 0 9 14"
               fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+              className="stroke-primary"
             >
-              <path
-                d="M0.725251 13L6.73828 7L0.725252 1"
-                stroke="#3D7EDF"
-                strokeWidth="2"
-              />
-            </svg>
-            <svg
-              width="9"
-              height="14"
-              viewBox="0 0 9 14"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0.725251 13L6.73828 7L0.725252 1"
-                stroke="#3D7EDF"
-                strokeWidth="2"
-              />
+              <path d="M0.725 13L6.738 7L0.725 1" strokeWidth="2" />
             </svg>
           </button>
-          <div className="mx-1">
-            {canManageProjectManager
-              ? data
-                  ?.filter((data) => data?.phaseId === status)
-                  ?.map((data) => (
-                    <SharePhase
-                      param={projectParam}
-                      id={data.phaseId}
-                      link={link}
-                      datamember={member}
-                    />
-                  ))
-              : null}
-          </div>
-          <div className="mx-1 w-9 h-9">
-            {allproject?.payload?.length>0? (
-              <CardAlert prop={phase} id={status} />
-
-            ): ""}
-          </div>
         </div>
-        {/* Contents */}
-        {allproject?.payload?.length>0 ? 
-        (
-          allproject?.payload?.map(
-          (dataProject) =>
-            dataProject.phaseId === status && (
-              <div
-                className="w-full mt-[25px] px-[24px] py-[29px] shadow-around"
-                key={dataProject.phaseId}
-              >
-                {/* status */}
-                <div className="flex justify-between">
-                  <div>
-                    <CardAlertStatus
-                      data={dataProject}
-                      parentFunction={getDataFromChild}
+
+        {/* Right Side: Share + Alert Actions */}
+        <div className="flex items-center gap-2 ">
+          {canManageProjectManager && currentPhase && (
+            <SharePhase
+              param={projectParam}
+              id={currentPhase.phaseId}
+              link={link}
+              datamember={members}
+            />
+          )}
+
+          {projectPayload.length > 0 && (
+            <div className="h-9 w-9 shrink-0 flex items-center justify-center">
+              <CardAlert prop="phase" id={status} />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Main Content Body */}
+      {currentPhase ? (
+        <>
+          <div className="mt-6 w-full px-6 py-7 shadow-around rounded-2xl bg-white">
+            {/* Header & Status */}
+            <div className="flex items-start justify-between">
+              <div>
+                <CardAlertStatus
+                  data={currentPhase}
+                  parentFunction={setStatusAlert}
+                />
+
+                <h1 className="mt-3 mb-3 text-sub_header_medium text-slate-900">
+                  {currentPhase.phaseName}
+                </h1>
+
+                {/* Price Tag */}
+                <div className="flex items-center text-paragraph16_medium text-emerald-500">
+                  <svg
+                    width="19"
+                    height="20"
+                    viewBox="0 0 19 20"
+                    fill="none"
+                    className="stroke-emerald-500"
+                  >
+                    <path
+                      d="M9.823 4.5V15.5M12.279 7.708c0-1.265-1.099-2.292-2.456-2.292s-2.456 1.027-2.456 2.292c0 1.265 1.099 2.292 2.456 2.292s2.456 1.027 2.456 2.292c0 1.265-1.099 2.292-2.456 2.292s-2.456-1.027-2.456-2.292"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
                     />
-                    <h1 className="text-sub_header_medium mt-[11px] mb-[14px]">
-                      {dataProject.phaseName}
-                    </h1>
-                    <div className="text-paragraph16_medium flex">
-                      <svg
-                        width="19"
-                        height="20"
-                        viewBox="0 0 19 20"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M9.82303 4.5V15.5M12.2789 7.70833C12.2789 6.44333 11.1795 5.41667 9.82303 5.41667C8.46659 5.41667 7.36719 6.44333 7.36719 7.70833C7.36719 8.97333 8.46659 10 9.82303 10C11.1795 10 12.2789 11.0267 12.2789 12.2917C12.2789 13.5567 11.1795 14.5833 9.82303 14.5833C8.46659 14.5833 7.36719 13.5567 7.36719 12.2917"
-                          stroke="#3DDF7E"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M5.72979 2.05982C6.97369 1.25398 8.38579 0.830844 9.82286 0.833324C14.3441 0.833324 18.009 4.93724 18.009 9.99999C18.009 15.0627 14.3441 19.1667 9.82286 19.1667C5.30166 19.1667 1.63672 15.0627 1.63672 9.99999C1.63672 8.33074 2.03538 6.76416 2.73202 5.41666"
-                          stroke="#3DDF7E"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                      <p className="ml-[5px]">{dataProject.price}$</p>
-                    </div>
-                  </div>
-                  {canManageProjectManager ? (
-                    <button className="hover:bg-gray-200 w-10 h-10 rounded-full flex justify-center items-center">
-                      <EditPhase
-                        getCompany={getCompany}
-                        dataProject={dataProject}
-                        projectId={id}
-                        phaseData={allproject?.payload}
-                        members={member}
-                        companyMember={companyMember}
-                        statusAlert={statusAlert}
-                      />
-                    </button>
-                  ) : null}
+                    <path
+                      d="M5.73 2.06A8.34 8.34 0 0 1 9.823.833c4.521 0 8.186 4.104 8.186 9.167s-3.665 9.167-8.186 9.167c-4.521 0-8.186-4.104-8.186-9.167 0-1.669.399-3.236 1.095-4.583"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span className="ml-1.5">{currentPhase.price}$</span>
                 </div>
-                {/* Tab Button */}
-                <div
-                  className={`grid ${
-                    statusAlert === false ? "grid-cols-4" : " grid-cols-3"
-                  }  mt-[25px] gap-[25px]`}
+              </div>
+
+              {canManageProjectManager && (
+                <button
+                  type="button"
+                  className="flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-slate-100"
                 >
-                  <button
-                    onClick={() => handleTapButton("detail")}
-                    className={`w-full text-paragraph14_medium py-[13px] shadow-around rounded-[10px] ${
-                      tapButton === "detail"
-                        ? "bg-secondary text-primary"
-                        : "bg-white"
+                  <EditPhase
+                    getCompany={getCompany}
+                    dataProject={currentPhase}
+                    projectId={id}
+                    phaseData={projectPayload}
+                    members={members}
+                    companyMember={companyMembers}
+                    statusAlert={statusAlert}
+                  />
+                </button>
+              )}
+            </div>
+
+            {/* Tab Navigation */}
+            <div
+              className={`mt-6 grid gap-3 ${
+                statusAlert === false
+                  ? "grid-cols-2 sm:grid-cols-4"
+                  : "grid-cols-2 sm:grid-cols-3"
+              }`}
+            >
+              {[
+                "detail",
+                "task",
+                ...(statusAlert === false ? ["report"] : []),
+                "member",
+              ].map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setTapButton(tab)}
+                  className={`w-full rounded-[10px] py-3 text-paragraph14_medium capitalize shadow-around transition ${
+                    tapButton === tab
+                      ? "bg-secondary text-primary font-semibold"
+                      : "bg-white text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+
+            {/* Tab Content Views */}
+            {tapButton === "detail" && (
+              <div className="mt-8 space-y-6">
+                {currentPhase?.image && (
+                  <div className="w-full overflow-hidden rounded-xl">
+                    <Image
+                      src={mediaUrl(currentPhase.image)}
+                      alt={currentPhase.phaseName || "Phase Image"}
+                      width={1000}
+                      height={200}
+                      className="object-cover w-full"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <p
+                    className={`text-slate-800 paragraph16_regular ${
+                      isExpanded ? "" : "line-clamp-2"
                     }`}
                   >
-                    Detail
-                  </button>
+                    {currentPhase.description}
+                  </p>
                   <button
-                    onClick={() => handleTapButton("task")}
-                    className={`w-full text-paragraph14_medium py-[13px] shadow-around rounded-[10px] ${
-                      tapButton === "task"
-                        ? " bg-secondary text-primary"
-                        : " bg-white"
-                    }`}
+                    type="button"
+                    className="mt-1 text-sm font-medium text-primary hover:underline"
+                    onClick={() => setIsExpanded(!isExpanded)}
                   >
-                    Task
-                  </button>
-                  {statusAlert === false && (
-                    <button
-                      onClick={() => handleTapButton("report")}
-                      className={`w-full text-paragraph14_medium py-[13px] shadow-around rounded-[10px] ${
-                        tapButton === "report"
-                          ? " bg-secondary text-primary"
-                          : " bg-white"
-                      }`}
-                    >
-                      Report
-                    </button>
-                  )}
-                  <button
-                    onClick={() => handleTapButton("member")}
-                    className={`w-full text-paragraph14_medium py-[13px] shadow-around rounded-[10px] ${
-                      tapButton === "member"
-                        ? "bg-secondary text-primary"
-                        : "bg-white"
-                    }`}
-                  >
-                    Member
+                    {isExpanded ? "See less" : "See more"}
                   </button>
                 </div>
-                {/* Image and content */}
-                {tapButton === "detail" && (
-                  <div>
-                    <div className="w-full mt-[43px]">
-                      <div className="w-full mb-[14px]">
-                        {dataProject?.image ? (
-                          <Image
-                            src={`${mediaUrl(dataProject.image)}`}
-                            width={1000}
-                            height={200}
-                          />
-                        ) : (
-                          <div className="hidden"></div>
-                        )}
-                      </div>
-                      <div>
-                        <p
-                          className={`paragraph16_regular text-black ${
-                            isExpanded ? "" : "line-clamp-2"
-                          }`}
-                        >
-                          {dataProject.description}
-                        </p>
-                        <button className="text-primary" onClick={handleToggle}>
-                          {isExpanded ? "See less" : "See more"}
-                        </button>
-                      </div>
-                    </div>
-                    {/* Attachment */}
-                    <div className="mt-[26px]">
-                      <p className="text-paragraph16_regular mt-[14px] text-placeholder_color">
-                        {dataProject.date}
-                      </p>
-                    </div>
-                  </div>
-                )}
-                {tapButton === "task" && (
-                  <>
-                   <TaskSection
-                    member={member}
-                    companyMember={companyMember}
-                    companyId={companyId}
-                    projectParam={projectParam}
-                    phaseId={dataProject.phaseId}
-                    canManageProjectManager={canManageProjectManager}
-                  />
-                  </>
-                )}
-                {tapButton === "report" && (
-                  <div className="mt-[43px]">
-                    <TableReport id={status} companyId={companyId} />
-                  </div>
-                )}
-                {tapButton === "member" && (
-                  <div className="mt-[43px] ">
-                    <div className="grid grid-cols-3 w-full gap-7">
-                      {member.map((membersData) => (
-                        <MemberCard
-                          key={membersData.id}
-                          propData={membersData}
-                        />
-                      ))}
-                    </div>
-                  </div>
+
+                {currentPhase?.date && (
+                  <p className="text-paragraph16_regular text-placeholder_color">
+                    {currentPhase.date}
+                  </p>
                 )}
               </div>
-            )
-        )
-        )
-        :
-         (<div className="flex justify-center items-center mt-[200px]">
-          <Image src={"/assets/images/No_data_found.png"} width={200} height={200}></Image>
-         </div>)}
-        
-      </div>
+            )}
+
+            <div
+              className={
+                tapButton === "task" ? "mt-8 overflow-hidden" : "hidden"
+              }
+            >
+              <TaskSection
+                member={members}
+                companyMember={companyMembers}
+                companyId={companyId}
+                projectParam={projectParam}
+                phaseId={currentPhase.phaseId}
+                canManageProjectManager={canManageProjectManager}
+                onTasksLoaded={(tasks) => {
+                  setPhaseTasks(tasks);
+                  onTasksLoaded?.(tasks);
+                }}
+              />
+            </div>
+
+            {tapButton === "report" && (
+              <div className="mt-8">
+                <TableReport id={status} companyId={companyId} />
+              </div>
+            )}
+
+            {tapButton === "member" && (
+              <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {members.map((membersData) => (
+                  <MemberCard key={membersData.id} propData={membersData} />
+                ))}
+              </div>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className="mt-32 flex justify-center items-center">
+          <Image
+            src="/assets/images/No_data_found.png"
+            width={200}
+            height={200}
+            alt="No Data Found"
+          />
+        </div>
+      )}
     </div>
   );
 };

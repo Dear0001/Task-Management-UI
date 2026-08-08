@@ -4,7 +4,6 @@ import React from 'react'
 
 function Menu2({rateandfeedbackid}) {
    const id = rateandfeedbackid
-   console.log("object id : ", id ) 
   return (
     <main>
         <div className="dropdown dropdown-bottom dropdown-left mx-80">

@@ -20,7 +20,6 @@ export async function handleMemberAction(companyId){
 
 export async function handleFetchAllCompanies(){
     const data = await getAllCompany();
-    console.log("data",data);
     revalidateTag('company');
     return data;
 }

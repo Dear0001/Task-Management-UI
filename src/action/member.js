@@ -8,8 +8,7 @@ export const deleteMemberAction = async (userId, companyId) => {
                 const res = await deleteMemberService(userId, companyId);
                 if(res?.status === "OK"){
                       revalidateTag('member');  
-                }
-                console.log("hello", res);            
+                }          
                 return res;
         }catch{
                 console.log("Error");

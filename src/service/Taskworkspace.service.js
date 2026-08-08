@@ -18,7 +18,6 @@ export const getAllTask = async (userInfo) => {
 
         try {
             const data = await res.json();
-            console.log("get all task from service:", data);
             return data;
         } catch (error) {
             console.error('Failed to parse JSON:', error);
@@ -35,7 +34,7 @@ export const TaskTable = async () => {
         cache: "no-store",
     });
     if (!res.ok) {
-        console.warn(`TaskTable: HTTP ${res.status} (e.g. no session at build time)`);
+        
         return { payload: [] };
     }
     const data = (await parseJsonResponse(res)) ?? { payload: [] };

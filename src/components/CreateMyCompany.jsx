@@ -103,7 +103,7 @@ function CreateCompany() {
 
 
   return (
-    <main>
+    <>
       <button
         className="py-2 px-5 rounded-radius font-medium text-paragraph14_medium text-white bg-primary hover:bg-primary"
         htmlFor="my_modal_1"
@@ -285,7 +285,7 @@ function CreateCompany() {
           </div>
         </dialog>
       )}
-    </main>
+    </>
   );
 }
 

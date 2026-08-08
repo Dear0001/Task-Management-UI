@@ -8,4 +8,3 @@ services:
       # API reachable from the UI container (use host gateway if API runs on the host)
       NEXT_PUBLIC_API_URL: http://host.docker.internal:8080/api/v1/
       BACKEND_URL: http://host.docker.internal:8080/api/v1/
-

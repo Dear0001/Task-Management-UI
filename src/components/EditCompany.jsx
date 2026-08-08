@@ -177,8 +177,8 @@ export default function EditCompany({ companyId }) {
         <div>
           <input type='checkbox' id={`edit_company${companyId}`} className='modal-toggle' />
           <div className='modal' role='dialog'>
-            <div className='modal-box max-w-[600px] p-0 bg-white shadow-around rounded-radius no-scrollbar'>
-              <div className='w-[600px] py-[35px] px-[48px]'>
+            <div className='modal-box w-[92vw] max-w-[600px] max-h-[85vh] p-0 bg-white shadow-around rounded-radius overflow-y-auto'>
+              <div className='w-full py-[35px] px-6 sm:px-[48px]'>
                 <form onSubmit={handleSubmit(onSubmit)}>
                   <h1 className='text-sub_header_regular font-bold text-primary'>Edit Your Company </h1>
                   <div className='pb-[30px] w-full'>

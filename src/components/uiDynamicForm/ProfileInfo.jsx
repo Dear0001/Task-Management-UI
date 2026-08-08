@@ -3,7 +3,7 @@ import Image from 'next/image';
 import React from 'react';
 
 const ProfileInfo = ({getCompany}) => {
-    console.log("Cosfsfjse",getCompany.payload.companyProfile)
+
     const data = getCompany?.payload;
     return (
         <div className="avatar flex top-8">

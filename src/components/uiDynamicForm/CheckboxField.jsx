@@ -1,7 +1,7 @@
 import React from 'react';
 
 const CheckboxField = ({handleRemoveField, field, handleAddOption,handleOptionChange, handleRemoveOption, handleFieldChangeLabel }) => {
-    console.log(field.label);
+
     return (
         <div className="space-y-3 bg-blue-100 py-7 px-7 rounded-radius" key={field.id}>
             <div className="flex justify-between">
