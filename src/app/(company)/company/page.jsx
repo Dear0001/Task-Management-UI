@@ -1,7 +1,7 @@
 "use client";
 import { mediaUrl } from "@/utils/mediaUrl";
 import React, { useState, useEffect, Suspense } from "react";
-import CreateCompany from "@/components/CreateCompany";
+import CreateMyCompany from "@/components/CreateMyCompany";
 import JoinCompanyByCode from "@/components/JoinCompanyByCode";
 import { getAllCompany } from "@/service/CompanyService";
 import Link from "next/link";
@@ -98,7 +98,7 @@ const Company = () => {
               />
             </div>
             <JoinCompanyByCode />
-            <CreateCompany />
+            <CreateMyCompany />
           </div>
         </div>
 

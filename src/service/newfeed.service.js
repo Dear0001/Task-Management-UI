@@ -19,7 +19,7 @@ export const GetAllRecruitment = async () => {
     {
       headers: header,
       cache: "no-store",
-    }
+    },
   );
   return parseJsonResponse(res);
 };
@@ -31,7 +31,7 @@ export const GetAllPulicPhase = async () => {
     {
       headers: header,
       cache: "no-store",
-    }
+    },
   );
   return parseJsonResponse(res);
 };
@@ -54,7 +54,7 @@ export const getLatestRecruitmentPost = async () => {
       headers: header,
       cache: "no-store",
       next: { tags: ["latestRecruitment"] },
-    }
+    },
   );
   return parseJsonResponse(res);
 };
@@ -64,11 +64,20 @@ export const insertNewReport = async (newReport) => {
 
   const header = await getToken();
   try {
-    const res = await fetch(`${baseURL}reports/createReportPhase`, {
-      method: "POST",
-      headers: header,
-      body: JSON.stringify(newReport),
-    });
+    // If newReport is FormData, remove content-type so fetch can set boundary.
+    let options;
+    if (typeof FormData !== "undefined" && newReport instanceof FormData) {
+      const headers = { ...header };
+      if (headers["Content-Type"]) delete headers["Content-Type"];
+      options = { method: "POST", headers, body: newReport };
+    } else {
+      options = {
+        method: "POST",
+        headers: header,
+        body: JSON.stringify(newReport),
+      };
+    }
+    const res = await fetch(`${baseURL}reports/createReportPhase`, options);
     console.log(" res in service ", res);
     const data = await parseJsonResponse(res);
     console.log("DataReports", data);

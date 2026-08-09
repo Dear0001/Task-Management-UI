@@ -11,10 +11,12 @@ const ClientCompany = ({
   isCompanyAdmin,
   isProjectManager,
   application,
+  members,
 }) => {
   const [toggleState, setToggleState] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
   const [projectSearch, setProjectSearch] = useState("");
+  const safeMembers = Array.isArray(members) ? members : [];
 
   const normalizeCompanyId = (id) => {
     if (!id || id === "undefined" || id === "null") return undefined;
@@ -122,6 +124,7 @@ const ClientCompany = ({
                     key={project.projectId}
                     project={project}
                     companyId={companyId}
+                    members={safeMembers}
                     isCompanyAdmin={isCompanyAdmin}
                   />
                 ))

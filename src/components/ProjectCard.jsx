@@ -32,11 +32,11 @@ const ProjectCard = ({
 
   return (
     <>
-      <div className="relative w-full py-5 border border-black border-opacity-10 px-5 rounded-radius flex items-center">
+      <div className="relative w-full py-5 border border-black border-opacity-10 px-5 rounded-radius flex items-center cursor-pointer">
         {/* RemoveProject positioned in the top-right corner */}
         {/* Only render RemoveProject if user is a Company Admin */}
         {isCompanyAdmin && (
-          <div className="absolute top-0 right-10 text-gray_slate z-20">
+          <div className="absolute top-0 right-10 text-gray_slate z-40">
             <RemoveProject
               members={members}
               projectId={project?.projectId}
@@ -46,8 +46,11 @@ const ProjectCard = ({
         )}
         <Link
           href={`/company/company-detail/${effectiveCompanyId}/project-detail/${project?.projectId}`}
-          className="flex w-full items-center"
-        >
+          className="absolute inset-0 z-20"
+          aria-label={`View project ${project.projectName}`}
+        />
+
+        <div className="relative z-10 flex w-full items-center">
           {/* SVG Container */}
           <div className="rounded-md lg:w-[55px] 2xl:w-[70px] 2xl:h-[65px] lg:h-[53px] bg-primary p-2 text-white flex justify-center items-center flex-shrink-0">
             <svg
@@ -72,7 +75,7 @@ const ProjectCard = ({
               {project.description}
             </p>
           </div>
-        </Link>
+        </div>
 
         {/* Date Badge */}
         <div className="absolute bottom-2 right-3 flex items-center gap-1.5 text-xs text-gray-400 pointer-events-none">

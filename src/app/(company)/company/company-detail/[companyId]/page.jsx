@@ -25,14 +25,22 @@ export default async function page({ params }) {
   const currentUserId = userGetFromToken?.payload?.userId;
   const dataApp = await getApplyByCompanyId(IdCompany);
 
-  let isCompanyAdmin = isCompanyAdminRole(currentUserRoleRes?.payload);
-  let isProjectManager = isProjectManagerRole(currentUserRoleRes?.payload);
+  const currentUserRolePayload =
+    currentUserRoleRes?.payload ?? currentUserRoleRes;
+  const currentUserRoleName =
+    currentUserRolePayload?.roleName ??
+    currentUserRolePayload?.role ??
+    currentUserRolePayload;
+
+  let isCompanyAdmin = isCompanyAdminRole(currentUserRoleName);
+  let isProjectManager = isProjectManagerRole(currentUserRoleName);
 
   if (!isCompanyAdmin && !isProjectManager) {
     getMember?.payload?.forEach((member) => {
       if (Number(member?.userId) === Number(currentUserId)) {
-        if (isCompanyAdminRole(member?.roleName)) isCompanyAdmin = true;
-        if (isProjectManagerRole(member?.roleName)) isProjectManager = true;
+        const memberRoleName = member?.roleName ?? member?.role;
+        if (isCompanyAdminRole(memberRoleName)) isCompanyAdmin = true;
+        if (isProjectManagerRole(memberRoleName)) isProjectManager = true;
       }
     });
   }

@@ -23,7 +23,9 @@ const Newfeed = async () => {
 
   const session = await User();
   const user = session?.payload?.lastName;
-  const companies = Array.isArray(topCompany?.payload) ? topCompany.payload : [];
+  const companies = Array.isArray(topCompany?.payload)
+    ? topCompany.payload
+    : [];
   const latest = Array.isArray(latesPost?.payload) ? latesPost.payload : [];
 
   return (
@@ -31,7 +33,7 @@ const Newfeed = async () => {
       <div className="mx-auto grid h-full w-full max-w-[1280px] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)]">
         <section className="flex min-h-0 flex-col gap-6 overflow-hidden">
           <div className="flex-1 min-h-0 overflow-hidden rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm xl:max-w-[1180px]">
-            <div className="h-full min-h-0 overflow-auto pr-0">
+            <div className="h-full min-h-0 overflow-auto pr-0 no-scrollbar">
               <PostTapComponent
                 Allpost={allPostData}
                 dataRecruit={recruitData}
@@ -44,7 +46,9 @@ const Newfeed = async () => {
 
         <aside className="hidden h-full lg:flex lg:flex-col lg:items-end lg:gap-6">
           <div className="sticky top-24 w-full max-w-[420px] rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-slate-900">Top company</h2>
+            <h2 className="text-lg font-semibold text-slate-900">
+              Top company
+            </h2>
             <div className="mt-5 space-y-3">
               {companies.length === 0 ? (
                 <EmptyState
@@ -54,14 +58,19 @@ const Newfeed = async () => {
                 />
               ) : (
                 companies.map((companyData) => (
-                  <TopCompanySmallCard key={companyData.companyId} dataProp={companyData} />
+                  <TopCompanySmallCard
+                    key={companyData.companyId}
+                    dataProp={companyData}
+                  />
                 ))
               )}
             </div>
           </div>
 
           <div className="sticky top-[calc(6rem+18rem)] w-full max-w-[420px] rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-slate-900">Recruitment posts</h2>
+            <h2 className="text-lg font-semibold text-slate-900">
+              Recruitment posts
+            </h2>
             <div className="mt-5 space-y-3">
               {latest.length === 0 ? (
                 <EmptyState
@@ -71,7 +80,10 @@ const Newfeed = async () => {
                 />
               ) : (
                 latest.map((data) => (
-                  <TopRecruitmentSmallCard key={data.postRecruitmentId} dataProp={data} />
+                  <TopRecruitmentSmallCard
+                    key={data.postRecruitmentId}
+                    dataProp={data}
+                  />
                 ))
               )}
             </div>
