@@ -182,8 +182,18 @@ function Application() {
     return "bg-gray-100 text-gray-700";
   };
 
-  const getStatusLabel = (status) => {
+  const getStatusLabel = (status, viewCondition) => {
     const normalizedStatus = normalizeStatus(status);
+    const normalizedViewCondition = String(viewCondition || "")
+      .trim()
+      .toUpperCase();
+
+    if (normalizedViewCondition === "OWNER_PENDING_APPROVAL") {
+      return "Waiting your approval";
+    }
+    if (normalizedViewCondition === "PM_PENDING_REVIEW") {
+      return "Waiting your review";
+    }
 
     if (
       normalizedStatus.includes("PENDING") &&
@@ -409,7 +419,7 @@ function Application() {
                         <span
                           className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${getStatusBadgeClass(row.status)}`}
                         >
-                          {getStatusLabel(row.status)}
+                          {getStatusLabel(row.status, row.viewCondition)}
                         </span>
                       </Link>
                     </td>

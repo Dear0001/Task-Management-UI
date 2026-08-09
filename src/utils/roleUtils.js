@@ -3,15 +3,29 @@
  * COMPANY_OWNER, PROJECT_MANAGER, PHASE_LEAD, DEVELOPER, RECRUITER, BUG_HUNTER.
  */
 export function normalizeRoleKey(roleName) {
-  const raw = String(roleName ?? "").trim().toLowerCase().replace(/\s+/g, "_");
-  if (raw === "company_owner" || raw === "admin" || raw === "company_admin" || raw === "companyadmin" || raw === "owner") {
+  const raw = String(roleName ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_");
+
+  if (
+    raw === "company_owner" ||
+    raw === "owner_company" ||
+    raw === "admin" ||
+    raw === "company_admin" ||
+    raw === "companyadmin" ||
+    raw === "owner"
+  ) {
     return "company_owner";
   }
-  if (raw === "project_manager" || raw === "projectmanager") return "project_manager";
+  if (raw === "project_manager" || raw === "projectmanager" || raw === "pm") {
+    return "project_manager";
+  }
   if (raw === "phase_lead" || raw === "phaselead") return "phase_lead";
   if (raw === "developer") return "developer";
   if (raw === "recruiter") return "recruiter";
-  if (raw === "bug_hunter" || raw === "bughunter" || raw === "tester") return "bug_hunter";
+  if (raw === "bug_hunter" || raw === "bughunter" || raw === "tester")
+    return "bug_hunter";
   return raw;
 }
 

@@ -9,8 +9,46 @@ const TableApplicationInEachCompany = ({ application, searchTerm }) => {
     const year = date.getUTCFullYear();
     return `${day}/${month}/${year}`;
   };
+  console.log("filtereapplicationdApps", application);
 
-  const filteredApps = (application?.payload || []).filter((app) =>
+  const normalizeStatus = (status) =>
+    String(status || "")
+      .trim()
+      .replace(/[_\s-]+/g, " ")
+      .toUpperCase();
+
+  const getStatusBadgeClass = (status) => {
+    const normalizedStatus = normalizeStatus(status);
+
+    if (
+      normalizedStatus.includes("PENDING") &&
+      normalizedStatus.includes("OWNER")
+    ) {
+      return "bg-orange-100 text-orange-700";
+    }
+    if (normalizedStatus.includes("PENDING")) {
+      return "bg-yellow-100 text-yellow-700";
+    }
+    if (
+      normalizedStatus.includes("ACCEPT") ||
+      normalizedStatus.includes("APPROVE")
+    ) {
+      return "bg-green-100 text-green-700";
+    }
+    if (
+      normalizedStatus.includes("REJECT") ||
+      normalizedStatus.includes("DECLINE")
+    ) {
+      return "bg-red-100 text-red-700";
+    }
+    return "bg-gray-100 text-gray-700";
+  };
+
+  const applications = Array.isArray(application)
+    ? application
+    : application?.payload || [];
+
+  const filteredApps = applications.filter((app) =>
     `${app.firstName || ""} ${app.lastName || ""}`
       .toLowerCase()
       .includes(searchTerm.toLowerCase()),
@@ -103,6 +141,12 @@ const TableApplicationInEachCompany = ({ application, searchTerm }) => {
                   >
                     {formatDate(app.createdAt)}
                   </Link>
+                </td>
+                <td className="px-6 py-4 text-center text-sm text-slate-700">
+                  <Link
+                    href={`/application/${app.applyId}`}
+                    className="hover:text-primary"
+                  ></Link>
                 </td>
               </tr>
             ))}
